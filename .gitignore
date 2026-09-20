@@ -27,3 +27,6 @@ Desktop.ini
 .playwright-mcp/
 /sg-*.png
 /page-*.png
+
+# ---- Graphify code graph (regenerate with `graphify update .`) ----
+graphify-out/

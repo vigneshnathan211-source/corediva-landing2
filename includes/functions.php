@@ -356,6 +356,8 @@ const COUNTRY_COMPLIANCE_NOTES = [
     'us' => 'Invoices itemize state and local sales tax by line.',
     'uk' => "Invoicing formatted for HMRC's Making Tax Digital requirements.",
     'au' => 'Invoicing structured for ABN and BAS (GST) reporting.',
+    'in' => 'GST-compliant invoicing with HSN/SAC codes.',
+    'my' => 'Invoicing structured for SST and LHDN e-Invoicing compliance.',
 ];
 
 function compliance_note_for_country(string $country_code): ?string
