@@ -41,8 +41,9 @@ $flagIso = static fn (string $code): string => $code === 'uk' ? 'gb' : $code;
 // replaced by the Consulting Excellence section). WhatsApp is the site's
 // own stated fastest channel, so it's the fallback until a real contact
 // page ships and nav_target() resolves to it instead.
-$contactHref   = nav_target('contact', $country) ?? whatsapp_url();
-$contactExtern = (bool) preg_match('#^https?://#i', $contactHref);
+$contactTarget = nav_target('contact', $country);
+$contactHref   = $contactTarget ?? whatsapp_url();
+$contactExtern = $contactTarget === null;
 $loginHref   = is_file(doc_root() . '/admin/login.php') ? url('admin/login.php') : null;
 ?>
 <!DOCTYPE html>
@@ -57,10 +58,6 @@ $loginHref   = is_file(doc_root() . '/admin/login.php') ? url('admin/login.php')
 <?php render_seo_tags($seo); ?>
 
     <link rel="icon" href="<?= esc(setting('favicon_url', '/favicon.ico')) ?>">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..800;1,9..40,100..600&family=Yantramanav:wght@100;300;400;500;700;900&display=optional" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css">
     <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">

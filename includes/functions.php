@@ -301,7 +301,7 @@ function nav_target(?string $stored, array $country): ?string
     $path = str_replace('{suffix}', $country['slug_suffix'], trim($stored, '/'));
 
     return is_file(path_to_file($country['code'], $path))
-        ? url($country['code'] . '/' . $path . '/')
+        ? url($country['code'] . '/' . ($path !== '' ? $path . '/' : ''))
         : null;
 }
 
@@ -389,6 +389,24 @@ function get_region(int $country_id, string $region_code): ?array
         'SELECT * FROM regions WHERE country_id = ? AND code = ? AND is_active = 1',
         [$country_id, strtolower($region_code)]
     );
+}
+
+/**
+ * Project a lat/lng onto assets/imgs/map.svg as a percentage position.
+ *
+ * That SVG is a plain equirectangular dot map (viewBox 0 0 663 345)
+ * spanning longitude -180..180 across its full width and latitude
+ * 90..-60 down its height (Antarctica is cropped) -- verified by overlaying
+ * the equator/prime-meridian/Tropic-of-Cancer at those bounds and checking
+ * they land on the real coastlines. Percentages (not px) so the markup
+ * stays correct at any rendered size of the image.
+ */
+function map_projection(float $lat, float $lng): array
+{
+    return [
+        'x' => ($lng + 180) / 360 * 100,
+        'y' => (90 - $lat) / 150 * 100,
+    ];
 }
 
 // =====================================================================

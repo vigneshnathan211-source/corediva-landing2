@@ -36,6 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form'] ?? '') === 'lead') 
 }
 
 $alliancePartners = get_partners('alliance');
+$clientPartners = get_partners('client');
+$technologyPartners = get_partners('technology');
 $featuredProducts  = array_values(array_filter(get_products($countryId), static fn (array $p) => (bool) $p['is_featured']));
 
 $pageSeo = get_page_seo('partners', $countryId);
@@ -114,6 +116,67 @@ include __DIR__ . '/../includes/header.php';
                     <p><?= esc($partner['description']) ?></p>
                 </div>
 <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted Clients: real named enterprise clients (category='client'),
+         same CSS-only marquee as the homepage payments/cloud strip -- no
+         new component, a second .cd-marquee instance. -->
+    <section class="cd-partner-band" id="trusted-clients">
+        <div class="custom-container">
+            <div class="section-header text-center">
+                <h5 class="section-subtitle">Global Reach</h5>
+                <h2 class="section-title">Trusted by global enterprises</h2>
+            </div>
+
+            <div class="cd-marquee">
+                <ul class="cd-marquee-track">
+<?php for ($pass = 0; $pass < 2; $pass++): ?>
+<?php foreach ($clientPartners as $partner): ?>
+                    <li class="cd-partner cd-partner-compact simple-shadow"<?= $pass ? ' aria-hidden="true"' : '' ?>>
+                        <a href="<?= esc($partner['url'] ?: '#') ?>" target="_blank" rel="noopener"
+                           <?= $pass ? 'tabindex="-1" ' : '' ?>aria-label="<?= esc($partner['name']) ?>"
+                           title="<?= esc($partner['name']) ?>">
+<?php if ($partner['logo']): ?>
+                            <img class="cd-partner-mark cd-partner-mark-lg" src="<?= esc(asset($partner['logo'])) ?>"
+                                 alt="" aria-hidden="true" width="64" height="64">
+<?php endif; ?>
+                        </a>
+                    </li>
+<?php endforeach; ?>
+<?php endfor; ?>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Partners: real named tech companies (category='technology'),
+         same marquee pattern as above. -->
+    <section class="cd-partner-band" id="technology-partners">
+        <div class="custom-container">
+            <div class="section-header text-center">
+                <h5 class="section-subtitle">Ecosystem</h5>
+                <h2 class="section-title">Technology partner we work with</h2>
+            </div>
+
+            <div class="cd-marquee">
+                <ul class="cd-marquee-track">
+<?php for ($pass = 0; $pass < 2; $pass++): ?>
+<?php foreach ($technologyPartners as $partner): ?>
+                    <li class="cd-partner cd-partner-compact simple-shadow"<?= $pass ? ' aria-hidden="true"' : '' ?>>
+                        <a href="<?= esc($partner['url'] ?: '#') ?>" target="_blank" rel="noopener"
+                           <?= $pass ? 'tabindex="-1" ' : '' ?>aria-label="<?= esc($partner['name']) ?>"
+                           title="<?= esc($partner['name']) ?>">
+<?php if ($partner['logo']): ?>
+                            <img class="cd-partner-mark cd-partner-mark-lg" src="<?= esc(asset($partner['logo'])) ?>"
+                                 alt="" aria-hidden="true" width="64" height="64">
+<?php endif; ?>
+                        </a>
+                    </li>
+<?php endforeach; ?>
+<?php endfor; ?>
+                </ul>
             </div>
         </div>
     </section>

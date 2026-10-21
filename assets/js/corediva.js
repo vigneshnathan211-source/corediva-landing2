@@ -274,4 +274,57 @@
     if (alertEl) {
         alertEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'center' });
     }
+
+    /* ---------------- Country-presence map (contact pages) ----------------
+       Pins and list items share data-map-code/lat/lng; clicking either
+       activates both, redraws the HQ -> selected-market line, and swaps the
+       keyless Google Maps embed to that market's coordinates. */
+
+    var presenceTriggers = Array.prototype.slice.call(
+        document.querySelectorAll('.cd-presence-item, .cd-presence-pin')
+    );
+    var presenceFrame = document.getElementById('cd-presence-iframe');
+    var presenceLine  = document.getElementById('cd-presence-line');
+    var presenceLines = document.querySelector('.cd-presence-lines');
+    var presenceHqPin = document.querySelector('.cd-presence-pin-hq');
+
+    if (presenceTriggers.length && presenceFrame) {
+        var setActivePresence = function (code, updateFrame) {
+            presenceTriggers.forEach(function (el) {
+                var active = el.getAttribute('data-map-code') === code;
+                el.classList.toggle('is-active', active);
+                el.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+
+            var activePin = document.querySelector('.cd-presence-pin[data-map-code="' + code + '"]');
+            if (activePin && presenceHqPin && presenceLine && presenceLines) {
+                presenceLine.setAttribute('x1', presenceHqPin.getAttribute('data-map-x'));
+                presenceLine.setAttribute('y1', presenceHqPin.getAttribute('data-map-y'));
+                presenceLine.setAttribute('x2', activePin.getAttribute('data-map-x'));
+                presenceLine.setAttribute('y2', activePin.getAttribute('data-map-y'));
+                presenceLines.classList.toggle('is-connected', activePin !== presenceHqPin);
+            }
+
+            if (updateFrame) {
+                var source = activePin
+                    || document.querySelector('.cd-presence-item[data-map-code="' + code + '"]');
+                var lat = source && source.getAttribute('data-map-lat');
+                var lng = source && source.getAttribute('data-map-lng');
+                if (lat && lng) {
+                    presenceFrame.src = 'https://www.google.com/maps?q=' + lat + ',' + lng + '&z=11&output=embed';
+                }
+            }
+        };
+
+        presenceTriggers.forEach(function (el) {
+            el.addEventListener('click', function () {
+                setActivePresence(el.getAttribute('data-map-code'), true);
+            });
+        });
+
+        var initialPresence = document.querySelector('.cd-presence-item.is-active');
+        if (initialPresence) {
+            setActivePresence(initialPresence.getAttribute('data-map-code'), false);
+        }
+    }
 }());

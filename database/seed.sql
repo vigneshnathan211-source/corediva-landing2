@@ -42,15 +42,19 @@ TRUNCATE TABLE `countries`;
 -- Countries. `code` is the URL folder, `slug_suffix` the filename suffix
 -- (web-development-singapore.php). Note uk -> en-gb.
 -- ---------------------------------------------------------------------
+-- lat/lng are the capital/primary-city coordinates used to plot each market
+-- on the dotted world map (assets/imgs/map.svg) via map_projection() --
+-- see includes/functions.php. India uses the Trichy HQ's own coordinates
+-- rather than Delhi, since that IS the physical presence being plotted.
 INSERT INTO `countries`
-(`id`,`code`,`slug_suffix`,`name`,`hreflang`,`locale`,`currency`,`currency_symbol`,`dial_code`,`phone`,`whatsapp`,`email`,`address`,`timezone`,`is_primary`,`is_active`,`sort_order`) VALUES
-(1,'sg','singapore','Singapore',     'en-sg','en_SG','SGD','S$','+65', '+91 89038 55325','918903855325','support@corediva365.com',NULL,'Asia/Singapore',1,1,10),
-(2,'ae','uae',      'United Arab Emirates','en-ae','en_AE','AED','AED','+971','+91 89038 55325','918903855325','support@corediva365.com','United Arab Emirates','Asia/Dubai',0,1,20),
-(3,'us','usa',      'United States', 'en-us','en_US','USD','$', '+1',  '+91 89038 55325','918903855325','support@corediva365.com',NULL,'America/Chicago',0,1,30),
-(4,'uk','uk',       'United Kingdom','en-gb','en_GB','GBP','£', '+44', '+91 89038 55325','918903855325','support@corediva365.com','United Kingdom','Europe/London',0,1,40),
-(5,'au','australia','Australia',     'en-au','en_AU','AUD','A$','+61', '+91 89038 55325','918903855325','support@corediva365.com',NULL,'Australia/Sydney',0,1,50),
-(6,'in','india',    'India',         'en-in','en_IN','INR','₹', '+91', '+91 89038 55325','918903855325','support@corediva365.com','No:09, Sai Street, Thendral Nagar, Trichy - 620021','Asia/Kolkata',0,1,60),
-(7,'my','malaysia', 'Malaysia',      'en-my','en_MY','MYR','RM','+60', '+91 89038 55325','918903855325','support@corediva365.com',NULL,'Asia/Kuala_Lumpur',0,1,70);
+(`id`,`code`,`slug_suffix`,`name`,`hreflang`,`locale`,`currency`,`currency_symbol`,`dial_code`,`phone`,`whatsapp`,`email`,`address`,`lat`,`lng`,`timezone`,`is_primary`,`is_active`,`sort_order`) VALUES
+(1,'sg','singapore','Singapore',     'en-sg','en_SG','SGD','S$','+65', '+91 89038 55325','918903855325','support@corediva365.com',NULL,1.3521000,103.8198000,'Asia/Singapore',1,1,10),
+(2,'ae','uae',      'United Arab Emirates','en-ae','en_AE','AED','AED','+971','+91 89038 55325','918903855325','support@corediva365.com','United Arab Emirates',25.2048000,55.2708000,'Asia/Dubai',0,1,20),
+(3,'us','usa',      'United States', 'en-us','en_US','USD','$', '+1',  '+91 89038 55325','918903855325','support@corediva365.com',NULL,30.2672000,-97.7431000,'America/Chicago',0,1,30),
+(4,'uk','uk',       'United Kingdom','en-gb','en_GB','GBP','£', '+44', '+91 89038 55325','918903855325','support@corediva365.com','United Kingdom',51.5074000,-0.1278000,'Europe/London',0,1,40),
+(5,'au','australia','Australia',     'en-au','en_AU','AUD','A$','+61', '+91 89038 55325','918903855325','support@corediva365.com',NULL,-33.8688000,151.2093000,'Australia/Sydney',0,1,50),
+(6,'in','india',    'India',         'en-in','en_IN','INR','₹', '+91', '+91 89038 55325','918903855325','support@corediva365.com','No:09, Sai Street, Thendral Nagar, Trichy - 620021',10.7905000,78.7047000,'Asia/Kolkata',0,1,60),
+(7,'my','malaysia', 'Malaysia',      'en-my','en_MY','MYR','RM','+60', '+91 89038 55325','918903855325','support@corediva365.com',NULL,3.1390000,101.6869000,'Asia/Kuala_Lumpur',0,1,70);
 
 INSERT INTO `regions` (`id`,`country_id`,`code`,`slug_suffix`,`name`,`cities`,`notes`,`is_active`,`sort_order`) VALUES
 (1,3,'texas','texas','Texas','Austin, Dallas, Houston','State-level geo page nested under /us/. Gets no hreflang of its own -- a state is not a locale.',1,10);
@@ -88,11 +92,11 @@ INSERT INTO `site_settings` (`setting_key`,`setting_value`,`setting_group`) VALU
 -- ---------------------------------------------------------------------
 -- Offices / stats / partners / social
 -- ---------------------------------------------------------------------
-INSERT INTO `offices` (`id`,`country_id`,`city`,`badge`,`address`,`is_hq`,`is_active`,`sort_order`) VALUES
-(1,6,'Tiruchirapalli','Primary Headquarters','No:09, Sai Street, Thendral Nagar, Trichy - 620021',1,1,10),
-(2,6,'Coimbatore','Company Representative','Coimbatore, Tamil Nadu, India',0,1,20),
-(3,4,'United Kingdom','Company Representative','United Kingdom',0,1,30),
-(4,2,'United Arab Emirates','Company Representative','United Arab Emirates',0,1,40);
+INSERT INTO `offices` (`id`,`country_id`,`city`,`badge`,`address`,`lat`,`lng`,`is_hq`,`is_active`,`sort_order`) VALUES
+(1,6,'Tiruchirapalli','Primary Headquarters','No:09, Sai Street, Thendral Nagar, Trichy - 620021',10.7905000,78.7047000,1,1,10),
+(2,6,'Coimbatore','Company Representative','Coimbatore, Tamil Nadu, India',11.0168000,76.9558000,0,1,20),
+(3,4,'United Kingdom','Company Representative','United Kingdom',51.5074000,-0.1278000,0,1,30),
+(4,2,'United Arab Emirates','Company Representative','United Arab Emirates',25.2048000,55.2708000,0,1,40);
 
 INSERT INTO `stats` (`stat_key`,`value`,`suffix`,`label`,`sort_order`,`is_active`) VALUES
 ('years_experience','10','+','Years of enterprise experience',10,1),
@@ -106,13 +110,16 @@ INSERT INTO `stats` (`stat_key`,`value`,`suffix`,`label`,`sort_order`,`is_active
 -- use the wordmark until Corediva supplies official artwork.
 -- `description` is retained for the admin UI and title attributes only: it is
 -- deliberately NOT printed under each logo on the page.
--- `category` splits two unrelated logo walls sharing one table: 'homepage'
--- is the small payments/cloud/banking marquee under the homepage hero;
--- 'alliance' is the Partners page's larger business-alliance grid (real
--- logos pulled from corediva365.com, the company's live site -- Bizsafe's
--- source logo is a broken image there too, so it ships wordmark-only here).
+-- `category` splits logo walls sharing one table: 'homepage' is the small
+-- payments/cloud/banking marquee under the homepage hero; 'alliance' is the
+-- Partners page's larger business-alliance grid (real logos pulled from
+-- corediva365.com, the company's live site -- Bizsafe's source logo is a
+-- broken image there too, so it ships wordmark-only here); 'client' is the
+-- Partners page's "Trusted by Global Enterprises" strip; 'technology' is the
+-- Partners page's "Technology Partner We Work With" strip -- both migrated
+-- from the old corediva365.com build (core-old/), real named companies.
 INSERT INTO `partners` (`name`,`logo`,`logo_alt`,`url`,`description`,`category`,`sort_order`,`is_active`) VALUES
-('NxtGen',                 NULL,                            NULL,                'https://www.nxtgen.com',      'Cloud infrastructure partner','homepage',10,1),
+('NxtGen',                 'imgs/partners/nxtgen.svg',     'NxtGen logo',       'https://www.nxtgen.com',      'Cloud infrastructure partner','homepage',10,1),
 ('Razorpay International','imgs/partners/razorpay.svg',    'Razorpay logo',      'https://razorpay.com',        'Payments partner','homepage',20,1),
 ('PayPal',                'imgs/partners/paypal.svg',      'PayPal logo',        'https://www.paypal.com',      'Payments partner','homepage',30,1),
 ('Payoneer',              'imgs/partners/payoneer.svg',    'Payoneer logo',      'https://www.payoneer.com',    'Payments partner','homepage',40,1),
@@ -124,7 +131,33 @@ INSERT INTO `partners` (`name`,`logo`,`logo_alt`,`url`,`description`,`category`,
 ('Directs Technologies','imgs/partners/directs-tech.png','Directs Technologies logo',NULL,'Systems Outsourcing Alliance','alliance',50,1),
 ('Bizsafe Company Singapore',NULL,NULL,NULL,'Singapore Compliance Alliance','alliance',60,1),
 ('Miniox Tech Park','imgs/partners/miniox.png','Miniox Tech Park logo',NULL,'Incubation & Infrastructure','alliance',70,1),
-('Webops Groups','imgs/partners/webops.png','Webops Groups logo',NULL,'Network Routing Alliance','alliance',80,1);
+('Webops Groups','imgs/partners/webops.png','Webops Groups logo',NULL,'Network Routing Alliance','alliance',80,1),
+('SunEx Explosion-Proof','imgs/clients/sunex.png','SunEx Explosion-Proof logo','https://www.sunexeu.com','Trusted enterprise client','client',10,1),
+('Client 1','imgs/clients/client1.webp',NULL,NULL,'Trusted enterprise client','client',20,1),
+('Client 2','imgs/clients/client2.webp',NULL,NULL,'Trusted enterprise client','client',30,1),
+('Client 3','imgs/clients/client3.webp',NULL,NULL,'Trusted enterprise client','client',40,1),
+('Client 4','imgs/clients/client4.webp',NULL,NULL,'Trusted enterprise client','client',50,1),
+('Client 5','imgs/clients/client5.webp',NULL,NULL,'Trusted enterprise client','client',60,1),
+('Google','imgs/tech/google.svg',NULL,'https://cloud.google.com/','Technology partner','technology',10,1),
+('Microsoft','imgs/tech/microsoft.svg',NULL,'https://www.microsoft.com/','Technology partner','technology',20,1),
+('Meta','imgs/tech/meta.svg',NULL,'https://www.meta.com/','Technology partner','technology',30,1),
+('Amazon Web Services','imgs/tech/amazonwebservices.svg',NULL,'https://aws.amazon.com/','Technology partner','technology',40,1),
+('IBM','imgs/tech/ibm.svg',NULL,'https://www.ibm.com/','Technology partner','technology',50,1),
+('Oracle','imgs/tech/oracle.svg',NULL,'https://www.oracle.com/','Technology partner','technology',60,1),
+('SAP','imgs/tech/sap.svg',NULL,'https://www.sap.com/','Technology partner','technology',70,1),
+('Salesforce','imgs/tech/salesforce.svg',NULL,'https://www.salesforce.com/','Technology partner','technology',80,1),
+('Cisco','imgs/tech/cisco.svg',NULL,'https://www.cisco.com/','Technology partner','technology',90,1),
+('NVIDIA','imgs/tech/nvidia.svg',NULL,'https://www.nvidia.com/','Technology partner','technology',100,1),
+('Adobe','imgs/tech/adobe.svg',NULL,'https://www.adobe.com/','Technology partner','technology',110,1),
+('Dell Technologies','imgs/tech/dell.svg',NULL,'https://www.dell.com/','Technology partner','technology',120,1),
+('VMware','imgs/tech/vmware.svg',NULL,'https://www.vmware.com/','Technology partner','technology',130,1),
+('OpenAI','imgs/tech/openai.svg',NULL,'https://openai.com/','Technology partner','technology',140,1),
+('Palantir','imgs/tech/palantir.svg',NULL,'https://www.palantir.com/','Technology partner','technology',150,1),
+('Snowflake','imgs/tech/snowflake.svg',NULL,'https://www.snowflake.com/','Technology partner','technology',160,1),
+('Databricks','imgs/tech/databricks.svg',NULL,'https://www.databricks.com/','Technology partner','technology',170,1),
+('Atlassian','imgs/tech/atlassian.svg',NULL,'https://www.atlassian.com/','Technology partner','technology',180,1),
+('Zoom','imgs/tech/zoom.svg',NULL,'https://www.zoom.us/','Technology partner','technology',190,1),
+('Crunchbase','imgs/tech/crunchbase.svg',NULL,'https://www.crunchbase.com/','Technology partner','technology',200,1);
 
 INSERT INTO `social_links` (`platform`,`url`,`icon`,`sort_order`,`is_active`) VALUES
 ('LinkedIn','https://www.linkedin.com/company/corediva-tech-solutions','lab la-linkedin-in',10,1),
@@ -162,7 +195,7 @@ INSERT INTO `process_steps` (`title`,`subtitle`,`summary`,`icon`,`sort_order`,`i
 -- the moment the page lands on disk.
 -- ---------------------------------------------------------------------
 INSERT INTO `nav_items` (`id`,`parent_id`,`label`,`url`,`column_group`,`is_mega`,`mega_type`,`sort_order`,`is_active`) VALUES
-(1,NULL,'Home','#top',NULL,0,NULL,10,1),
+(1,NULL,'Home','/',NULL,0,NULL,10,1),
 (2,NULL,'Who We Are','about',NULL,0,NULL,20,1),
 (3,NULL,'Services','services',NULL,1,'services',30,1),
 (4,NULL,'Insights',NULL,NULL,0,NULL,40,1),

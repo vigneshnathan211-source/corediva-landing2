@@ -9,6 +9,28 @@
    the theme changes the whole site.
    ===================================================================== */
 
+/* Geist (Vercel, SIL OFL 1.1) -- self-hosted, replaces the Google Fonts
+   DM Sans/Yantramanav <link> in header.php. Variable font: one file covers
+   every weight 100-900, so every existing numeric font-weight declaration
+   in style.css/responsive.css keeps working unmodified. */
+@font-face {
+    font-family: 'Geist';
+    src: url('../fonts/geist/Geist-Variable.woff2') format('woff2-variations'),
+         url('../fonts/geist/Geist-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Geist';
+    src: url('../fonts/geist/Geist-Italic.woff2') format('woff2-variations'),
+         url('../fonts/geist/Geist-Italic.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
 :root {
     /* Aliases onto the theme's tokens -- no second palette. */
     --cd-ink:          var(--dark1);          /* #1C1C1C */
@@ -35,10 +57,22 @@
     --cd-gap: 24px;
     --cd-max: 1320px;
 
-    /* Syne is retired sitewide; this repoints every existing
-       var(--font_syne) reference (here and in the theme's own style.css)
-       to Yantramanav without editing the vendor stylesheets. */
+    /* Sitewide font swap to Geist -- repoints every existing var(--font_*)
+       reference (here and in the theme's own style.css/responsive.css) to
+       the self-hosted Geist variable font above, without editing the
+       vendor stylesheets. */
+    --font_dm: 'Geist', sans-serif;
+    --font_yantramanv: 'Geist', sans-serif;
     --font_syne: var(--font_yantramanv);
+}
+
+/* style.css:142 hardcodes `font-family: 'DM Sans', sans-serif;` on body as a
+   literal, not var(--font_dm), so the --font_dm repoint above never reached
+   it -- this is why the site kept rendering in the fallback sans-serif
+   after the Google Fonts <link> was removed. Same selector, loaded after,
+   wins on source order without editing the vendor file. */
+body {
+    font-family: var(--font_dm), sans-serif;
 }
 
 .cd-container {
@@ -2179,6 +2213,17 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     transition: color .25s var(--cd-ease-out);
 }
 
+/* Icon-only variant (technology partners): no name lockup, so the card runs
+   narrower and the mark itself carries the recognition. */
+.cd-marquee .cd-partner.cd-partner-compact {
+    min-width: 110px;
+}
+
+.cd-partner-mark-lg {
+    width: 64px;
+    height: 64px;
+}
+
 @media (hover: hover) and (pointer: fine) {
     /* Marks already sit in full colour, so hover lifts the card instead of
        restoring saturation. */
@@ -3231,8 +3276,358 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     background: var(--cd-accent);
 }
 
+/* ---------- Contact quick-links ---------- */
+
+.cd-contact-quick {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--cd-gap);
+    margin-top: -70px;
+    position: relative;
+    z-index: 2;
+}
+
+.cd-contact-quick-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 24px;
+    background: var(--cd-surface);
+    border-radius: var(--cd-radius-card);
+    box-shadow: var(--cd-shadow-lift);
+    transition: transform .2s var(--cd-ease-out), box-shadow .2s var(--cd-ease-out);
+}
+
+.cd-contact-quick-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(19, 81, 216, .14);
+}
+
+.cd-contact-quick-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--cd-accent-soft);
+    color: var(--cd-accent);
+    font-size: 20px;
+}
+
+.cd-contact-quick-label {
+    display: block;
+    font-size: 13px;
+    color: var(--cd-body);
+    margin-bottom: 2px;
+}
+
+.cd-contact-quick-value {
+    display: block;
+    font-family: var(--font_yantramanv), sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cd-ink);
+    transition: color .2s var(--cd-ease-out);
+}
+
+.cd-contact-quick-card:hover .cd-contact-quick-value {
+    color: var(--cd-accent);
+}
+
+@media (max-width: 991px) {
+    .cd-contact-quick {
+        grid-template-columns: 1fr;
+        margin-top: -40px;
+    }
+}
+
+/* ---------- Country-presence data visualization ---------- */
+
+.cd-presence-map-area {
+    padding: 90px 0;
+    background: #fff;
+}
+
+.cd-presence-map {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--cd-gap);
+    align-items: stretch;
+    margin-top: 48px;
+}
+
+/* Grid items default to min-width:auto, so a child sized by aspect-ratio
+   alone (no explicit width) blows out to its content's intrinsic size
+   instead of the track's width -- this is what overflowed the map into
+   the list column. width:100% + min-width:0 pin both children to their
+   track. */
+.cd-presence-map > * {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Dotted world map + pins. Pins are positioned in percent (see
+   map_projection() in includes/functions.php) so they stay correct at any
+   rendered width -- the container's aspect-ratio matches the SVG's own
+   viewBox (663:345) exactly, so no letterboxing to correct for. */
+.cd-presence-map-visual {
+    position: relative;
+    border-radius: var(--cd-radius-card);
+    background: var(--cd-surface-soft);
+    border: 1px solid var(--cd-line);
+    overflow: hidden;
+}
+
+.cd-presence-map-base {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    padding: 6%;
+    box-sizing: border-box;
+    opacity: .8;
+}
+
+.cd-presence-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.cd-presence-lines line {
+    stroke: var(--cd-accent-2);
+    stroke-width: .3;
+    stroke-dasharray: 2 1.4;
+    opacity: 0;
+    transition: opacity .3s var(--cd-ease-out);
+}
+
+.cd-presence-lines.is-connected line {
+    opacity: .6;
+}
+
+.cd-presence-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.cd-presence-pin-ring,
+.cd-presence-pin-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
+
+.cd-presence-pin-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--cd-accent-2);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .9);
+    transition: background-color .2s var(--cd-ease-out), width .2s var(--cd-ease-out), height .2s var(--cd-ease-out);
+}
+
+.cd-presence-pin-ring {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--cd-accent-2);
+    opacity: 0;
+}
+
+.cd-presence-pin-label {
+    position: relative;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--cd-ink);
+    background: var(--cd-surface);
+    padding: 2px 8px;
+    border-radius: var(--cd-radius-pill);
+    box-shadow: var(--cd-shadow);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity .2s var(--cd-ease-out), transform .2s var(--cd-ease-out);
+    pointer-events: none;
+}
+
+.cd-presence-pin.is-active .cd-presence-pin-dot {
+    background: var(--cd-accent);
+    width: 12px;
+    height: 12px;
+}
+
+.cd-presence-pin.is-active .cd-presence-pin-ring {
+    border-color: var(--cd-accent);
+    opacity: 1;
+    animation: cd-presence-pulse 2.2s var(--cd-ease-out) infinite;
+}
+
+.cd-presence-pin.is-active .cd-presence-pin-label,
+.cd-presence-pin-hq .cd-presence-pin-label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.cd-presence-pin-hq .cd-presence-pin-dot {
+    background: var(--cd-ink);
+}
+
+@keyframes cd-presence-pulse {
+    0%   { width: 9px;  height: 9px;  opacity: .9; }
+    100% { width: 34px; height: 34px; opacity: 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cd-presence-pin:hover .cd-presence-pin-label {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Country list + embed panel */
+.cd-presence-map-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cd-gap);
+}
+
+.cd-presence-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cd-presence-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--cd-surface-soft);
+    border: 1px solid var(--cd-line);
+    border-radius: var(--cd-radius-card);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s var(--cd-ease-out), background-color .2s var(--cd-ease-out);
+}
+
+.cd-presence-item:hover {
+    border-color: var(--cd-accent-2);
+}
+
+.cd-presence-item.is-active {
+    background: var(--cd-accent-soft);
+    border-color: var(--cd-accent);
+}
+
+.cd-presence-flag {
+    flex: none;
+    width: 24px;
+    height: 18px;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .06);
+}
+
+.cd-presence-item-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.cd-presence-item-name {
+    display: block;
+    font-family: var(--font_yantramanv), sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--cd-ink);
+}
+
+.cd-presence-item-role {
+    display: block;
+    font-size: 12px;
+    color: var(--cd-body);
+}
+
+.cd-presence-item.is-active .cd-presence-item-role {
+    color: var(--cd-accent);
+}
+
+.cd-presence-item-arrow {
+    flex: none;
+    font-size: 14px;
+    color: var(--cd-line);
+    transition: transform .2s var(--cd-ease-out), color .2s var(--cd-ease-out);
+}
+
+.cd-presence-item.is-active .cd-presence-item-arrow {
+    color: var(--cd-accent);
+    transform: translateX(2px);
+}
+
+.cd-map-embed {
+    position: relative;
+    flex: 1;
+    min-height: 220px;
+    border-radius: var(--cd-radius-card);
+    overflow: hidden;
+    border: 1px solid var(--cd-line);
+}
+
+.cd-map-embed-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 991px) {
+    .cd-presence-map {
+        grid-template-columns: 1fr;
+    }
+    .cd-presence-map-visual {
+        aspect-ratio: 663 / 345 !important;
+    }
+    .cd-map-embed {
+        min-height: 280px;
+    }
+}
+
+@media (max-width: 575px) {
+    .cd-presence-pin-label {
+        display: none;
+    }
+    .cd-presence-pin.is-active .cd-presence-pin-label,
+    .cd-presence-pin-hq .cd-presence-pin-label {
+        display: block;
+        font-size: 9px;
+        padding: 1px 6px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .cd-hero-video-bg video {
         display: none;
+    }
+    .cd-presence-pin.is-active .cd-presence-pin-ring {
+        animation: none;
+        opacity: .5;
     }
 }
