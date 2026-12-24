@@ -120,6 +120,15 @@ function image_srcset(string $path): string
     return asset($small) . ' 1600w, ' . asset($path) . ' 3840w';
 }
 
+/** src, plus srcset and sizes when the image has a 4K/1600 pair, for an <img>. */
+function image_attrs(string $path, string $sizes = '100vw'): string
+{
+    $srcset = image_srcset($path);
+
+    return 'src="' . esc(asset($path)) . '"'
+        . ($srcset !== '' ? ' srcset="' . esc($srcset) . '" sizes="' . esc($sizes) . '"' : '');
+}
+
 /**
  * Asset URL for content read outside the current request, e.g. an
  * emailed <img>. asset()/url() follow the request's Host header in
@@ -166,7 +175,8 @@ const SERVICE_CARD_IMAGE_FOLDERS = [
 ];
 
 /**
- * A service's card/banner image, or null if it has none yet.
+ * Path (relative to /assets/) of a service's card/banner image, or null if
+ * it has none yet. Print it with image_attrs().
  *
  * Prefers `services.banner_image`, the admin-uploaded path set via
  * admin/services.php (see admin_store_upload()). Services seeded before
@@ -180,7 +190,7 @@ const SERVICE_CARD_IMAGE_FOLDERS = [
 function service_card_image(array $service): ?string
 {
     if (!empty($service['banner_image'])) {
-        return asset($service['banner_image']);
+        return $service['banner_image'];
     }
 
     $folder = SERVICE_CARD_IMAGE_FOLDERS[$service['slug']] ?? null;
@@ -193,8 +203,8 @@ function service_card_image(array $service): ?string
         return null;
     }
 
-    foreach (glob($dir . '/*.{jpg,jpeg,png,webp}', GLOB_BRACE) as $file) {
-        return asset('imgs/services/' . $folder . '/' . basename($file));
+    foreach (glob($dir . '/*-3840.webp') ?: glob($dir . '/*.{jpg,jpeg,png,webp}', GLOB_BRACE) as $file) {
+        return 'imgs/services/' . $folder . '/' . basename($file);
     }
 
     return null;

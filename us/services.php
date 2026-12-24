@@ -66,7 +66,7 @@ include __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="hero-service-about">
-                    <img src="<?= esc(asset('imgs/hero-service-about.jpg')) ?>" alt="Corediva Tech Solutions delivery team at work">
+                    <img <?= image_attrs('imgs/global/office-desks-3840.webp', '(max-width: 1400px) 100vw, 1360px') ?> alt="Bright open-plan office with rows of workstations" loading="lazy">
                     <div class="hero-service-about-body">
                         <p>Every engagement runs through the same delivery model: a senior
                            engineer scopes the work, that same engineer ships it, and support
@@ -171,7 +171,7 @@ include __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="cd-rfq-col cd-rfq-media">
-                    <img src="<?= esc(asset('imgs/about-service-6.jpg')) ?>" alt="A Corediva engineer working through a client's codebase">
+                    <img <?= image_attrs('imgs/global/developer-desk-3840.webp', '(max-width: 991px) 100vw, 1500px') ?> alt="Code open on two monitors at a developer desk" loading="lazy">
                 </div>
             </div>
         </div>

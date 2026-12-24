@@ -590,7 +590,6 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     position: static;
 }
 
-.cd-has-mega:focus-within .cd-mega,
 .cd-panel-toggle[aria-expanded="true"] + .cd-mega {
     opacity: 1;
     visibility: visible;
@@ -779,7 +778,6 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     z-index: 150;
 }
 
-.cd-has-dropdown:focus-within .cd-dropdown,
 .cd-panel-toggle[aria-expanded="true"] + .cd-dropdown {
     opacity: 1;
     visibility: visible;
@@ -808,13 +806,20 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     transition: color .2s var(--cd-ease-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .cd-has-mega:hover .cd-mega,
-    .cd-has-dropdown:hover .cd-dropdown {
+/* aria-expanded is the only thing that opens a panel (corediva.js sets it on
+   hover, click and keyboard). A :hover or :focus-within rule beside it would
+   hold the panel open after the visitor closes it, so those are no-JS only. */
+@media (scripting: none) {
+    .cd-has-panel:hover > :is(.cd-mega, .cd-dropdown),
+    .cd-has-panel:focus-within > :is(.cd-mega, .cd-dropdown) {
+        display: block;
         opacity: 1;
         visibility: visible;
-        transform: translateY(0) scale(1);
+        transform: none;
     }
+}
+
+@media (hover: hover) and (pointer: fine) {
     .cd-mega-col a:hover {
         color: var(--cd-accent);
         transform: translateX(4px);
@@ -2782,13 +2787,6 @@ button.cd-panel-toggle:not(.cd-nav-link) {
         min-width: 0;
     }
 
-    .cd-has-mega:hover .cd-mega,
-    .cd-has-dropdown:hover .cd-dropdown,
-    .cd-has-mega:focus-within .cd-mega,
-    .cd-has-dropdown:focus-within .cd-dropdown {
-        display: none;
-    }
-
     .cd-panel-toggle[aria-expanded="true"] + .cd-mega,
     .cd-panel-toggle[aria-expanded="true"] + .cd-dropdown {
         display: block;
@@ -3741,7 +3739,7 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     width: 100%;
     max-width: var(--cd-max);
     margin: 0 auto;
-    padding: 0 24px 72px;
+    padding: 0 24px 96px; /* clears the floating WhatsApp button */
 }
 .cd-window-copy .section-title {
     color: #fff;
@@ -4036,7 +4034,6 @@ button.cd-panel-toggle:not(.cd-nav-link) {
 @media (max-width: 767px) {
     .cd-stack-card { grid-template-columns: minmax(0, 1fr); }
     .cd-stack-card img { order: -1; height: 210px; }
-    .cd-window-copy { padding-bottom: 48px; }
     .cd-window-copy p { font-size: 16.5px; }
 }
 
@@ -4115,3 +4112,8 @@ button.cd-panel-toggle:not(.cd-nav-link) {
 
 .cd-footer-legal a { display: inline-block; padding: 12px 5px; margin: -12px -5px; color: rgba(255, 255, 255, .85); }
 .cd-footer-legal a:hover { color: #fff; }
+
+/* The width/height attributes would otherwise pin the photo at 480px tall on phones. */
+.hero-service-about img {
+    height: auto;
+}

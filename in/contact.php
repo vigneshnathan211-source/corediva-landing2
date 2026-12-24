@@ -107,7 +107,7 @@ include __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="cd-rfq-col cd-rfq-media">
-                    <img src="<?= esc(asset('imgs/about-service-7.jpg')) ?>" alt="A Corediva engineer on a client call">
+                    <img <?= image_attrs('imgs/global/planning-desk-3840.webp', '(max-width: 991px) 100vw, 1500px') ?> alt="Working through project figures on a laptop" loading="lazy">
                 </div>
             </div>
         </div>

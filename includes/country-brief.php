@@ -24,7 +24,7 @@ const COUNTRY_BRIEFS = [
             ['Working hours', 'Meetings and support on SGT (UTC+8).'],
             ['How customers reach you', 'WhatsApp first, wired into your CRM so after-hours enquiries still get a reply.'],
         ],
-        'window' => ['Built for the pace of Singapore.', 'Orders, enquiries and stock move all day here. We connect the systems behind them so your team works from one set of numbers.', 'imgs/global/port-dusk.webp', 'Container port cranes working at dusk'],
+        'window' => ['Built for the pace of Singapore.', 'Orders, enquiries and stock move all day here. We connect the systems behind them so your team works from one set of numbers.', 'imgs/global/port-dusk-3840.webp', 'Container port cranes at dusk with the yard lights on'],
     ],
     'ae' => [
         'answer' => 'Corediva Tech Solutions builds ERP and CRM systems, WhatsApp and AI chatbots, websites, mobile apps and cloud infrastructure for businesses in the UAE. A company representative in the UAE coordinates locally, and our engineers deliver from Tiruchirapalli, India, priced in dirhams.',
@@ -35,7 +35,7 @@ const COUNTRY_BRIEFS = [
             ['Working hours', 'Meetings and support on Gulf Standard Time (UTC+4), Monday to Friday.'],
             ['How customers reach you', 'WhatsApp first, wired into your CRM so every enquiry has an owner.'],
         ],
-        'window' => ['Systems that keep trade moving.', 'From the quote to the VAT return, the same record follows the job. No re-keying between sales, stock and accounts.', 'imgs/global/port-dusk.webp', 'Container port cranes working at dusk'],
+        'window' => ['Systems that keep trade moving.', 'From the quote to the VAT return, the same record follows the job. No re-keying between sales, stock and accounts.', 'imgs/global/port-dusk-3840.webp', 'Container port cranes at dusk with the yard lights on'],
     ],
     'us' => [
         'answer' => 'Corediva Tech Solutions builds ERP and CRM systems, AI chatbots, websites, mobile apps and cloud infrastructure for businesses in the United States. Work is delivered remotely from Tiruchirapalli, India, with meeting hours that overlap US time zones, and priced in US dollars.',
@@ -46,7 +46,7 @@ const COUNTRY_BRIEFS = [
             ['Working hours', 'Meetings scheduled to overlap Eastern through Pacific time.'],
             ['Local page', 'Texas businesses have a dedicated page covering Austin, Dallas and Houston.'],
         ],
-        'window' => ['Infrastructure that scales by the state.', 'Sell into one state or all fifty. Tax, stock and customer records stay in one system while the rules around them change.', 'imgs/global/datacenter.webp', 'Rows of servers in a data centre'],
+        'window' => ['Infrastructure that scales by the state.', 'Sell into one state or all fifty. Tax, stock and customer records stay in one system while the rules around them change.', 'imgs/global/server-cabling-3840.webp', 'Network cabling and status lights in a data centre'],
     ],
     'uk' => [
         'answer' => 'Corediva Tech Solutions builds ERP and CRM systems, AI chatbots, websites, mobile apps and cloud infrastructure for businesses in the United Kingdom. A company representative in the UK coordinates locally, and our engineers deliver from Tiruchirapalli, India, priced in pounds sterling.',
@@ -57,7 +57,7 @@ const COUNTRY_BRIEFS = [
             ['Working hours', 'Meetings and support on GMT and BST.'],
             ['Hosting', 'Workloads can be placed in UK or EU cloud regions, agreed during scoping.'],
         ],
-        'window' => ['One team behind every system.', 'The engineer who scopes your project is the one who ships it, and the one who answers when something needs changing.', 'imgs/global/engineering-team.webp', 'Corediva engineers working at their desks'],
+        'window' => ['One team behind every system.', 'The engineer who scopes your project is the one who ships it, and the one who answers when something needs changing.', 'imgs/global/engineering-team-3840.webp', 'Corediva engineers working at their desks'],
     ],
     'au' => [
         'answer' => 'Corediva Tech Solutions builds ERP and CRM systems, AI chatbots, websites, mobile apps and cloud infrastructure for businesses in Australia. Work is delivered remotely from Tiruchirapalli, India, with hours that span AEST through AWST, and priced in Australian dollars.',
@@ -68,7 +68,7 @@ const COUNTRY_BRIEFS = [
             ['Working hours', 'Meetings and support from AEST through AWST.'],
             ['Hosting', 'Workloads can be placed in Australian cloud regions, agreed during scoping.'],
         ],
-        'window' => ['Coast to coast, on one system.', 'Sites, warehouses and field teams in different time zones, all reading the same stock, jobs and invoices.', 'imgs/global/warehouse.webp', 'Warehouse racking stacked with goods'],
+        'window' => ['Coast to coast, on one system.', 'Sites, warehouses and field teams in different time zones, all reading the same stock, jobs and invoices.', 'imgs/global/warehouse-aisle-3840.webp', 'Warehouse aisle with racking stacked to the ceiling'],
     ],
     'in' => [
         'answer' => 'Corediva Tech Solutions is headquartered in Tiruchirapalli, Tamil Nadu, with a representative in Coimbatore. We build ERP and CRM systems, WhatsApp and AI chatbots, websites, mobile apps and cloud infrastructure for businesses across India, priced in rupees.',
@@ -79,7 +79,7 @@ const COUNTRY_BRIEFS = [
             ['Working hours', 'Meetings and support on IST (UTC+5:30), in person around Trichy and Coimbatore.'],
             ['How customers reach you', 'WhatsApp first, wired into your CRM so every enquiry has an owner.'],
         ],
-        'window' => ['Built here, supported here.', 'Our engineers sit in Trichy. Clients in Tamil Nadu can meet the people writing the code, not only join a call.', 'imgs/global/engineering-team.webp', 'Corediva engineers working at their desks'],
+        'window' => ['Built here, supported here.', 'Our engineers sit in Trichy. Clients in Tamil Nadu can meet the people writing the code, not only join a call.', 'imgs/global/engineering-team-3840.webp', 'Corediva engineers working at their desks'],
     ],
     'my' => [
         'answer' => 'Corediva Tech Solutions builds ERP and CRM systems, WhatsApp and AI chatbots, websites, mobile apps and cloud infrastructure for businesses in Malaysia. Work is delivered remotely from Tiruchirapalli, India, on Malaysian time, and priced in ringgit.',
@@ -90,7 +90,7 @@ const COUNTRY_BRIEFS = [
             ['Working hours', 'Meetings and support on MYT (UTC+8).'],
             ['How customers reach you', 'WhatsApp first, wired into your CRM so after-hours enquiries still get a reply.'],
         ],
-        'window' => ['Ready for e-Invoicing, not catching up.', 'Invoices, stock and payments share one record, so submitting to LHDN is a step in the workflow and not a month-end project.', 'imgs/global/warehouse.webp', 'Warehouse racking stacked with goods'],
+        'window' => ['Ready for e-Invoicing, not catching up.', 'Invoices, stock and payments share one record, so submitting to LHDN is a step in the workflow and not a month-end project.', 'imgs/global/warehouse-aisle-3840.webp', 'Warehouse aisle with racking stacked to the ceiling'],
     ],
 ];
 

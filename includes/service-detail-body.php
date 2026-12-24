@@ -30,7 +30,7 @@ $heroBanner = service_card_image($detailService);
 <?php if ($heroBanner): ?>
                 <div class="cd-hero-video-content cd-hero-photo-banner">
                     <div class="cd-hero-video-bg" aria-hidden="true">
-                        <img src="<?= esc($heroBanner) ?>" alt="">
+                        <img <?= image_attrs($heroBanner, '(max-width: 991px) 178vh, 1600px') ?> alt="" fetchpriority="high">
                         <div class="cd-hero-video-overlay"></div>
                     </div>
 <?php endif; ?>
@@ -79,7 +79,7 @@ $heroBanner = service_card_image($detailService);
                 </div>
 
                 <div class="cd-rfq-col cd-rfq-media">
-                    <img src="<?= esc(asset('imgs/service-details.jpg')) ?>" alt="Corediva engineer working on a client engagement">
+                    <img <?= image_attrs('imgs/global/code-screens-3840.webp', '(max-width: 991px) 100vw, 1500px') ?> alt="Source code open across two screens" loading="lazy">
                 </div>
             </div>
         </div>

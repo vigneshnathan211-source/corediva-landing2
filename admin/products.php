@@ -514,7 +514,7 @@ $activeNav = 'products';
             <div class="cd-admin-form-row" data-section-fields="image_feature">
                 <div>
                     <label for="media_url">Image URL</label>
-                    <input type="text" id="media_url" name="media_url" value="<?= esc($editingSection['media_url'] ?? '') ?>" placeholder="/assets/imgs/service-details.jpg">
+                    <input type="text" id="media_url" name="media_url" value="<?= esc($editingSection['media_url'] ?? '') ?>" placeholder="/assets/imgs/features/web-development-3840.webp">
                 </div>
                 <div>
                     <label for="media_alt">Image alt text</label>

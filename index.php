@@ -44,11 +44,11 @@ $marketNotes = [
 ];
 
 $practice = [
-    'Web & App Dev'   => ['Websites and apps that carry real work', 'Corporate sites, online stores, customer portals and mobile apps, connected to the systems behind them.', 'imgs/global/svc-web.webp', 'Usage charts on a laptop screen'],
-    'ERP & CRM'       => ['One record for the whole business', 'Finance, stock, HR and sales on the same data, whether that is a custom build, SAP, Salesforce or Zoho.', 'imgs/global/svc-erp.webp', 'Business dashboard open on a laptop'],
+    'Web & App Dev'   => ['Websites and apps that carry real work', 'Corporate sites, online stores, customer portals and mobile apps, connected to the systems behind them.', 'imgs/services/web-dev/web-dev-1600.webp', 'Code open on a laptop at a white desk'],
+    'ERP & CRM'       => ['One record for the whole business', 'Finance, stock, HR and sales on the same data, whether that is a custom build, SAP, Salesforce or Zoho.', 'imgs/services/erp-crm/erp-crm-1600.webp', 'Performance dashboard on a laptop screen'],
     'AI & Automation' => ['Every enquiry answered, every handoff automatic', 'WhatsApp and web chatbots that qualify leads, and workflows that end the copying between tools.', 'imgs/global/svc-ai.webp', 'Corediva engineer at a workstation'],
     'IT & Cloud'      => ['Infrastructure someone is watching', 'Microsoft 365, AWS and Azure hosting, security hardening and day-to-day IT support.', 'imgs/global/svc-cloud.webp', 'Corediva engineer with a laptop beside server racks'],
-    'Marketing'       => ['Demand to match the systems', 'Search, design, video and corporate events from the team that built the site they lead to.', 'imgs/global/svc-marketing.webp', 'Website analytics report on a screen'],
+    'Marketing'       => ['Demand to match the systems', 'Search, design, video and corporate events from the team that built the site they lead to.', 'imgs/services/digital-marketing/digital-marketing-1600.webp', 'Website analytics report open on a laptop'],
 ];
 
 $pageTitle = 'ERP, AI, Cloud & Web Development Company | Corediva Global';
@@ -86,7 +86,7 @@ include __DIR__ . '/includes/header.php';
 $window = [
     'heading' => 'The systems behind the business.',
     'text'    => 'Quotes, stock, invoices and customers in one place, so your team stops re-typing the same job into five tools.',
-    'image'   => 'imgs/global/port-dusk.webp',
+    'image'   => 'imgs/global/port-dusk-1600.webp',
     'video'   => 'video/global-port.mp4',
     'alt'     => 'Corediva engineer and a client walking through a container port',
 ];

@@ -166,8 +166,8 @@ include __DIR__ . '/../includes/header.php';
                     <a href="<?= esc(whatsapp_url()) ?>" target="_blank" rel="noopener" class="theme-btn">Talk to our team</a>
                 </div>
 
-                <img src="<?= esc(asset('imgs/hero-company-about.jpg')) ?>"
-                     alt="<?= esc(setting('about_image_alt')) ?>" loading="lazy" width="1360" height="480">
+                <img <?= image_attrs('imgs/global/office-building-3840.webp', '(max-width: 1400px) 100vw, 1360px') ?>
+                     alt="Curved glass office building against a clear sky" loading="lazy" width="1360" height="480">
 
                 <div class="hero-service-about-body">
                     <p>Corediva Tech Solutions has spent

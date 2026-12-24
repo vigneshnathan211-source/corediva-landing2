@@ -57,14 +57,47 @@
         });
     }
 
-    // On desktop the panels open on hover via CSS; the button only needs to
-    // drive them for keyboard and touch. On mobile they behave as accordions.
+    // On desktop the panels open on mouse hover, and the button toggles them for
+    // click, touch and keyboard. On mobile they behave as accordions.
+    var hoverTimer = null;
+    var hoverOpenedAt = 0;
+
     toggles.forEach(function (toggle) {
+        var item = toggle.closest('.cd-has-panel');
+
         toggle.addEventListener('click', function (e) {
             e.preventDefault();
+            clearTimeout(hoverTimer);
             var open = toggle.getAttribute('aria-expanded') === 'true';
+            // Hover has only just opened it: this click meant "open" too.
+            if (open && Date.now() - hoverOpenedAt < 400) { return; }
             closeAllPanels(toggle);
             toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+
+        item.addEventListener('pointerenter', function (e) {
+            if (e.pointerType !== 'mouse' || mobileQuery.matches) { return; }
+            clearTimeout(hoverTimer);
+            if (toggle.getAttribute('aria-expanded') === 'true') { return; }
+            // The short wait stops a panel flashing open as the mouse passes by.
+            hoverTimer = setTimeout(function () {
+                closeAllPanels(toggle);
+                toggle.setAttribute('aria-expanded', 'true');
+                hoverOpenedAt = Date.now();
+            }, 80);
+        });
+
+        item.addEventListener('pointerleave', function (e) {
+            if (e.pointerType !== 'mouse' || mobileQuery.matches) { return; }
+            clearTimeout(hoverTimer);
+            // Long enough to cross the gap between the menu bar and the panel.
+            hoverTimer = setTimeout(function () { closeAllPanels(null); }, 220);
+        });
+
+        item.addEventListener('focusout', function (e) {
+            if (!mobileQuery.matches && e.relatedTarget && !item.contains(e.relatedTarget)) {
+                toggle.setAttribute('aria-expanded', 'false');
+            }
         });
     });
 
@@ -92,7 +125,13 @@
     });
 
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { closeAllPanels(null); }
+        if (e.key !== 'Escape') { return; }
+        clearTimeout(hoverTimer);
+        toggles.forEach(function (t) {
+            // Don't strand keyboard focus inside a panel that is about to hide.
+            if (t.getAttribute('aria-expanded') === 'true' && t.nextElementSibling.contains(document.activeElement)) { t.focus(); }
+        });
+        closeAllPanels(null);
     });
 
     // Reset state when crossing the mobile breakpoint, so a menu left open on

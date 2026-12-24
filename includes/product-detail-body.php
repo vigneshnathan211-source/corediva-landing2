@@ -84,7 +84,7 @@ if (isset(PRODUCT_MEDIA[$product['slug']])) {
                 </div>
 
                 <div class="cd-rfq-col cd-rfq-media">
-                    <img src="<?= esc(asset('imgs/service-details.jpg')) ?>" alt="Corediva engineer working on a client engagement">
+                    <img <?= image_attrs('imgs/global/code-screens-3840.webp', '(max-width: 991px) 100vw, 1500px') ?> alt="Source code open across two screens" loading="lazy">
                 </div>
             </div>
         </div>

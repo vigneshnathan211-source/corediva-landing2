@@ -66,7 +66,7 @@ include __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="hero-service-about">
-                    <img src="<?= esc(asset('imgs/hero-service-about.jpg')) ?>" alt="Corediva Tech Solutions delivery team at work">
+                    <img <?= image_attrs('imgs/global/office-desks-3840.webp', '(max-width: 1400px) 100vw, 1360px') ?> alt="Bright open-plan office with rows of workstations" loading="lazy">
                     <div class="hero-service-about-body">
                         <p>Every engagement runs through the same delivery model: a senior
                            engineer scopes the work, that same engineer ships it, and support
@@ -104,7 +104,7 @@ include __DIR__ . '/../includes/header.php';
 <?php if ($cardImage): ?>
                     <a href="<?= esc(service_url($svc['slug'], $country)) ?>" class="service-card cd-service-card-media">
                         <div class="cd-service-card-media-wrap">
-                            <img src="<?= esc($cardImage) ?>" alt="" loading="lazy">
+                            <img <?= image_attrs($cardImage, '(max-width: 767px) 100vw, 400px') ?> alt="" loading="lazy">
                         </div>
                         <div class="cd-service-card-body">
                             <h4><?= esc($svc['title']) ?></h4>
@@ -184,7 +184,7 @@ include __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="cd-rfq-col cd-rfq-media">
-                    <img src="<?= esc(asset('imgs/about-service-6.jpg')) ?>" alt="A Corediva engineer working through a client's codebase">
+                    <img <?= image_attrs('imgs/global/developer-desk-3840.webp', '(max-width: 991px) 100vw, 1500px') ?> alt="Code open on two monitors at a developer desk" loading="lazy">
                 </div>
             </div>
         </div>

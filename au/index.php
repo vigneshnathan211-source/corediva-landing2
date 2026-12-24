@@ -197,8 +197,8 @@ include __DIR__ . '/../includes/lead-form.php';
                     <a href="<?= esc(whatsapp_url()) ?>" target="_blank" rel="noopener" class="theme-btn">Talk to our team</a>
                 </div>
                 <div class="cd-about-media">
-                    <img src="<?= esc(asset('imgs/about-service-2.png')) ?>"
-                         alt="<?= esc(setting('about_image_alt')) ?>" loading="lazy" width="560" height="420">
+                    <img <?= image_attrs('imgs/global/office-loft-3840.webp', '(max-width: 991px) 100vw, 880px') ?>
+                         alt="Desks and plants in a converted loft office" loading="lazy" width="1600" height="900">
                 </div>
             </div>
         </div>

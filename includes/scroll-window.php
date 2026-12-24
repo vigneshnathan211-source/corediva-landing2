@@ -22,7 +22,7 @@ declare(strict_types=1);
                     <source data-src="<?= esc(asset($window['video'])) ?>" type="video/mp4">
                 </video>
 <?php else: ?>
-                <img src="<?= esc(asset($window['image'])) ?>" srcset="<?= esc(image_srcset($window['image'])) ?>" sizes="100vw" alt="<?= esc($window['alt']) ?>" loading="lazy" width="1600" height="900">
+                <img src="<?= esc(asset($window['image'])) ?>" srcset="<?= esc(image_srcset($window['image'])) ?>" sizes="max(100vw, 178vh)" alt="<?= esc($window['alt']) ?>" loading="lazy" width="1600" height="900">
 <?php endif; ?>
             </div>
             <div class="cd-window-copy">
