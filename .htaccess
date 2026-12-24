@@ -11,21 +11,19 @@ DirectoryIndex index.php index.html
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # ---- Sitemap ----
-    RewriteRule ^sitemap\.xml$ /sitemap.xml.php [L]
+    # ---- Sitemap, robots, llms: generated so URLs follow app.base_url ----
+    RewriteRule ^(sitemap\.xml|robots\.txt|llms\.txt)$ /$1.php [L]
 
     # ---- Clean URLs for blog posts and case studies ----
-    RewriteRule ^(sg|ae|us|uk|au|in|my)/blog/([a-z0-9-]+)/?$ \
-        /$1/blog/post.php?slug=$2 [L,QSA]
+    RewriteRule ^(sg|ae|us|uk|au|in|my)/blog/([a-z0-9-]+)/?$ /$1/blog/post.php?slug=$2 [L,QSA]
 
-    RewriteRule ^(sg|ae|us|uk|au|in|my)/case-studies/([a-z0-9-]+)/?$ \
-        /$1/case-studies/view.php?slug=$2 [L,QSA]
+    RewriteRule ^(sg|ae|us|uk|au|in|my)/case-studies/([a-z0-9-]+)/?$ /$1/case-studies/view.php?slug=$2 [L,QSA]
 
     # ---- Extensionless pages: /sg/services/web-development-singapore/ ----
     # Files stay flat on disk (web-development-singapore.php); only the URL
-    # is clean. Skips anything that already resolves to a real file or dir.
+    # is clean. No !-d test: /sg/services/ is both a folder and services.php,
+    # and the page must win or the folder answers 403.
     RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{DOCUMENT_ROOT}/$1.php -f
     RewriteRule ^(.+?)/?$ /$1.php [L]
 

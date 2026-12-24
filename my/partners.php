@@ -42,7 +42,7 @@ $featuredProducts  = array_values(array_filter(get_products($countryId), static 
 
 $pageSeo = get_page_seo('partners', $countryId);
 $seo = [
-    'title'            => $pageSeo['meta_title'] ?? 'Partners & Technologies | Corediva Tech Solutions',
+    'title'            => $pageSeo['meta_title'] ?? ('Partners & Technologies in ' . country_in_sentence($country) . ' | Corediva Tech Solutions'),
     'description'      => $pageSeo['meta_description'] ?? ('The alliances, engineering stack and platform integrations behind '
                          . "Corediva Tech Solutions' delivery for Malaysian businesses."),
     'canonical'        => 'my/partners/',

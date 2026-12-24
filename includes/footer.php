@@ -30,7 +30,7 @@ $footerCountries = array_map(
             <div class="custom-container">
                 <div class="cd-footer-top-grid">
                     <div class="cd-footer-brand">
-                        <a href="<?= esc(country_url($country['code'])) ?>" class="logo">
+                        <a href="<?= esc($homeHref) ?>" class="logo">
                             <img src="<?= esc(asset('imgs/corediva-logo-white.png')) ?>"
                                  alt="<?= esc(setting('site_name')) ?>" width="200" height="25" />
                         </a>
@@ -58,7 +58,7 @@ $footerCountries = array_map(
                         <h3>Services</h3>
                         <ul>
 <?php foreach ($footerServices as $svc): ?>
-                            <li><a href="#services"><?= esc($svc['title']) ?></a></li>
+                            <li><a href="<?= esc(service_url($svc['slug'], $country)) ?>"><?= esc($svc['title']) ?></a></li>
 <?php endforeach; ?>
                         </ul>
                     </div>
@@ -67,7 +67,7 @@ $footerCountries = array_map(
                         <h3>Products</h3>
                         <ul>
 <?php foreach ($footerProducts as $prod): ?>
-                            <li><a href="#products"><?= esc($prod['display_title']) ?></a></li>
+                            <li><a href="<?= esc(product_url($prod['slug'], $country)) ?>"><?= esc($prod['display_title']) ?></a></li>
 <?php endforeach; ?>
                         </ul>
                     </div>
@@ -75,6 +75,7 @@ $footerCountries = array_map(
                     <div class="footer-links">
                         <h3>Markets</h3>
                         <ul>
+                            <li><a href="<?= esc(url()) ?>">Global</a></li>
 <?php foreach ($footerCountries as $c): ?>
                             <li>
 <?php if ($c['built']): ?>
@@ -139,6 +140,9 @@ $footerCountries = array_map(
                     <ul class="cd-footer-legal">
                         <li><span class="cd-footer-pending">Privacy Policy</span></li>
                         <li><span class="cd-footer-pending">Terms of Service</span></li>
+<?php if (is_file(doc_root() . '/admin/login.php')): ?>
+                        <li><a href="<?= esc(url('admin/login.php')) ?>" rel="nofollow">Login</a></li>
+<?php endif; ?>
                     </ul>
                 </div>
             </div>
@@ -159,11 +163,13 @@ $footerCountries = array_map(
 <script src="<?= esc(asset('js/jquery-3.7.0.min.js')) ?>"></script>
 <script src="<?= esc(asset('js/bootstrap.bundle.min.js')) ?>"></script>
 <script src="<?= esc(asset('js/gsap.min.js')) ?>"></script>
+<script src="<?= esc(asset('js/ScrollTrigger.min.js')) ?>"></script>
 <script src="<?= esc(asset('js/Draggable.min.js')) ?>"></script>
 <script src="<?= esc(asset('js/swiper-bundle.min.js')) ?>"></script>
 <script src="<?= esc(asset('js/client-marquee.js')) ?>"></script>
 <script src="<?= esc(asset('js/theme-custom.js')) ?>"></script>
 <script src="<?= esc(asset('js/corediva.js')) ?>"></script>
+<script src="<?= esc(asset('js/scroll-motion.js')) ?>"></script>
 
 </body>
 </html>

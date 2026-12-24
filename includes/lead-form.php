@@ -93,7 +93,9 @@ $formId       = $isHero ? 'hero' : ($isRfq ? 'rfq' : 'main');
     <form method="post" action="#<?= $formId ?>-form" class="cd-form" novalidate>
         <input type="hidden" name="form" value="lead">
         <input type="hidden" name="csrf_token" value="<?= esc(csrf_token()) ?>">
+<?php if (empty($isGlobal)): ?>
         <input type="hidden" name="country_code" value="<?= esc($country['code']) ?>">
+<?php endif; ?>
         <input type="hidden" name="source_url" value="<?= esc($sourceUrl) ?>">
 
         <?php /* Honeypot: hidden from humans, irresistible to bots. */ ?>
@@ -116,14 +118,28 @@ $formId       = $isHero ? 'hero' : ($isRfq ? 'rfq' : 'main');
                    value="<?= esc($_POST['email'] ?? '') ?>">
         </div>
 
+<?php if (!empty($isGlobal)): ?>
+        <div class="cd-field">
+            <label for="country-<?= $formId ?>">Where is your business based?</label>
+            <select id="country-<?= $formId ?>" name="country_code">
+                <option value="">Somewhere else</option>
+<?php foreach (get_countries() as $c): ?>
+                <option value="<?= esc($c['code']) ?>"<?= ($_POST['country_code'] ?? '') === $c['code'] ? ' selected' : '' ?>><?= esc($c['name']) ?></option>
+<?php endforeach; ?>
+            </select>
+        </div>
+<?php endif; ?>
+
         <div class="cd-field">
             <label for="phone-<?= $formId ?>">WhatsApp / Mobile</label>
             <div class="cd-phone-row">
+<?php if (empty($isGlobal)): ?>
                 <span class="cd-dial-code" aria-hidden="true">
                     <strong><?= esc(strtoupper($country['code'])) ?></strong> <?= esc($country['dial_code']) ?>
                 </span>
+<?php endif; ?>
                 <input type="tel" id="phone-<?= $formId ?>" name="phone"
-                       autocomplete="tel" placeholder="9876 5432"
+                       autocomplete="tel" placeholder="<?= empty($isGlobal) ? '9876 5432' : 'Include your country code' ?>"
                        value="<?= esc($_POST['phone'] ?? '') ?>">
             </div>
         </div>
@@ -165,7 +181,7 @@ $formId       = $isHero ? 'hero' : ($isRfq ? 'rfq' : 'main');
 
         <p class="cd-form-note">
             No spam. Your details go straight to our engineering team.
-            <?php if ($note = compliance_note_for_country($country['code'])): ?><?= esc($note) ?><?php endif; ?>
+            <?php if (empty($isGlobal) && $note = compliance_note_for_country($country['code'])): ?><?= esc($note) ?><?php endif; ?>
         </p>
     </form>
 

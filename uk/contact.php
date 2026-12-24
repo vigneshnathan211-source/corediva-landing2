@@ -32,7 +32,7 @@ $pageSeo = get_page_seo('contact', (int) $country['id']);
 $seo = [
     'title'            => $pageSeo['meta_title'] ?? 'Contact Us | Corediva Tech Solutions United Kingdom',
     'description'      => $pageSeo['meta_description'] ?? ('Talk to the engineers building your ERP, CRM, AI or cloud project. '
-                         . "Replies within {$country['dial_code']} business hours, no sales call required."),
+                         . 'Replies within ' . setting('response_time_hours', '4') . ' business hours, no sales call required.'),
     'canonical'        => 'uk/contact/',
     'hreflang_pattern' => 'contact',
     'noindex'          => (bool) ($pageSeo['is_noindex'] ?? false),

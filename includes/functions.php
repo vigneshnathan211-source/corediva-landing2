@@ -107,6 +107,20 @@ function asset(string $path): string
 }
 
 /**
+ * srcset for an image stored as a {name}-3840.webp / {name}-1600.webp pair;
+ * '' for any other image. Keeps 4K files for screens that can use them.
+ */
+function image_srcset(string $path): string
+{
+    $path  = preg_replace('#^/?assets/#', '', $path);
+    $small = str_replace('-3840.', '-1600.', $path);
+    if ($small === $path || !is_file(dirname(__DIR__) . '/assets/' . $small)) {
+        return '';
+    }
+    return asset($small) . ' 1600w, ' . asset($path) . ' 3840w';
+}
+
+/**
  * Asset URL for content read outside the current request, e.g. an
  * emailed <img>. asset()/url() follow the request's Host header in
  * debug mode so a page renders correctly from whatever local or tunnel
@@ -383,6 +397,12 @@ function get_countries(): array
     return $cache;
 }
 
+/** Country name as it reads mid-sentence: "the UAE", but plain "Singapore". */
+function country_in_sentence(array $country): string
+{
+    return ['ae' => 'the UAE', 'us' => 'the United States', 'uk' => 'the United Kingdom'][$country['code']] ?? $country['name'];
+}
+
 function get_region(int $country_id, string $region_code): ?array
 {
     return db_one(
@@ -549,7 +569,7 @@ function render_service_sections(array $sections, array $service, array $country
                     <div class="custom-container cd-svc-image-feature-row">
                         <div class="cd-svc-image-feature-media">
                             <?php if (!empty($section['media_url'])): ?>
-                            <img src="<?= esc($section['media_url']) ?>" alt="<?= esc($section['media_alt'] ?? '') ?>" loading="lazy">
+                            <img src="<?= esc($section['media_url']) ?>" srcset="<?= esc(image_srcset($section['media_url'])) ?>" sizes="(max-width: 991px) 100vw, 50vw" alt="<?= esc($section['media_alt'] ?? '') ?>" loading="lazy">
                             <?php endif; ?>
                         </div>
                         <div class="cd-svc-image-feature-body">
@@ -736,7 +756,7 @@ function render_product_sections(array $sections, array $product, array $country
                     <div class="custom-container cd-svc-image-feature-row">
                         <div class="cd-svc-image-feature-media">
                             <?php if (!empty($section['media_url'])): ?>
-                            <img src="<?= esc($section['media_url']) ?>" alt="<?= esc($section['media_alt'] ?? '') ?>" loading="lazy">
+                            <img src="<?= esc($section['media_url']) ?>" srcset="<?= esc(image_srcset($section['media_url'])) ?>" sizes="(max-width: 991px) 100vw, 50vw" alt="<?= esc($section['media_alt'] ?? '') ?>" loading="lazy">
                             <?php endif; ?>
                         </div>
                         <div class="cd-svc-image-feature-body">
@@ -1057,11 +1077,13 @@ function hreflang_map(string $pattern = ''): array
 {
     $map = [];
     foreach (get_countries() as $c) {
-        $path = str_replace('{suffix}', $c['slug_suffix'], $pattern);
+        $path = trim(str_replace('{suffix}', $c['slug_suffix'], $pattern), '/');
         if (!is_file(path_to_file($c['code'], $path))) {
             continue;
         }
-        $map[$c['hreflang']] = url($c['code'] . '/' . ltrim($path, '/'));
+        // Trailing slash always: an alternate must match its page's own
+        // canonical byte for byte or Google drops the pair.
+        $map[$c['hreflang']] = url($c['code'] . '/' . ($path !== '' ? $path . '/' : ''));
     }
     return $map;
 }
@@ -1082,7 +1104,7 @@ function render_seo_tags(array $opts): void
     $title       = $opts['title'] ?? setting('site_name', 'Corediva Tech Solutions');
     $description = $opts['description'] ?? setting('site_tagline', '');
     $canonical   = url($opts['canonical'] ?? '');
-    $image       = $opts['image'] ?? asset(ltrim((string) setting('logo_url', 'imgs/corediva-logo.png'), '/'));
+    $image       = $opts['image'] ?? asset('imgs/og-corediva.jpg');
     $type        = $opts['type'] ?? 'website';
     $siteName    = setting('site_name', 'Corediva Tech Solutions');
 
@@ -1109,10 +1131,10 @@ function render_seo_tags(array $opts): void
 
             $defaultCode = (string) cfg('app.default_country', 'sg');
             $defaultRow  = get_country($defaultCode);
-            $xDefault    = $opts['x_default'] ?? ($defaultCode . '/' . ltrim(
-                str_replace('{suffix}', $defaultRow['slug_suffix'] ?? '', $opts['hreflang_pattern']),
-                '/'
-            ));
+            // Country homes fall back to the global page at /; every other page
+            // has no global version, so it falls back to the primary market.
+            $path        = trim(str_replace('{suffix}', $defaultRow['slug_suffix'] ?? '', $opts['hreflang_pattern']), '/');
+            $xDefault    = $opts['x_default'] ?? ($path === '' ? '' : $defaultCode . '/' . $path . '/');
 
             if (isset($alternates[$defaultRow['hreflang'] ?? ''])) {
                 echo '    <link rel="alternate" hreflang="x-default" href="' . esc(url($xDefault)) . "\">\n";
@@ -1148,6 +1170,17 @@ function render_schema_organization(): void
 {
     $sameAs = array_column(get_social_links(), 'url');
 
+    $hq     = array_values(array_filter(get_offices(), static fn (array $o): bool => (bool) $o['is_hq']))[0] ?? null;
+
+    emit_jsonld([
+        '@context'  => 'https://schema.org',
+        '@type'     => 'WebSite',
+        '@id'       => url('#website'),
+        'url'       => url(),
+        'name'      => setting('site_name'),
+        'publisher' => ['@id' => url('#organization')],
+    ]);
+
     emit_jsonld([
         '@context'    => 'https://schema.org',
         '@type'       => 'Organization',
@@ -1159,6 +1192,17 @@ function render_schema_organization(): void
         'description' => setting('site_tagline'),
         'foundingDate' => setting('founding_year'),
         'sameAs'      => array_values($sameAs),
+        'address'     => $hq ? [
+            '@type'           => 'PostalAddress',
+            'streetAddress'   => $hq['address'],
+            'addressLocality' => $hq['city'],
+            'addressCountry'  => 'IN',
+        ] : null,
+        'areaServed'  => array_map(
+            static fn (array $c): array => ['@type' => 'Country', 'name' => $c['name']],
+            get_countries()
+        ),
+        'knowsAbout'  => array_column(get_services(), 'title'),
         'contactPoint' => [[
             '@type'             => 'ContactPoint',
             'contactType'       => 'sales',

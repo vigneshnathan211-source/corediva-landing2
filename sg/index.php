@@ -30,7 +30,6 @@ $features = get_hero_feature_rows($countryId);
 $stats    = get_stats();
 $services = get_services();
 $products = get_products($countryId);
-$partners = get_partners('homepage');
 $faqs     = get_faqs('home', null, $countryId);
 
 $processSteps  = get_process_steps();
@@ -125,53 +124,7 @@ include __DIR__ . '/../includes/lead-form.php';
         </div>
     </section>
 
-    <!-- Partner band: sits directly under the hero as supporting proof.
-         No eyebrow or section heading here, since a logo wall this close to
-         the hero is a trust signal, not a destination section. -->
-    <section class="cd-partner-band" id="partners">
-        <div class="cd-container">
-            <p class="cd-partner-lead">Payments, cloud and banking partners we build on</p>
-
-            <?php
-            /* Running marquee, as on the theme's client strip.
-             *
-             * Built in CSS rather than reusing the theme's client-marquee.js:
-             * that script drives the loop from a window scroll listener, which
-             * fires on every scroll frame, and it has no reduced-motion path.
-             * A CSS keyframe translation runs off the main thread, pauses on
-             * hover, and stops outright for prefers-reduced-motion.
-             *
-             * Five partners do not fill the viewport, so the set is rendered
-             * twice and translated by exactly -50% for a seamless wrap. The
-             * duplicate is aria-hidden so a screen reader hears each partner
-             * once.
-             *
-             * Mark + name lockup rather than bare marks: the available icons
-             * are glyph-only monograms (PayPal's "P", Payoneer's swoosh) that
-             * identify nobody on their own. No category caption under each,
-             * which would turn a logo row into a caption grid.
-             */
-            ?>
-            <div class="cd-marquee">
-                <ul class="cd-marquee-track">
-<?php for ($pass = 0; $pass < 2; $pass++): ?>
-<?php foreach ($partners as $partner): ?>
-                    <li class="cd-partner simple-shadow"<?= $pass ? ' aria-hidden="true"' : '' ?>>
-                        <a href="<?= esc($partner['url'] ?: '#') ?>" target="_blank" rel="noopener"
-                           <?= $pass ? 'tabindex="-1" ' : '' ?>title="<?= esc($partner['name'] . ': ' . $partner['description']) ?>">
-<?php if ($partner['logo']): ?>
-                            <img class="cd-partner-mark" src="<?= esc(asset($partner['logo'])) ?>"
-                                 alt="" aria-hidden="true" width="36" height="36">
-<?php endif; ?>
-                            <span class="cd-partner-name"><?= esc($partner['name']) ?></span>
-                        </a>
-                    </li>
-<?php endforeach; ?>
-<?php endfor; ?>
-                </ul>
-            </div>
-        </div>
-    </section>
+<?php include __DIR__ . '/../includes/partner-band.php'; ?>
 
     <!-- Stats -->
     <section class="cd-stats">
@@ -186,6 +139,8 @@ include __DIR__ . '/../includes/lead-form.php';
             </div>
         </div>
     </section>
+
+<?php include __DIR__ . '/../includes/country-brief.php'; ?>
 
     <!-- Services -->
     <section class="service-area" id="services">
@@ -214,11 +169,11 @@ include __DIR__ . '/../includes/lead-form.php';
                 <h3 class="cd-service-group-title"><?= esc($category) ?></h3>
                 <div class="cd-service-grid">
 <?php foreach ($items as $svc): ?>
-                    <article class="service-card simple-shadow">
+                    <a href="<?= esc(service_url($svc['slug'], $country)) ?>" class="service-card simple-shadow">
                         <i class="<?= esc($svc['icon']) ?> cd-service-icon" aria-hidden="true"></i>
                         <h4><?= esc($svc['title']) ?></h4>
                         <p><?= esc($svc['short_description']) ?></p>
-                    </article>
+                    </a>
 <?php endforeach; ?>
                 </div>
             </div>
@@ -328,14 +283,14 @@ if (!$isSerpentine) {
             <div class="section-header text-center">
                 <h5 class="section-subtitle">PRODUCTS</h5>
                 <h2 class="section-title">Detailing of our products</h2>
-                <p>Twelve platforms already running in production. Deploy as-is, or use one as the
+                <p>Fourteen platforms built by our own engineers. Deploy as-is, or use one as the
                    foundation for something built to your process.</p>
             </div>
 
             <?php
             /* The theme's case-studio tabs pair each panel with two product
              * screenshots. We have none: the source export used generic stock
-             * photography for all twelve, so any image here would be a stand-in
+             * photography for the first twelve, so any image here would be a stand-in
              * pretending to be the product. The panel leads with a summary card
              * instead, and the products in that group sit beside it.
              */
@@ -364,7 +319,7 @@ if (!$isSerpentine) {
 
                             <div class="cd-tab-lead">
                                 <h3><?= esc($group) ?></h3>
-                                <p><?= count($productGroups[$group]) ?> of our twelve platforms sit in this
+                                <p><?= count($productGroups[$group]) ?> of our fourteen platforms sit in this
                                    group. Each ships as a working product and can be extended to match how
                                    your business already operates.</p>
                                 <a href="<?= esc(whatsapp_url()) ?>" target="_blank" rel="noopener" class="theme-btn2">

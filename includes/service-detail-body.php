@@ -56,16 +56,20 @@ $heroBanner = service_card_image($detailService);
         </div>
     </section>
 
-<?php if (empty($sections)): ?>
-    <section class="about-area cd-svc-richtext">
-        <div class="custom-container cd-svc-richtext-inner">
-            <p class="cd-svc-prose">We're still building out this page's detail sections. In the meantime, tell us
-               what you need below and we'll reply within <?= esc(setting('response_time_hours', '4')) ?> hours.</p>
+<?php /* Country-specific copy: the part of this page no other market shares. */ ?>
+<?php if (!empty($content['local_proof'])): ?>
+    <section class="cd-local">
+        <div class="custom-container cd-local-inner">
+            <h2 class="cd-svc-heading">How it works in <?= esc(country_in_sentence($country)) ?></h2>
+            <div class="cd-svc-prose">
+                <?= $content['local_proof'] ?>
+                <?= $content['compliance_note'] ?? '' ?>
+            </div>
         </div>
     </section>
-<?php else: ?>
-    <?php render_service_sections($sections, $detailService, $country); ?>
 <?php endif; ?>
+
+    <?php render_service_sections($sections, $detailService, $country); ?>
 
     <section class="about-area cd-rfq-area">
         <div class="custom-container">

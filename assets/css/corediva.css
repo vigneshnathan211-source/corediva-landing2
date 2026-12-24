@@ -536,16 +536,8 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     gap: 20px;
 }
 
-.cd-login-link {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--cd-ink);
-    transition: color .2s var(--cd-ease-out);
-}
-
 @media (hover: hover) and (pointer: fine) {
-    .cd-nav-item:hover > .cd-nav-link,
-    .cd-login-link:hover {
+    .cd-nav-item:hover > .cd-nav-link {
         color: var(--cd-accent);
     }
 }
@@ -3631,3 +3623,495 @@ button.cd-panel-toggle:not(.cd-nav-link) {
         opacity: .5;
     }
 }
+
+/* =====================================================================
+   Global home + shared scroll sections (scroll-motion.js)
+   Pinned layouts live behind html.cd-motion, which only the script sets,
+   so without JS or with reduced motion everything below simply flows.
+   ===================================================================== */
+
+/* ---------- Partner strip additions ---------- */
+
+.cd-partner-band .cd-marquee + .cd-partner-lead {
+    margin-top: 26px;
+}
+.cd-partner .cd-partner-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 72px;
+    padding: 10px 18px;
+}
+.cd-client-logo {
+    width: 150px;
+    height: 48px;
+    object-fit: contain;
+}
+.cd-marquee-slow .cd-marquee-track {
+    animation-duration: 90s;
+}
+@media (prefers-reduced-motion: reduce) {
+    .cd-marquee-slow .cd-marquee-track { animation: none; }
+}
+
+/* ---------- Global hero ---------- */
+
+.cd-global-hero {
+    padding: 72px 0 40px;
+    text-align: center;
+}
+.cd-global-title {
+    font-size: clamp(34px, 5vw, 68px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--cd-ink);
+    max-width: 18ch;
+    margin: 0 auto 22px;
+    text-wrap: balance;
+}
+.cd-global-title span {
+    color: var(--cd-accent);
+}
+.cd-global-hero .cd-hero-sub {
+    margin: 0 auto 32px;
+    max-width: 58ch;
+    text-wrap: pretty;
+}
+.cd-market-picker ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.cd-market-picker a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 8px 20px;
+    border: 1px solid var(--cd-line);
+    border-radius: var(--cd-radius-pill);
+    background: #fff;
+    color: var(--cd-ink);
+    font-size: 15px;
+    font-weight: 600;
+    transition: border-color .2s var(--cd-ease-out), color .2s var(--cd-ease-out);
+}
+.cd-market-picker a:focus-visible,
+.cd-market h3 a:focus-visible {
+    outline: 2px solid var(--cd-accent);
+    outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .cd-market-picker a:hover { border-color: var(--cd-accent); color: var(--cd-accent); }
+}
+
+/* ---------- Window to full bleed ---------- */
+
+.cd-window-stage {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+.cd-window-media {
+    position: absolute;
+    inset: 0;
+    background: #0A0E1C;
+}
+.cd-window-media > * {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.cd-window-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 12, 28, .1) 25%, rgba(8, 12, 28, .85) 100%);
+}
+.cd-window-copy {
+    position: relative;
+    width: 100%;
+    max-width: var(--cd-max);
+    margin: 0 auto;
+    padding: 0 24px 72px;
+}
+.cd-window-copy .section-title {
+    color: #fff;
+    max-width: 16ch;
+    font-size: clamp(32px, 4.6vw, 62px);
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+.cd-window-copy p {
+    color: rgba(255, 255, 255, .92);
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 52ch;
+    margin: 0;
+}
+.cd-motion .cd-window {
+    height: 190vh;
+}
+.cd-motion .cd-window-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+}
+
+/* ---------- Direct answer + facts table ---------- */
+
+.cd-brief {
+    padding: 90px 0;
+}
+.cd-brief-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 72px;
+    align-items: start;
+}
+.cd-brief-answer .section-title {
+    margin-bottom: 22px;
+    text-wrap: balance;
+}
+.cd-brief-answer p {
+    color: var(--cd-body);
+    font-size: 17px;
+    line-height: 1.75;
+    margin-bottom: 18px;
+    max-width: 62ch;
+}
+.cd-brief-answer p a,
+.cd-brief-table a {
+    color: var(--cd-accent);
+}
+.cd-brief-answer .theme-btn {
+    margin-top: 10px;
+}
+.cd-brief-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.cd-brief-table caption {
+    caption-side: top;
+    padding: 0 0 14px;
+    color: var(--cd-ink);
+    font-weight: 600;
+    font-size: 17px;
+}
+.cd-brief-table th,
+.cd-brief-table td {
+    padding: 16px 0;
+    border-top: 1px solid var(--cd-line);
+    vertical-align: top;
+    text-align: left;
+    line-height: 1.6;
+    font-size: 15.5px;
+}
+.cd-brief-table th {
+    width: 34%;
+    padding-right: 20px;
+    font-weight: 600;
+    color: var(--cd-ink);
+}
+.cd-brief-table td {
+    color: var(--cd-body);
+}
+
+/* ---------- Markets ---------- */
+
+.cd-markets {
+    background: var(--cd-surface-soft);
+    padding: 90px 0;
+}
+.cd-markets .section-title {
+    margin-bottom: 36px;
+}
+.cd-markets-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: var(--cd-gap);
+    max-width: var(--cd-max);
+    margin: 0 auto;
+    padding: 0 24px;
+    list-style: none;
+}
+.cd-market {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 28px;
+    background: #fff;
+    border: 1px solid var(--cd-line);
+    border-radius: var(--cd-radius-card);
+}
+.cd-market-flag {
+    width: 44px !important;
+    height: 33px;
+    line-height: 33px !important;
+    border-radius: 4px;
+    margin-bottom: 22px;
+}
+.cd-market h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.cd-market h3 a {
+    color: var(--cd-ink);
+}
+.cd-market p {
+    color: var(--cd-body);
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+.cd-market .cd-market-role {
+    color: var(--cd-accent);
+    font-weight: 600;
+    font-size: 14.5px;
+}
+.cd-market-links {
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+}
+.cd-market-links a {
+    display: block;
+    padding: 11px 0;
+    border-top: 1px solid var(--cd-line);
+    color: var(--cd-ink);
+    font-weight: 500;
+}
+@media (hover: hover) and (pointer: fine) {
+    .cd-market h3 a:hover,
+    .cd-market-links a:hover { color: var(--cd-accent); }
+}
+.cd-markets.is-sideways {
+    padding: 0;
+}
+.is-sideways .cd-markets-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding-top: 80px; /* sticky header */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+.is-sideways .cd-markets-track {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    margin: 0;
+    padding: 0 max(24px, calc((100vw - var(--cd-max)) / 2));
+    will-change: transform;
+}
+.is-sideways .cd-market {
+    width: 370px;
+    min-height: 420px;
+}
+
+/* ---------- Stacking service panels ---------- */
+
+.cd-stack-area {
+    padding: 90px 0;
+}
+.cd-stack-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: #fff;
+    border: 1px solid var(--cd-line);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+.cd-stack-card:nth-child(even) {
+    background: #14171F;
+    border-color: #14171F;
+}
+.cd-stack-copy {
+    padding: clamp(28px, 4vw, 60px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.cd-stack-copy h3 {
+    font-size: clamp(24px, 2.8vw, 40px);
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--cd-ink);
+    margin-bottom: 14px;
+    text-wrap: balance;
+}
+.cd-stack-copy p {
+    color: var(--cd-body);
+    font-size: 17px;
+    line-height: 1.65;
+    margin-bottom: 24px;
+    max-width: 46ch;
+}
+.cd-stack-copy ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.cd-stack-copy li {
+    padding: 10px 0;
+    border-top: 1px solid var(--cd-line);
+    color: var(--cd-ink);
+    font-weight: 500;
+}
+.cd-stack-card:nth-child(even) h3,
+.cd-stack-card:nth-child(even) li {
+    color: #fff;
+}
+.cd-stack-card:nth-child(even) p {
+    color: rgba(255, 255, 255, .82);
+}
+.cd-stack-card:nth-child(even) li {
+    border-color: rgba(255, 255, 255, .18);
+}
+.cd-stack-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+@media (min-width: 992px) and (min-height: 620px) {
+    .cd-motion .cd-stack-card {
+        position: sticky;
+        top: 110px;
+        height: min(520px, calc(100vh - 150px));
+        transform-origin: 50% 0;
+    }
+    .cd-motion .cd-stack-card img {
+        position: absolute;
+        inset: 0 0 0 50%;
+        width: 50%;
+    }
+}
+
+/* ---------- Global FAQ + form ---------- */
+
+.cd-global-ask-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 470px);
+    gap: 72px;
+    align-items: start;
+}
+.cd-global-ask .section-title {
+    margin-bottom: 30px;
+}
+
+/* ---------- Local copy on service / product pages ---------- */
+
+.cd-local {
+    padding: 70px 0;
+    background: var(--cd-surface-soft);
+}
+.cd-local-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 20px 72px;
+}
+.cd-local .cd-svc-prose {
+    font-size: 17px;
+}
+
+@media (max-width: 991px) {
+    .cd-brief-grid,
+    .cd-global-ask-grid,
+    .cd-local-inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .cd-local-inner { gap: 18px; }
+    .cd-brief, .cd-markets, .cd-stack-area { padding: 64px 0; }
+    .cd-global-hero { padding: 48px 0 28px; }
+}
+@media (max-width: 767px) {
+    .cd-stack-card { grid-template-columns: minmax(0, 1fr); }
+    .cd-stack-card img { order: -1; height: 210px; }
+    .cd-window-copy { padding-bottom: 48px; }
+    .cd-window-copy p { font-size: 16.5px; }
+}
+
+/* The theme clips every <section>, and a clipped ancestor disables
+   position: sticky. These three pin their contents, so they opt out. */
+.cd-window,
+.cd-markets,
+.cd-stack-area {
+    overflow: visible;
+}
+
+.cd-stack-area .section-header { margin-bottom: 40px; }
+
+/* ---------- New-product photo cards ---------- */
+
+.cd-spotlight { padding: 90px 0; }
+.cd-spotlight .section-header { margin-bottom: 36px; }
+.cd-spotlight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+.cd-spotlight-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--cd-line);
+    border-radius: var(--cd-radius-card);
+    background: #fff;
+    color: var(--cd-ink);
+    transition: transform .25s var(--cd-ease-out), border-color .25s var(--cd-ease-out), box-shadow .25s var(--cd-ease-out);
+}
+.cd-spotlight-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform .5s var(--cd-ease-out);
+}
+.cd-spotlight-copy {
+    position: relative;
+    display: block;
+    flex: 1;
+    padding: 24px 28px 28px;
+    background: #fff;
+}
+.cd-spotlight-copy h3 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+.cd-spotlight-copy p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #454545;
+}
+.cd-spotlight-card:focus-visible { outline: 3px solid var(--cd-accent); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+    .cd-spotlight-card:hover {
+        border-color: var(--cd-accent-2);
+        box-shadow: var(--cd-shadow-lift);
+    }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .cd-spotlight-card:hover { transform: translateY(-4px); }
+    .cd-spotlight-card:hover img { transform: scale(1.03); }
+}
+@media (max-width: 991px) {
+    .cd-spotlight { padding: 64px 0; scroll-margin-top: 24px; }
+}
+@media (max-width: 767px) {
+    .cd-spotlight-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.cd-footer-legal a { display: inline-block; padding: 12px 5px; margin: -12px -5px; color: rgba(255, 255, 255, .85); }
+.cd-footer-legal a:hover { color: #fff; }

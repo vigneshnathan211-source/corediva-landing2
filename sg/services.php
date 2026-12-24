@@ -29,7 +29,7 @@ $categoryCount       = count($servicesByCategory);
 
 $pageSeo = get_page_seo('services', (int) $country['id']);
 $seo = [
-    'title'            => $pageSeo['meta_title'] ?? 'What We Do | IT, ERP & AI Services | Corediva Tech Solutions',
+    'title'            => $pageSeo['meta_title'] ?? ('IT, ERP & AI Services in ' . country_in_sentence($country) . ' | Corediva Tech Solutions'),
     'description'      => $pageSeo['meta_description'] ?? ("Sixteen services across web, ERP, AI and cloud, delivered by one "
                          . "accountable team. See everything Corediva Tech Solutions builds for "
                          . "Singapore SMEs."),

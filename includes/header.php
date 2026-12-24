@@ -9,6 +9,8 @@
  *
  * Optional:
  *   $region   array   row from `regions` (Texas). Suppresses hreflang.
+ *   $isGlobal bool    true on the site-root page only. $country is then just
+ *                     the market the nav links resolve to, not the page's own.
  */
 
 declare(strict_types=1);
@@ -23,6 +25,8 @@ if (!isset($country) || !is_array($country)) {
 ensure_session();
 
 $seo = $seo ?? [];
+$isGlobal = $isGlobal ?? false;
+$homeHref = $isGlobal ? url() : country_url($country['code']);
 
 // A region page is a geo-targeted page inside a country, not a locale of its
 // own -- so it must not advertise hreflang alternates.
@@ -44,10 +48,9 @@ $flagIso = static fn (string $code): string => $code === 'uk' ? 'gb' : $code;
 $contactTarget = nav_target('contact', $country);
 $contactHref   = $contactTarget ?? whatsapp_url();
 $contactExtern = $contactTarget === null;
-$loginHref   = is_file(doc_root() . '/admin/login.php') ? url('admin/login.php') : null;
 ?>
 <!DOCTYPE html>
-<html lang="<?= esc($country['hreflang']) ?>">
+<html lang="<?= esc($isGlobal ? 'en' : $country['hreflang']) ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -70,7 +73,9 @@ $loginHref   = is_file(doc_root() . '/admin/login.php') ? url('admin/login.php')
 
 <?php
 render_schema_organization();
-render_schema_localbusiness($country);
+if (!$isGlobal) {
+    render_schema_localbusiness($country);
+}
 ?>
 </head>
 
@@ -112,15 +117,27 @@ render_schema_localbusiness($country);
                     <div class="cd-country-switch">
                         <button type="button" class="cd-country-toggle" id="country-switcher"
                                 aria-haspopup="true" aria-expanded="false" aria-controls="cd-country-menu">
+<?php if ($isGlobal): ?>
+                            <i class="las la-globe" aria-hidden="true"></i>
+                            <span class="cd-country-code">Global</span>
+<?php else: ?>
                             <span class="fi fi-<?= esc($flagIso($country['code'])) ?> cd-country-flag" aria-hidden="true"></span>
                             <span class="cd-country-code"><?= esc(strtoupper($country['code'])) ?></span>
+<?php endif; ?>
                             <i class="las la-angle-down" aria-hidden="true"></i>
                         </button>
                         <ul class="cd-country-menu" id="cd-country-menu" role="menu" aria-label="Choose your country">
+                            <li role="none">
+                                <a role="menuitem" href="<?= esc(url()) ?>" class="cd-country-option<?= $isGlobal ? ' is-active' : '' ?>">
+                                    <i class="las la-globe cd-country-flag" aria-hidden="true"></i>
+                                    <span class="cd-country-code">All</span>
+                                    <span class="cd-country-name">Global</span>
+                                </a>
+                            </li>
 <?php foreach (get_countries() as $c): ?>
                             <li role="none">
                                 <a role="menuitem" href="<?= esc(country_url($c['code'])) ?>"
-                                   class="cd-country-option<?= $c['code'] === $country['code'] ? ' is-active' : '' ?>">
+                                   class="cd-country-option<?= !$isGlobal && $c['code'] === $country['code'] ? ' is-active' : '' ?>">
                                     <span class="fi fi-<?= esc($flagIso($c['code'])) ?> cd-country-flag" aria-hidden="true"></span>
                                     <span class="cd-country-code"><?= esc(strtoupper($c['code'])) ?></span>
                                     <span class="cd-country-name"><?= esc($c['name']) ?></span>
@@ -140,7 +157,7 @@ render_schema_localbusiness($country);
         <div class="cd-container">
             <div class="cd-header-inner">
 
-                <a href="<?= esc(country_url($country['code'])) ?>" class="cd-logo">
+                <a href="<?= esc($homeHref) ?>" class="cd-logo">
                     <img src="<?= esc(asset('imgs/corediva-logo.png')) ?>"
                          alt="<?= esc(setting('site_name')) ?>" width="200" height="25">
                 </a>
@@ -157,7 +174,7 @@ render_schema_localbusiness($country);
     $megaType    = $item['mega_type'];
     $isMega      = in_array($megaType, ['services', 'products'], true);
     $hasChildren = !empty($item['children']);
-    $href        = nav_target($item['url'], $country);
+    $href        = $item['url'] === '/' ? $homeHref : nav_target($item['url'], $country);
 
     /* Both mega panels share one shell (link groups + social/contact footer
        + promo rail); only the columns and the "not sure" copy differ, so
@@ -313,9 +330,6 @@ render_schema_localbusiness($country);
                     </ul>
 
                     <div class="cd-nav-actions">
-<?php if ($loginHref): ?>
-                        <a href="<?= esc($loginHref) ?>" class="cd-login-link">Login</a>
-<?php endif; ?>
                         <a href="<?= esc($contactHref) ?>" class="theme-btn"<?= $contactExtern ? ' target="_blank" rel="noopener"' : '' ?>>Contact Us</a>
                     </div>
                 </nav>

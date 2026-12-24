@@ -22,7 +22,7 @@ require_once __DIR__ . '/includes/functions.php';
 header('Content-Type: application/xml; charset=UTF-8');
 
 /** @var array<int,array{loc:string,lastmod?:?string}> $urls */
-$urls = [];
+$urls = [['loc' => url()]];
 
 foreach (get_countries() as $country) {
     $code      = $country['code'];
@@ -34,6 +34,7 @@ foreach (get_countries() as $country) {
         'services'     => 'services',
         'products'     => 'products',
         'partners'     => 'partners',
+        'contact'      => 'contact',
         'blog'         => 'blog',
         'case-studies' => 'case-studies',
     ];
