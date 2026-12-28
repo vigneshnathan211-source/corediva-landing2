@@ -1451,6 +1451,21 @@ function csrf_verify(?string $token): bool
 // =====================================================================
 
 /**
+ * True if the text reads like form spam: a link in the name, three or more
+ * links, link markup, or a stock spam phrase.
+ *
+ * ponytail: fixed phrase list; add Cloudflare Turnstile if spam still gets through.
+ */
+function lead_looks_like_spam(string $name, string $message): bool
+{
+    $link = '~https?://(www\.)?|www\.~i';
+
+    return preg_match($link, $name) === 1
+        || preg_match_all($link, $message) >= 3
+        || preg_match('~<a\s|\[url=|\b(viagra|cialis|casino|onlyfans|escorts?|guest posts?|forex trading|payday loans?)\b~i', $name . ' ' . $message) === 1;
+}
+
+/**
  * Validate and store a lead.
  *
  * @return array{ok:bool, errors:array<string>, id:?int}
@@ -1486,13 +1501,23 @@ function save_lead(array $post): array
         return ['ok' => false, 'errors' => $errors, 'id' => null];
     }
 
-    // Rate limit per IP.
+    // Both checks below tell the visitor what to do, so a real person who
+    // trips one can still get through. Autofill can beat 3 seconds.
+    if (time() - (int) ($_SESSION['lead_form_seen'] ?? time()) < 3) {
+        return ['ok' => false, 'errors' => ['That was very quick. Please check your details and send the form again.'], 'id' => null];
+    }
+    if (lead_looks_like_spam($name, $message)) {
+        return ['ok' => false, 'errors' => ['Our spam filter stopped this message. Please remove any links and send it again, or message us on WhatsApp.'], 'id' => null];
+    }
+
+    // Rate limit per IP, and per email address so the confirmation email
+    // can't be used to flood somebody else's inbox.
     $ip  = client_ip_binary();
     $max = (int) cfg('security.lead_max_per_hour', 5);
     if ($ip !== null) {
         $recent = (int) db_value(
-            'SELECT COUNT(*) FROM leads WHERE ip = ? AND created_at > (NOW() - INTERVAL 1 HOUR)',
-            [$ip]
+            'SELECT COUNT(*) FROM leads WHERE (ip = ? OR email = ?) AND created_at > (NOW() - INTERVAL 1 HOUR)',
+            [$ip, $email]
         );
         if ($recent >= $max) {
             return ['ok' => false, 'errors' => ['Too many submissions. Please try again later.'], 'id' => null];
@@ -1528,19 +1553,28 @@ function save_lead(array $post): array
     // Best-effort: the lead is already captured in the DB above regardless
     // of whether either email goes out, so a mail failure here must not
     // turn a successful submission into an error response for the visitor.
-    require_once __DIR__ . '/mailer.php';
-    send_lead_notifications(
-        [
-            'name'             => $name,
-            'email'            => $email,
-            'phone'            => $phone !== '' ? $phone : null,
-            'country_code'     => $ccode !== '' ? $ccode : null,
-            'service_interest' => $service !== '' ? $service : null,
-            'message'          => $message !== '' ? $message : null,
-            'source_url'       => $sourceUrl,
-        ],
-        $country
-    );
+    // Sent after the page has gone out: two SMTP sends take about 6 seconds,
+    // and the visitor should not wait (or click again) for them.
+    $lead = [
+        'name'             => $name,
+        'email'            => $email,
+        'phone'            => $phone !== '' ? $phone : null,
+        'country_code'     => $ccode !== '' ? $ccode : null,
+        'service_interest' => $service !== '' ? $service : null,
+        'message'          => $message !== '' ? $message : null,
+        'source_url'       => $sourceUrl,
+    ];
+    register_shutdown_function(static function () use ($lead, $country): void {
+        ignore_user_abort(true);
+        session_write_close();
+        if (function_exists('litespeed_finish_request')) {
+            litespeed_finish_request();
+        } elseif (function_exists('fastcgi_finish_request')) {
+            fastcgi_finish_request();
+        }
+        require_once __DIR__ . '/mailer.php';
+        send_lead_notifications($lead, $country);
+    });
 
     return ['ok' => true, 'errors' => [], 'id' => $leadId];
 }

@@ -57,6 +57,10 @@ $showHeader   = $isHero || $isRfq;
 $showMessage  = $lead_variant === 'full' || $isRfq;
 $sourceUrl    = ($_SERVER['REQUEST_URI'] ?? '/');
 $formId       = $isHero ? 'hero' : ($isRfq ? 'rfq' : 'main');
+
+// First time this visitor saw a form; save_lead() rejects instant posts.
+ensure_session();
+$_SESSION['lead_form_seen'] ??= time();
 ?>
 
 <div class="lead-form-wrap<?= $isHero ? ' cd-hero-form' : '' ?><?= $isRfq ? ' cd-rfq-form' : '' ?>" id="<?= $formId ?>-form">

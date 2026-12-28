@@ -22,7 +22,7 @@ use PHPMailer\PHPMailer\PHPMailer;
  * false so callers can decide how to degrade instead of fataling the
  * request.
  */
-function send_mail(string $toEmail, string $toName, string $subject, string $bodyHtml, string $bodyText = ''): bool
+function send_mail(string $toEmail, string $toName, string $subject, string $bodyHtml, string $bodyText = '', string $replyTo = ''): bool
 {
     $mail = new PHPMailer(true);
 
@@ -41,6 +41,9 @@ function send_mail(string $toEmail, string $toName, string $subject, string $bod
 
         $mail->setFrom((string) cfg('mail.from_email'), (string) cfg('mail.from_name', ''));
         $mail->addAddress($toEmail, $toName);
+        if ($replyTo !== '') {
+            $mail->addReplyTo($replyTo);
+        }
 
         $mail->isHTML(true);
         $mail->Subject = $subject;
@@ -201,7 +204,9 @@ function send_lead_notifications(array $lead, ?array $country): void
             $notifyTo,
             (string) setting('site_name', 'Corediva Tech Solutions'),
             'New enquiry: ' . $lead['name'] . ($country ? ' (' . $country['name'] . ')' : ''),
-            lead_internal_notification_html($lead, $country)
+            lead_internal_notification_html($lead, $country),
+            '',
+            $lead['email']
         );
     }
 
