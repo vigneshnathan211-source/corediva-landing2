@@ -35,9 +35,19 @@ include __DIR__ . '/../includes/header.php';
     <section class="hero-service-wrap hero-section-wrap">
         <div class="hero-section-content-wrap">
             <div class="custom-container">
-                <div class="hero-section-content text-center">
-                    <h1 class="section-title">Guides for UAE businesses</h1>
-                    <p>Straight answers on tax changes, software and websites, from the engineers who build them.</p>
+                <div class="cd-hero-video-content cd-hero-photo-banner">
+                    <div class="cd-hero-video-bg" aria-hidden="true">
+                        <img <?= image_attrs('imgs/global/planning-desk-3840.webp', '(max-width: 991px) 178vh, 1600px') ?> alt="" fetchpriority="high">
+                        <div class="cd-hero-video-overlay"></div>
+                    </div>
+                    <div class="hero-section-content text-center">
+                        <div class="section-subtitle">Blog</div>
+                        <h1 class="section-title">Guides for UAE businesses</h1>
+                        <p>Straight answers on tax changes, software and websites, from the engineers who build them.</p>
+                        <div class="cd-hero-service-cta">
+                            <a href="#posts" class="theme-btn">Read the Guides <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
