@@ -11,6 +11,46 @@ DirectoryIndex index.php index.html
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # ---- Singapore section moved to coredivaglobal.com (added 2026-12-28) ----
+    # One site for Singapore, so these pages pass their ranking to it.
+    RewriteRule ^sg/about/?$ https://www.coredivaglobal.com/about/ [R=301,L]
+    RewriteRule ^sg/contact/?$ https://www.coredivaglobal.com/contact/ [R=301,L]
+    RewriteRule ^sg/blog/?$ https://www.coredivaglobal.com/blog/ [R=301,L]
+    RewriteRule ^sg/case-studies/?$ https://www.coredivaglobal.com/our-work/ [R=301,L]
+    RewriteRule ^sg/services/web-development-singapore/?$ https://www.coredivaglobal.com/corporate-website-design-singapore/ [R=301,L]
+    RewriteRule ^sg/services/erp-crm-singapore/?$ https://www.coredivaglobal.com/erp-system-singapore/ [R=301,L]
+    RewriteRule ^sg/services/ai-solutions-singapore/?$ https://www.coredivaglobal.com/ai-chatbot-singapore/ [R=301,L]
+    RewriteRule ^sg/services/microsoft-365-singapore/?$ https://www.coredivaglobal.com/microsoft-365-setup-singapore/ [R=301,L]
+    RewriteRule ^sg/services/sap-singapore/?$ https://www.coredivaglobal.com/sap-business-one-singapore/ [R=301,L]
+    RewriteRule ^sg/services/salesforce-singapore/?$ https://www.coredivaglobal.com/salesforce-consultant-singapore/ [R=301,L]
+    RewriteRule ^sg/services/zoho-singapore/?$ https://www.coredivaglobal.com/crm-system-singapore/ [R=301,L]
+    RewriteRule ^sg/services/digital-marketing-singapore/?$ https://www.coredivaglobal.com/digital-marketing-singapore/ [R=301,L]
+    RewriteRule ^sg/services/graphic-design-singapore/?$ https://www.coredivaglobal.com/graphic-design-singapore/ [R=301,L]
+    RewriteRule ^sg/services/video-editing-singapore/?$ https://www.coredivaglobal.com/video-editing-services-singapore/ [R=301,L]
+    RewriteRule ^sg/services/corporate-events-singapore/?$ https://www.coredivaglobal.com/corporate-event-planner-singapore/ [R=301,L]
+    RewriteRule ^sg/services/managed-it-services-singapore/?$ https://www.coredivaglobal.com/managed-it-services-singapore/ [R=301,L]
+    RewriteRule ^sg/services/cybersecurity-singapore/?$ https://www.coredivaglobal.com/cybersecurity-services-singapore/ [R=301,L]
+    RewriteRule ^sg/services/mobile-app-development-singapore/?$ https://www.coredivaglobal.com/mobile-app-development-singapore/ [R=301,L]
+    RewriteRule ^sg/services/cloud-solutions-singapore/?$ https://www.coredivaglobal.com/cloud-services-singapore/ [R=301,L]
+    RewriteRule ^sg/services/automation-singapore/?$ https://www.coredivaglobal.com/workflow-automation-singapore/ [R=301,L]
+    RewriteRule ^sg/products/instant-appointments-singapore/?$ https://www.coredivaglobal.com/beauty-salon-booking-system-singapore/ [R=301,L]
+    RewriteRule ^sg/products/invoice-singapore/?$ https://www.coredivaglobal.com/erp-system-singapore/ [R=301,L]
+    RewriteRule ^sg/products/scheduler-singapore/?$ https://www.coredivaglobal.com/field-service-software-singapore/ [R=301,L]
+    RewriteRule ^sg/products/e-marketing-singapore/?$ https://www.coredivaglobal.com/digital-marketing-singapore/ [R=301,L]
+    RewriteRule ^sg/products/crm-leads-singapore/?$ https://www.coredivaglobal.com/crm-system-singapore/ [R=301,L]
+    RewriteRule ^sg/products/connect-erp-singapore/?$ https://www.coredivaglobal.com/erp-system-singapore/ [R=301,L]
+    RewriteRule ^sg/products/hrm-singapore/?$ https://www.coredivaglobal.com/hr-payroll-software-singapore/ [R=301,L]
+    RewriteRule ^sg/products/whatsapp-automation-singapore/?$ https://www.coredivaglobal.com/whatsapp-chatbot-singapore/ [R=301,L]
+    RewriteRule ^sg/products/web-integrations-singapore/?$ https://www.coredivaglobal.com/web-application-development-singapore/ [R=301,L]
+    RewriteRule ^sg/products/attendance-payroll-singapore/?$ https://www.coredivaglobal.com/hr-payroll-software-singapore/ [R=301,L]
+    RewriteRule ^sg/products/payauth-singapore/?$ https://www.coredivaglobal.com/web-application-development-singapore/ [R=301,L]
+    RewriteRule ^sg/products/school-erp-singapore/?$ https://www.coredivaglobal.com/software-for-training-centres-singapore/ [R=301,L]
+    RewriteRule ^sg/products/billbook-singapore/?$ https://www.coredivaglobal.com/retail-software-singapore/ [R=301,L]
+    RewriteRule ^sg/products/toolfab-singapore/?$ https://www.coredivaglobal.com/our-work/ [R=301,L]
+    RewriteRule ^sg/blog/.+$ https://www.coredivaglobal.com/blog/ [R=301,L]
+    RewriteRule ^sg/case-studies/.+$ https://www.coredivaglobal.com/our-work/ [R=301,L]
+    RewriteRule ^sg(/.*)?$ https://www.coredivaglobal.com/ [R=301,L]
+
     # ---- Sitemap, robots, llms: generated so URLs follow app.base_url ----
     RewriteRule ^(sitemap\.xml|robots\.txt|llms\.txt)$ /$1.php [L]
 

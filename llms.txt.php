@@ -18,6 +18,9 @@ echo '- Global home: ' . url() . "\n";
 foreach (get_countries() as $c) {
     echo "\n## {$c['name']}\n\n";
     echo "- [Corediva in {$c['name']}](" . country_url($c['code']) . ")\n";
+    if (isset(EXTERNAL_COUNTRY_SITES[$c['code']])) {
+        continue;
+    }
     foreach (get_services() as $s) {
         if (is_file(path_to_file($c['code'], 'services/' . $s['slug'] . '-' . $c['slug_suffix']))) {
             echo "- [{$s['title']}](" . service_url($s['slug'], $c) . "): {$s['short_description']}\n";

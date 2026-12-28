@@ -23,7 +23,7 @@ $defaults = [
     'app' => [
         // No trailing slash. Used for canonical URLs, hreflang and schema.org.
         'base_url'        => 'https://www.corediva365.com',
-        'default_country' => 'sg',
+        'default_country' => 'in', // market the global home's menus open; not sg, which is an external site
         'timezone'        => 'Asia/Singapore',
         // true on dev only: prints PHP errors to the page.
         'debug'           => false,

@@ -1018,10 +1018,16 @@ function get_page_seo(string $page_key, int $country_id): ?array
 // URL builders
 // =====================================================================
 
-/** /sg/ */
+/**
+ * Markets served by a separate website. .htaccess redirects /{code}/... there,
+ * so links go straight to it and these pages stay out of hreflang and sitemap.
+ */
+const EXTERNAL_COUNTRY_SITES = ['sg' => 'https://www.coredivaglobal.com/'];
+
+/** /ae/, or the market's own website when it has one. */
 function country_url(string $country_code): string
 {
-    return url($country_code . '/');
+    return EXTERNAL_COUNTRY_SITES[$country_code] ?? url($country_code . '/');
 }
 
 /** /sg/services/web-development-singapore/ */
@@ -1088,7 +1094,7 @@ function hreflang_map(string $pattern = ''): array
     $map = [];
     foreach (get_countries() as $c) {
         $path = trim(str_replace('{suffix}', $c['slug_suffix'], $pattern), '/');
-        if (!is_file(path_to_file($c['code'], $path))) {
+        if (isset(EXTERNAL_COUNTRY_SITES[$c['code']]) || !is_file(path_to_file($c['code'], $path))) {
             continue;
         }
         // Trailing slash always: an alternate must match its page's own

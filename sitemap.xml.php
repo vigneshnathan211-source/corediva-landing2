@@ -27,6 +27,9 @@ $urls = [['loc' => url()]];
 foreach (get_countries() as $country) {
     $code      = $country['code'];
     $countryId = (int) $country['id'];
+    if (isset(EXTERNAL_COUNTRY_SITES[$code])) {
+        continue;
+    }
 
     $hubs = [
         ''             => '',
