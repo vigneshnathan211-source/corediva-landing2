@@ -44,11 +44,11 @@ $marketNotes = [
 ];
 
 $practice = [
-    'Web & App Dev'   => ['Websites and apps that carry real work', 'Corporate sites, online stores, customer portals and mobile apps, connected to the systems behind them.', 'imgs/services/web-dev/web-dev-1600.webp', 'Code open on a laptop at a white desk'],
-    'ERP & CRM'       => ['One record for the whole business', 'Finance, stock, HR and sales on the same data, whether that is a custom build, SAP, Salesforce or Zoho.', 'imgs/services/erp-crm/erp-crm-1600.webp', 'Performance dashboard on a laptop screen'],
-    'AI & Automation' => ['Every enquiry answered, every handoff automatic', 'WhatsApp and web chatbots that qualify leads, and workflows that end the copying between tools.', 'imgs/global/svc-ai.webp', 'Corediva engineer at a workstation'],
-    'IT & Cloud'      => ['Infrastructure someone is watching', 'Microsoft 365, AWS and Azure hosting, security hardening and day-to-day IT support.', 'imgs/global/svc-cloud.webp', 'Corediva engineer with a laptop beside server racks'],
-    'Marketing'       => ['Demand to match the systems', 'Search, design, video and corporate events from the team that built the site they lead to.', 'imgs/services/digital-marketing/digital-marketing-1600.webp', 'Website analytics report open on a laptop'],
+    'Web & App Dev'   => ['Web development and mobile apps', 'Corporate websites, online stores, customer portals and mobile apps, connected to the systems behind them. Every site is built to load fast, work on a phone and be found in search.', 'imgs/services/web-dev/web-dev-1600.webp', 'Code open on a laptop at a white desk'],
+    'ERP & CRM'       => ['ERP and CRM systems on one shared record', 'Finance, stock, HR and sales on the same data, whether that is a custom ERP build, SAP, Salesforce or Zoho. We move your existing records across, check them against the old system, and set up tax fields for the country you invoice in.', 'imgs/services/erp-crm/erp-crm-1600.webp', 'Performance dashboard on a laptop screen'],
+    'AI & Automation' => ['AI chatbots and workflow automation', 'WhatsApp and web chatbots that answer common questions, qualify leads and pass the conversation to a person when it matters. Behind them, automated workflows end the copying between forms, spreadsheets, your CRM and your accounts.', 'imgs/global/svc-ai.webp', 'Corediva engineer at a workstation'],
+    'IT & Cloud'      => ['Cloud, cybersecurity and managed IT support', 'Microsoft 365, AWS and Azure hosting, security hardening and day-to-day IT support. Monitoring, backups and a way to roll back are in place before go-live, and an annual contract keeps updates and security patches on schedule.', 'imgs/global/svc-cloud.webp', 'Corediva engineer with a laptop beside server racks'],
+    'Marketing'       => ['Digital marketing, design and video', 'Search, design, video and corporate events from the team that built the site they lead to. Campaigns can feed your CRM, so you can see which channel brought in the work.', 'imgs/services/digital-marketing/digital-marketing-1600.webp', 'Website analytics report open on a laptop'],
 ];
 
 $pageTitle = 'ERP, AI, Cloud & Web Development Company | Corediva Global';
@@ -65,8 +65,8 @@ include __DIR__ . '/includes/header.php';
     <!-- Hero: answer first, then the one decision this page exists for. -->
     <section class="cd-global-hero">
         <div class="cd-container">
-            <h1 class="cd-global-title">ERP, AI and cloud systems for businesses in <span>seven countries</span></h1>
-            <p class="cd-hero-sub">One engineering team in India designs, builds and supports them. Each country gets its own tax rules, currency and working hours.</p>
+            <h1 class="cd-global-title">ERP, AI, cloud and web development for businesses in <span>seven countries</span></h1>
+            <p class="cd-hero-sub">Corediva is a software development company with one engineering team in India. We build ERP systems, AI chatbots, websites and cloud hosting around your country's tax rules, currency and working hours.</p>
             <nav class="cd-market-picker" aria-label="Choose your country">
                 <ul>
 <?php foreach ($markets as $m): ?>
@@ -114,7 +114,7 @@ include __DIR__ . '/includes/partner-band.php';
                         <tr><th scope="row">Ready-made products</th><td><?= count($catalogue) ?>, including invoicing, HR, scheduling and school management</td></tr>
                         <tr><th scope="row">Registrations</th><td><?= esc(setting('credentials')) ?></td></tr>
                         <tr><th scope="row">Response time</th><td>Within <?= esc(setting('response_time_hours')) ?> hours on business days</td></tr>
-                        <tr><th scope="row">Contact</th><td><a href="mailto:<?= esc(setting('email')) ?>"><?= esc(setting('email')) ?></a><br><a href="tel:<?= esc(setting('phone_e164')) ?>"><?= esc(setting('phone_display')) ?></a></td></tr>
+                        <tr><th scope="row">Contact</th><td><a <?= email_attrs() ?>><?= email_text() ?></a><br><a href="tel:<?= esc(setting('phone_e164')) ?>"><?= esc(setting('phone_display')) ?></a></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -150,7 +150,8 @@ include __DIR__ . '/includes/partner-band.php';
     <section class="cd-stack-area" id="services">
         <div class="custom-container">
             <div class="section-header">
-                <h2 class="section-title">What we build and run</h2>
+                <h2 class="section-title">ERP, AI, cloud and web development services</h2>
+                <p>Five practices, one team. Take a single service, or have us connect several into one system.</p>
             </div>
             <div class="cd-stack" data-stack>
 <?php foreach ($byCategory as $category => $items): ?>
@@ -175,6 +176,24 @@ include __DIR__ . '/includes/partner-band.php';
 
 <?php include __DIR__ . '/includes/product-spotlight.php'; ?>
 
+    <!-- Delivery process: same six steps the country pages use -->
+    <section class="cd-steps" id="process">
+        <div class="custom-container">
+            <div class="section-header">
+                <h2 class="section-title">How a software project runs</h2>
+                <p>The same six steps for an ERP rollout, a chatbot or a new website, with a written scope and price before any work begins.</p>
+            </div>
+            <ol class="cd-steps-list">
+<?php foreach (get_process_steps() as $step): ?>
+                <li>
+                    <h3><?= esc($step['title']) ?></h3>
+                    <p><?= esc($step['summary']) ?></p>
+                </li>
+<?php endforeach; ?>
+            </ol>
+        </div>
+    </section>
+
     <!-- Stats -->
     <section class="cd-stats">
         <div class="custom-container">
@@ -194,7 +213,7 @@ include __DIR__ . '/includes/partner-band.php';
         <div class="custom-container">
             <div class="cd-global-ask-grid">
                 <div>
-                    <h2 class="section-title">Before you get in touch</h2>
+                    <h2 class="section-title">Questions about working with Corediva</h2>
                     <div class="accordion cd-accordion" id="faqAccordion">
 <?php foreach ($faqs as $i => $faq): ?>
                         <div class="accordion-item">

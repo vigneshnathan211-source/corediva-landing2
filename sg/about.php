@@ -49,7 +49,7 @@ include __DIR__ . '/../includes/header.php';
             <div class="custom-container">
                 <div class="hero-portfolio-body">
                     <div class="hero-section-content text-center">
-                        <h5 class="section-subtitle">Who We Are</h5>
+                        <div class="section-subtitle">Who We Are</div>
                         <h1 class="section-title">Enterprise engineering, built for how Singapore buys.</h1>
                         <p>Corediva Tech Solutions is the team behind the ERP, CRM, AI automation
                            and cloud projects Singapore SMEs run on -- MSME and DUNS certified, and
@@ -158,7 +158,7 @@ include __DIR__ . '/../includes/header.php';
             <div class="hero-service-about simple-shadow">
                 <div class="section-header d-flex align-items-center justify-content-between w-full">
                     <div class="left">
-                        <h5 class="section-subtitle">OUR COMPANY</h5>
+                        <div class="section-subtitle">OUR COMPANY</div>
                         <h2 class="section-title">Headquartered in India.<br>Engineered for Singapore.</h2>
                         <p>An engineering team built for how Singapore buys, backed by a decade
                            of enterprise delivery.</p>

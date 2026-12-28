@@ -31,7 +31,7 @@ $groupCount       = count($productsByGroup);
 $pageSeo = get_page_seo('products', $countryId);
 $seo = [
     'title'            => $pageSeo['meta_title'] ?? ('ERP, CRM, HRM & Invoicing Software in ' . country_in_sentence($country) . ' | Corediva Tech Solutions'),
-    'description'      => $pageSeo['meta_description'] ?? ('Fourteen products across scheduling, finance, CRM, ERP and automation, '
+    'description'      => $pageSeo['meta_description'] ?? ('Fourteen business software products for ' . $country['name'] . ': scheduling, finance, CRM, ERP and automation, '
                          . 'ready to deploy as-is or configured to your workflow. See everything Corediva Tech '
                          . 'Solutions builds for Indian businesses.'),
     'canonical'        => 'in/products/',
@@ -50,7 +50,7 @@ include __DIR__ . '/../includes/header.php';
         <div class="hero-section-content-wrap">
             <div class="custom-container">
                 <div class="hero-section-content text-center">
-                    <h5 class="section-subtitle">Our Products</h5>
+                    <div class="section-subtitle">Our Products</div>
                     <h1 class="section-title">Fourteen products. Ready to deploy or customize.</h1>
                     <p>Scheduling, finance, CRM, ERP, HR and automation tools built and supported by the same
                        team that builds our custom engagements, deploy a product as-is, or use one as the

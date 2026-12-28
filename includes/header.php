@@ -62,9 +62,9 @@ $contactExtern = $contactTarget === null;
 
     <link rel="icon" href="<?= esc(setting('favicon_url', '/favicon.ico')) ?>">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css">
-    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
+    <link rel="preload" href="<?= esc(url('assets/fonts/geist/Geist-Variable.woff2')) ?>" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="<?= esc(asset('css/icons.css')) ?>" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="<?= esc(asset('css/icons.css')) ?>"></noscript>
     <link rel="stylesheet" href="<?= esc(asset('css/bootstrap.min.css')) ?>">
     <link rel="stylesheet" href="<?= esc(asset('css/swiper-bundle.min.css')) ?>">
     <link rel="stylesheet" href="<?= esc(asset('css/style.css')) ?>">
@@ -73,9 +73,8 @@ $contactExtern = $contactTarget === null;
 
 <?php
 render_schema_organization();
-if (!$isGlobal) {
-    render_schema_localbusiness($country);
-}
+// The global page describes the headquarters, which is a real office in India.
+render_schema_localbusiness($isGlobal ? (get_country('in') ?? $country) : $country);
 ?>
 </head>
 
@@ -97,7 +96,7 @@ if (!$isGlobal) {
                     </li>
                     <li>
                         <i class="las la-envelope" aria-hidden="true"></i>
-                        <a href="mailto:<?= esc(setting('email')) ?>"><?= esc(setting('email')) ?></a>
+                        <a <?= email_attrs() ?>><?= email_text() ?></a>
                     </li>
                 </ul>
 
@@ -234,7 +233,7 @@ if (!$isGlobal) {
                                                 <div class="cd-mega-grid">
 <?php foreach ($megaColumns as $heading => $links): ?>
                                                     <div class="cd-mega-col">
-                                                        <h3 class="cd-mega-heading"><?= esc($heading) ?></h3>
+                                                        <p class="cd-mega-heading"><?= esc($heading) ?></p>
                                                         <ul>
 <?php foreach ($links as $link): ?>
                                                             <li>
@@ -277,7 +276,7 @@ if (!$isGlobal) {
 ?>
                                             <div class="cd-mega-promo">
                                                 <span class="cd-mega-promo-eyebrow">Talk it through</span>
-                                                <h3>Not sure where to start?</h3>
+                                                <p class="cd-mega-promo-title">Not sure where to start?</p>
                                                 <p>Tell us what is slowing the business down and we will scope
                                                    the work, no obligation.</p>
                                                 <a class="cd-mega-promo-phone" href="tel:<?= esc(setting('phone_e164')) ?>">

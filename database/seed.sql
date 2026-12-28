@@ -224,20 +224,20 @@ INSERT INTO `hero_feature_rows` (`id`,`country_id`,`title`,`subtitle`,`icon`,`so
 -- country_id NULL = shown on every country. Slide 4 is Singapore-only.
 INSERT INTO `hero_slides`
 (`id`,`country_id`,`page_slug`,`badge`,`heading`,`heading_highlight`,`subheading`,`cta1_text`,`cta1_url`,`cta2_text`,`cta2_url`,`feature_row_id`,`sort_order`,`is_active`) VALUES
-(1,NULL,'home','Architecting Scalable Enterprise Solutions Globally',
- 'Next-Generation IT, AI & Cloud Architecture for Global Leaders.','IT, AI & Cloud Architecture',
- 'Headquartered in India, engineered for the world. Wherever your business is based, find the exact service you need in seconds — from custom ERPs to AI automation and resilient cloud infrastructure — for companies across India, the United Kingdom, and the United Arab Emirates, and beyond.',
- 'Schedule Global Discovery Call','https://wa.me/918903855325','Find Your Service','#services',3,10,1),
+(1,NULL,'home','ERP, AI, Cloud & Web Development',
+ 'Custom Software Development Company for Growing Businesses.','Custom Software Development',
+ 'ERP and CRM systems, AI chatbots, websites, mobile apps and cloud hosting from one engineering team. We scope it in writing, build it around your local tax rules and support it after launch.',
+ 'Book a Free Consultation','https://wa.me/918903855325','See All Services','#services',3,10,1),
 
-(2,NULL,'home','AI Chatbots & WhatsApp Automation',
- 'Let AI Qualify Your Leads While You Focus on Closing Deals.','AI Qualify Your Leads',
- 'We build WhatsApp and web AI bots that greet, qualify, and route every enquiry the moment it lands — synced directly with your CRM, so no business owner has to chase a lead manually again.',
- 'See AI Chatbot Solutions','#services','Talk to Our Team','https://wa.me/918903855325',1,20,1),
+(2,NULL,'home','AI Chatbot & WhatsApp Automation Services',
+ 'AI Chatbots That Answer and Qualify Every Enquiry.','AI Chatbots',
+ 'WhatsApp and website chatbots that reply straight away, ask the right questions and save each lead to your CRM, so your sales team starts with people who are ready to talk.',
+ 'Plan Your Chatbot','https://wa.me/918903855325','See AI Services','#services',1,20,1),
 
-(3,NULL,'home','Custom ERP, Cloud & Cybersecurity',
- 'One Secure System of Record for Your Entire Business.','Secure System of Record',
- 'Custom ERP and CRM builds, AWS & Azure cloud hosting, and cybersecurity hardening — engineered so finance, inventory, HR, and payroll finally run off the same trusted source of truth.',
- 'Explore ERP & Cloud','#services','Cybersecurity Services','#services',2,30,1),
+(3,NULL,'home','ERP, CRM & Cloud Solutions',
+ 'Custom ERP and CRM Software to Run Your Whole Business.','Custom ERP and CRM Software',
+ 'Finance, stock, HR, payroll and sales on one shared record, hosted on AWS or Azure with security hardening included. We also implement SAP, Salesforce, Zoho and Microsoft 365.',
+ 'Plan Your ERP System','https://wa.me/918903855325','Explore ERP & Cloud','#services',2,30,1),
 
 (4,1,'home','Trusted IT & AI Partner for Singapore SMEs',
  'Faster Replies, More Qualified Leads — Built for How Singapore Buys.','More Qualified Leads',

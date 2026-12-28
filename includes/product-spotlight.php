@@ -28,7 +28,7 @@ $spotlight = array_filter(
                     <img src="<?= esc(asset('imgs/products/' . $item['slug'] . '-1600.webp')) ?>"
                          srcset="<?= esc(image_srcset('imgs/products/' . $item['slug'] . '-3840.webp')) ?>"
                          sizes="(max-width: 767px) 100vw, 600px" width="1600" height="900" loading="lazy"
-                         alt="">
+                         alt="<?= esc(PRODUCT_MEDIA[$item['slug']]['alt'] ?? $item['display_title']) ?>">
                     <div class="cd-spotlight-copy">
                         <h3><?= esc($item['display_title']) ?></h3>
                         <p><?= esc($item['short_description']) ?></p>

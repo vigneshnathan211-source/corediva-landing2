@@ -76,7 +76,7 @@ include __DIR__ . '/../../includes/header.php';
         <div class="hero-section-content-wrap">
             <div class="custom-container">
                 <div class="hero-section-content text-center">
-                    <h5 class="section-subtitle">Texas</h5>
+                    <div class="section-subtitle">Texas</div>
                     <h1 class="section-title">Enterprise systems for Austin, Dallas and Houston businesses.</h1>
                     <p>The same engineering team behind our national US delivery, with support hours
                        aligned to Central Time and every quote itemizing Texas's combined state and

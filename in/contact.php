@@ -31,8 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form'] ?? '') === 'lead') 
 $pageSeo = get_page_seo('contact', (int) $country['id']);
 $seo = [
     'title'            => $pageSeo['meta_title'] ?? 'Contact Us | Corediva Tech Solutions India',
-    'description'      => $pageSeo['meta_description'] ?? ('Talk to the engineers building your ERP, CRM, AI or cloud project. '
-                         . 'Replies within ' . setting('response_time_hours', '4') . ' business hours, no sales call required.'),
+    'description'      => $pageSeo['meta_description'] ?? ('Talk to the engineers building your ERP, CRM, AI or cloud project in ' . $country['name'] . '. '
+                         . 'Replies within ' . setting('response_time_hours', '4') . ' business hours.'),
     'canonical'        => 'in/contact/',
     'hreflang_pattern' => 'contact',
     'noindex'          => (bool) ($pageSeo['is_noindex'] ?? false),
@@ -53,7 +53,7 @@ include __DIR__ . '/../includes/header.php';
             <div class="custom-container">
                 <div class="hero-portfolio-body">
                     <div class="hero-section-content text-center">
-                        <h5 class="section-subtitle">Get In Touch</h5>
+                        <div class="section-subtitle">Get In Touch</div>
                         <h1 class="section-title">Tell us what you're building.</h1>
                         <p>One engineer scopes your project and ships it -- no account manager relay, no
                            generic sales call. Reach us directly or send the details below.</p>
@@ -74,11 +74,11 @@ include __DIR__ . '/../includes/header.php';
                     <span class="cd-contact-quick-value"><?= esc(setting('phone_display')) ?></span>
                 </span>
             </a>
-            <a href="mailto:<?= esc(setting('email')) ?>" class="cd-contact-quick-card">
+            <a <?= email_attrs() ?> class="cd-contact-quick-card">
                 <span class="cd-contact-quick-icon"><i class="las la-envelope" aria-hidden="true"></i></span>
                 <span>
                     <span class="cd-contact-quick-label">Email us</span>
-                    <span class="cd-contact-quick-value"><?= esc(setting('email')) ?></span>
+                    <span class="cd-contact-quick-value"><?= email_text() ?></span>
                 </span>
             </a>
             <a href="<?= esc(whatsapp_url()) ?>" target="_blank" rel="noopener" class="cd-contact-quick-card">
@@ -95,7 +95,7 @@ include __DIR__ . '/../includes/header.php';
     <section class="about-area cd-rfq-area">
         <div class="custom-container">
             <div class="section-header text-center">
-                <h5 class="section-subtitle">Start A Conversation</h5>
+                <div class="section-subtitle">Start A Conversation</div>
                 <h2 class="section-title">Get a fixed-scope reply, not a form-fill black hole</h2>
                 <p>Tell us what you need and we'll reply within <?= esc(setting('response_time_hours', '4')) ?> hours
                    with next steps.</p>

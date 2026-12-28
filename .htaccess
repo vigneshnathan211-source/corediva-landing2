@@ -11,6 +11,10 @@ DirectoryIndex index.php index.html
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # ---- One host: www and non-www served the same pages twice ----
+    RewriteCond %{HTTP_HOST} ^www\.coredivaglobal\.info$ [NC]
+    RewriteRule ^(.*)$ https://coredivaglobal.info/$1 [R=301,L]
+
     # ---- Singapore section moved to coredivaglobal.com (added 2026-12-28) ----
     # One site for Singapore, so these pages pass their ranking to it.
     RewriteRule ^sg/about/?$ https://www.coredivaglobal.com/about/ [R=301,L]
@@ -108,4 +112,9 @@ RedirectMatch 404 ^/vendor/
     ExpiresByType image/png               "access plus 1 year"
     ExpiresByType image/jpeg              "access plus 1 year"
     ExpiresByType image/webp              "access plus 1 year"
+    ExpiresByType image/x-icon            "access plus 1 year"
+    ExpiresByType text/javascript         "access plus 1 year"
+    ExpiresByType application/x-javascript "access plus 1 year"
+    ExpiresByType font/woff2              "access plus 1 year"
+    ExpiresByType video/mp4               "access plus 1 year"
 </IfModule>

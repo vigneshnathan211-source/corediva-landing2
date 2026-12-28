@@ -102,7 +102,7 @@ $footerCountries = array_map(
                             </li>
                             <li>
                                 <i class="las la-envelope" aria-hidden="true"></i>
-                                <a href="mailto:<?= esc(setting('email')) ?>"><?= esc(setting('email')) ?></a>
+                                <a <?= email_attrs() ?>><?= email_text() ?></a>
                             </li>
                             <li>
                                 <i class="lab la-whatsapp" aria-hidden="true"></i>
@@ -160,16 +160,17 @@ $footerCountries = array_map(
     <i class="iconoir-arrow-up" aria-hidden="true"></i>
 </button>
 
-<script src="<?= esc(asset('js/jquery-3.7.0.min.js')) ?>"></script>
-<script src="<?= esc(asset('js/bootstrap.bundle.min.js')) ?>"></script>
-<script src="<?= esc(asset('js/gsap.min.js')) ?>"></script>
-<script src="<?= esc(asset('js/ScrollTrigger.min.js')) ?>"></script>
-<script src="<?= esc(asset('js/Draggable.min.js')) ?>"></script>
-<script src="<?= esc(asset('js/swiper-bundle.min.js')) ?>"></script>
-<script src="<?= esc(asset('js/client-marquee.js')) ?>"></script>
-<script src="<?= esc(asset('js/theme-custom.js')) ?>"></script>
-<script src="<?= esc(asset('js/corediva.js')) ?>"></script>
-<script src="<?= esc(asset('js/scroll-motion.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/jquery-3.7.0.min.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/bootstrap.bundle.min.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/gsap.min.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/ScrollTrigger.min.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/Draggable.min.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/swiper-bundle.min.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/client-marquee.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/theme-custom.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/corediva.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/scroll-motion.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/hero-map.js')) ?>"></script>
 
 </body>
 </html>

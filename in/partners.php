@@ -66,7 +66,7 @@ include __DIR__ . '/../includes/header.php';
                         <div class="cd-hero-video-overlay"></div>
                     </div>
                     <div class="hero-section-content text-center">
-                        <h5 class="section-subtitle">Our Ecosystem</h5>
+                        <div class="section-subtitle">Our Ecosystem</div>
                         <h1 class="section-title">Real partners. Real technology stack.</h1>
                         <p>Every alliance, tool and platform integration on this page is one we actually use,
                            not an aspirational list. See who we build alongside and what we build with.</p>
@@ -98,7 +98,7 @@ include __DIR__ . '/../includes/header.php';
     <section class="service-area" id="alliances">
         <div class="custom-container">
             <div class="section-header text-center">
-                <h5 class="section-subtitle">Global Alliances</h5>
+                <div class="section-subtitle">Global Alliances</div>
                 <h2 class="section-title">Our trusted partners</h2>
                 <p>We work alongside enterprises, institutions and development agencies who extend what we
                    can deliver in infrastructure, compliance and reach.</p>
@@ -126,7 +126,7 @@ include __DIR__ . '/../includes/header.php';
     <section class="cd-partner-band" id="trusted-clients">
         <div class="custom-container">
             <div class="section-header text-center">
-                <h5 class="section-subtitle">Global Reach</h5>
+                <div class="section-subtitle">Global Reach</div>
                 <h2 class="section-title">Trusted by global enterprises</h2>
             </div>
 
@@ -156,7 +156,7 @@ include __DIR__ . '/../includes/header.php';
     <section class="cd-partner-band" id="technology-partners">
         <div class="custom-container">
             <div class="section-header text-center">
-                <h5 class="section-subtitle">Ecosystem</h5>
+                <div class="section-subtitle">Ecosystem</div>
                 <h2 class="section-title">Technology partner we work with</h2>
             </div>
 
@@ -186,7 +186,7 @@ include __DIR__ . '/../includes/header.php';
     <section class="cd-tech-area" id="stack">
         <div class="custom-container">
             <div class="section-header text-center">
-                <h5 class="section-subtitle cd-tech-eyebrow">Engineering Stack</h5>
+                <div class="section-subtitle cd-tech-eyebrow">Engineering Stack</div>
                 <h2 class="section-title cd-tech-title">Our technologies</h2>
                 <p class="cd-tech-lede">Vetted, current tooling behind every build, not a buzzword list.</p>
             </div>
@@ -235,7 +235,7 @@ include __DIR__ . '/../includes/header.php';
     <section class="service-area" id="product-ecosystem">
         <div class="custom-container">
             <div class="section-header text-center">
-                <h5 class="section-subtitle">Proprietary Assets</h5>
+                <div class="section-subtitle">Proprietary Assets</div>
                 <h2 class="section-title">Our product ecosystem</h2>
                 <p>Business software we've built and maintain ourselves, ready to deploy as-is or as a
                    starting point for something custom.</p>
@@ -264,7 +264,7 @@ include __DIR__ . '/../includes/header.php';
     <section class="service-area cd-integrations-area" id="integrations">
         <div class="custom-container">
             <div class="section-header text-center">
-                <h5 class="section-subtitle">Ecosystem Connectivity</h5>
+                <div class="section-subtitle">Ecosystem Connectivity</div>
                 <h2 class="section-title">Supported platform integrations</h2>
                 <p>Our builds connect cleanly to the channels your customers and your team already use.</p>
             </div>

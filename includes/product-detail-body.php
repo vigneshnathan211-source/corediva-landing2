@@ -34,7 +34,7 @@ $productsUrl = url($country['code'] . '/products/');
                         <li><?= esc($product['title']) ?></li>
                     </ol>
                     <?php if (!empty($product['category'])): ?>
-                    <h5 class="section-subtitle"><?= esc($product['category']) ?></h5>
+                    <div class="section-subtitle"><?= esc($product['category']) ?></div>
                     <?php endif; ?>
                     <h1 class="section-title"><?= esc($heroH1) ?></h1>
                     <div class="cd-svc-prose cd-svc-hero-intro"><?= $heroIntro ?></div>

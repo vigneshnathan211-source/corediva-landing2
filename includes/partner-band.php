@@ -36,7 +36,7 @@ $bandRows = [
                         <<?= $bandTag ?> class="cd-partner-link"<?php if ($partner['url']): ?> href="<?= esc($partner['url']) ?>" target="_blank" rel="noopener"<?= $pass ? ' tabindex="-1"' : '' ?><?php endif; ?>>
 <?php if ($partner['logo']): ?>
                             <img class="<?= $bandShowName ? 'cd-partner-mark' : 'cd-client-logo' ?>" src="<?= esc(asset($partner['logo'])) ?>"
-                                 alt="<?= $bandShowName ? '' : esc($partner['name']) ?>" <?= $bandShowName ? 'width="36" height="36"' : 'width="150" height="48"' ?>>
+                                 alt="<?= esc($partner['name']) ?> logo" <?= $bandShowName ? 'width="36" height="36"' : 'width="150" height="48"' ?>>
 <?php endif; ?>
 <?php if ($bandShowName || !$partner['logo']): ?>
                             <span class="cd-partner-name"><?= esc($partner['name']) ?></span>

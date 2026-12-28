@@ -701,7 +701,7 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     background: #F6F6F6;
 }
 
-.cd-mega-promo h3 {
+.cd-mega-promo .cd-mega-promo-title {
     font-family: var(--font_yantramanv), sans-serif;
     font-size: 24px;
     font-weight: 500;
@@ -3102,8 +3102,8 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     z-index: 1;
     margin: 0 auto;
 }
-.cd-hero-video-section .hero-section-content-wrap .hero-section-content h5.section-subtitle,
-.cd-hero-video-content > .hero-section-content h5.section-subtitle {
+.cd-hero-video-section .hero-section-content-wrap .hero-section-content .section-subtitle,
+.cd-hero-video-content > .hero-section-content .section-subtitle {
     color: #FFFFFF;
 }
 .cd-hero-video-section .hero-section-content-wrap .hero-section-content h1.section-title,
@@ -4117,3 +4117,91 @@ button.cd-panel-toggle:not(.cd-nav-link) {
 .hero-service-about img {
     height: auto;
 }
+
+/* ---------- Icons: hold their space until icons.css arrives ---------- */
+
+.las, .lab, .lar { display: inline-block; min-width: 1em; line-height: 1; }
+.fi { display: inline-block; width: 1.333333em; }
+
+/* Email address drawn by CSS until corediva.js writes it in (email_text()). */
+.cd-mail:empty::before { content: attr(data-u) "\40" attr(data-h); }
+
+/* ---------- Hero moving map (hero-map.js) ---------- */
+
+.cd-global-hero {
+    position: relative;
+    overflow: hidden;
+}
+.cd-global-hero > .cd-container {
+    position: relative;
+    z-index: 1;
+}
+.cd-hero-map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s var(--cd-ease-out);
+}
+.cd-hero-map.is-on { opacity: 1; }
+/* Soft edges, so the map sits inside the hero instead of being cut by it. */
+.cd-hero-map {
+    -webkit-mask-image: linear-gradient(#0000, #000 12%, #000 78%, #0000);
+    mask-image: linear-gradient(#0000, #000 12%, #000 78%, #0000);
+}
+
+/* A soft white patch behind the words keeps the map from crossing them. */
+.cd-hero-left { position: relative; }
+.cd-hero-left::before,
+.cd-global-hero > .cd-container::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -30px -50px;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, .62) 62%, rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+.cd-global-hero > .cd-container::before {
+    inset: -20px auto -10px 50%;
+    width: min(860px, 100%);
+    transform: translateX(-50%);
+}
+
+/* ---------- Global home: delivery steps ---------- */
+
+.cd-steps { padding: 40px 0 80px; }
+.cd-steps-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+.cd-steps-list li {
+    counter-increment: step;
+    border-top: 1px solid var(--cd-line);
+    padding-top: 20px;
+}
+.cd-steps-list h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--cd-ink);
+    margin-bottom: 8px;
+}
+.cd-steps-list h3::before {
+    content: counter(step) ". ";
+    color: var(--cd-accent);
+}
+.cd-steps-list p { margin: 0; color: var(--cd-body); }
+@media (max-width: 991px) { .cd-steps-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+    .cd-steps { padding: 24px 0 56px; }
+    .cd-steps-list { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+/* Section labels are plain text, not headings; keep the heading line-height. */
+:where(.section-subtitle) { line-height: 1.2; }

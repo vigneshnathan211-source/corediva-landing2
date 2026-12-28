@@ -1115,10 +1115,40 @@ function hreflang_map(string $pattern = ''): array
  * @param array $opts title, description, canonical (site-relative),
  *                    image, type, hreflang_pattern, noindex, x_default
  */
+/** Titles past ~60 characters are cut off in results, so drop the long brand suffix first. */
+function seo_title(string $title): string
+{
+    if (mb_strlen($title) > 60) {
+        $title = str_replace(' | Corediva Tech Solutions', ' | Corediva', $title);
+    }
+    if (mb_strlen($title) > 60) {
+        $title = str_replace(['the United Kingdom', 'the United States'], ['the UK', 'the USA'], $title);
+    }
+    return $title;
+}
+
+/** Keep descriptions inside the ~160 characters shown in results: cut long ones at a word, extend thin ones. */
+function seo_description(string $text): string
+{
+    $text = trim((string) preg_replace('/\s+/', ' ', $text));
+    if (mb_strlen($text) > 160) {
+        $cut = mb_substr($text, 0, 158);
+        // A whole sentence reads better than an ellipsis when one fits.
+        if (preg_match('/^.{110,}[.!?](?=\s)/u', $cut, $m)) {
+            return $m[0];
+        }
+        return rtrim((string) preg_replace('/\s+\S*$/u', '', $cut), ' ,;:-') . '…';
+    }
+    if ($text !== '' && mb_strlen($text) < 110) {
+        $text = rtrim($text, '.') . '. Replies within ' . setting('response_time_hours', '4') . ' business hours.';
+    }
+    return $text;
+}
+
 function render_seo_tags(array $opts): void
 {
-    $title       = $opts['title'] ?? setting('site_name', 'Corediva Tech Solutions');
-    $description = $opts['description'] ?? setting('site_tagline', '');
+    $title       = seo_title($opts['title'] ?? setting('site_name', 'Corediva Tech Solutions'));
+    $description = seo_description((string) ($opts['description'] ?? setting('site_tagline', '')));
     $canonical   = url($opts['canonical'] ?? '');
     $image       = $opts['image'] ?? asset('imgs/og-corediva.jpg');
     $type        = $opts['type'] ?? 'website';
@@ -1174,6 +1204,23 @@ function render_seo_tags(array $opts): void
 // schema.org (JSON-LD)
 // =====================================================================
 
+/**
+ * Email address kept out of the HTML source, where scrapers collect it.
+ * corediva.js fills in the text and the mailto: link. Without JavaScript the
+ * link opens the contact page.
+ */
+function email_attrs(): string
+{
+    return 'href="' . esc(country_url((string) cfg('app.default_country', 'in')) . 'contact/')
+        . '" data-cd-mail="' . esc(base64_encode((string) setting('email'))) . '"';
+}
+
+function email_text(): string
+{
+    [$user, $host] = explode('@', setting('email') . '@');
+    return '<span class="cd-mail" data-u="' . esc($user) . '" data-h="' . esc($host) . '"></span>';
+}
+
 /** Print a JSON-LD block. */
 function emit_jsonld(array $data): void
 {
@@ -1223,7 +1270,6 @@ function render_schema_organization(): void
             '@type'             => 'ContactPoint',
             'contactType'       => 'sales',
             'telephone'         => setting('phone_e164'),
-            'email'             => setting('email'),
             'availableLanguage' => ['en'],
         ]],
     ]);
@@ -1254,7 +1300,6 @@ function render_schema_localbusiness(array $country): void
                 'name'  => $country['name'],
             ],
             'telephone'  => $country['phone'] ?: setting('phone_e164'),
-            'email'      => $country['email'] ?: setting('email'),
         ]);
         return;
     }
@@ -1265,9 +1310,10 @@ function render_schema_localbusiness(array $country): void
         '@type'     => 'ProfessionalService',
         '@id'       => url($country['code'] . '/#localbusiness'),
         'name'      => setting('site_name'),
+        'image'     => asset('imgs/og-corediva.jpg'),
+        'parentOrganization' => ['@id' => url('#organization')],
         'url'       => country_url($country['code']),
         'telephone' => $country['phone'] ?: setting('phone_e164'),
-        'email'     => $country['email'] ?: setting('email'),
         'address'   => [
             '@type'           => 'PostalAddress',
             'streetAddress'   => $office['address'],

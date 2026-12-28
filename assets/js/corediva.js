@@ -5,6 +5,14 @@
     var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var mobileQuery    = window.matchMedia('(max-width: 991px)');
 
+    /* ---------------- Email links (see email_attrs() in functions.php) ---------------- */
+
+    document.querySelectorAll('[data-cd-mail]').forEach(function (link) {
+        var address = atob(link.getAttribute('data-cd-mail'));
+        link.href = 'mailto:' + address;
+        link.querySelector('.cd-mail').textContent = address;
+    });
+
     /* ---------------- Hero slider ---------------- */
 
     var heroEl = document.querySelector('.cd-hero-swiper');

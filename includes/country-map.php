@@ -50,7 +50,7 @@ $flagIso = static fn (string $code): string => $code === 'uk' ? 'gb' : $code;
 <section class="cd-presence-map-area" id="presence-map">
     <div class="custom-container">
         <div class="section-header text-center">
-            <h5 class="section-subtitle">Where We Operate</h5>
+            <div class="section-subtitle">Where We Operate</div>
             <h2 class="section-title">Seven markets, one accountable team</h2>
             <p>Headquartered in India, engineered for every timezone we serve. Select a market to see it on the map.</p>
         </div>

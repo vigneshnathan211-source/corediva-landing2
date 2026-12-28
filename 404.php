@@ -20,7 +20,7 @@ include __DIR__ . '/includes/header.php';
 
     <section class="cd-stats" style="padding:120px 0;text-align:center;">
         <div class="custom-container">
-            <h5 class="section-subtitle">404</h5>
+            <div class="section-subtitle">404</div>
             <h1 class="section-title">We couldn&rsquo;t find that page.</h1>
             <p style="max-width:520px;margin:20px auto 32px;color:var(--dark2);">
                 The link may be out of date, or the page may have moved.

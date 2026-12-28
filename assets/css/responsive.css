@@ -1321,7 +1321,7 @@
     .news2-card p,
     .contact2-info-box.contact2-social-links ul li,
     .contact2-info-box p,
-    .hero-section-wrap .hero-section-content-wrap .hero-section-content h5,
+    .hero-section-wrap .hero-section-content-wrap .hero-section-content h5, .hero-section-wrap .hero-section-content-wrap .hero-section-content .section-subtitle,
     .copyright-area p,
     .footer-area .footer-bottom .footer-contact-info .footer-contact-info-item p,
     .footer-links ul li a,
@@ -2053,7 +2053,7 @@
     .news-area .section-header p {
         max-width: 491px;
     }
-    .hero-service-wrap .hero-section-content-wrap .hero-section-content h5 {
+    .hero-service-wrap .hero-section-content-wrap .hero-section-content h5, .hero-service-wrap .hero-section-content-wrap .hero-section-content .section-subtitle {
         padding: 6px 23px;
     }
 
@@ -2121,7 +2121,7 @@
     .hero-empowerment-area .custom-row {
         padding-bottom: 93px;
     }
-    .hero-section-wrap .hero-section-content-wrap .hero-section-content h5 {
+    .hero-section-wrap .hero-section-content-wrap .hero-section-content h5, .hero-section-wrap .hero-section-content-wrap .hero-section-content .section-subtitle {
 /*        font-size: 10px;*/
         margin-bottom: 25px;
     }
@@ -2707,7 +2707,7 @@
         align-items: flex-start !important;
         gap: 75px;
     }
-    .hero-section-wrap .hero-section-content-wrap .hero-section-content h5 {
+    .hero-section-wrap .hero-section-content-wrap .hero-section-content h5, .hero-section-wrap .hero-section-content-wrap .hero-section-content .section-subtitle {
         margin-bottom: 18px;
     }
     .hero-section-wrap .hero-section-content-wrap .hero-section-content h1 {

@@ -147,7 +147,7 @@ include __DIR__ . '/../includes/lead-form.php';
         <div class="custom-container">
             <div class="service-section-header section-header d-flex align-items-end justify-content-between">
                 <div class="left">
-                    <h5 class="section-subtitle">WHAT WE DO</h5>
+                    <div class="section-subtitle">WHAT WE DO</div>
                     <h2 class="section-title">Enterprise technology, <br>delivered end to end.</h2>
                 </div>
                 <p>Sixteen services across web, ERP, AI, cloud and marketing. Architected,
@@ -176,7 +176,7 @@ include __DIR__ . '/../includes/lead-form.php';
         <div class="custom-container">
             <div class="cd-about-grid">
                 <div class="cd-about-copy">
-                    <h5 class="section-subtitle">WHO WE ARE</h5>
+                    <div class="section-subtitle">WHO WE ARE</div>
                     <h2 class="section-title">Headquartered in Tiruchirapalli.<br>Built for India.</h2>
                     <p>Corediva Tech Solutions has been building enterprise systems since
                        <?= esc(setting('founding_year')) ?>: custom ERP and CRM platforms, AI and
@@ -226,7 +226,7 @@ if (!$isSerpentine) {
 
                 <div class="how-we-do-left-content">
                     <div class="top">
-                        <h5 class="section-subtitle">Our Model</h5>
+                        <div class="section-subtitle">Our Model</div>
                         <h2 class="section-title">How we do</h2>
                         <p>One team from first call to ongoing support.</p>
                     </div>
@@ -265,7 +265,7 @@ if (!$isSerpentine) {
     <section class="project-area" id="products">
         <div class="custom-container">
             <div class="section-header text-center">
-                <h5 class="section-subtitle">PRODUCTS</h5>
+                <div class="section-subtitle">PRODUCTS</div>
                 <h2 class="section-title">Detailing of our products</h2>
                 <p>Fourteen platforms built by our own engineers. Deploy as-is, or use one as the
                    foundation for something built to your process.</p>
@@ -330,7 +330,7 @@ if (!$isSerpentine) {
     <section class="faq-area cd-faq" id="faq">
         <div class="custom-container">
             <div class="section-header text-center">
-                <h5 class="section-subtitle">FAQ</h5>
+                <div class="section-subtitle">FAQ</div>
                 <h2 class="section-title">Questions we get from India</h2>
             </div>
 
@@ -362,7 +362,7 @@ if (!$isSerpentine) {
         <div class="custom-container">
             <div class="custom-row justify-content-between align-items-center">
                 <div class="left-content">
-                    <h5 class="section-subtitle">CONSULTING EXCELLENCE</h5>
+                    <div class="section-subtitle">CONSULTING EXCELLENCE</div>
                     <h2 class="section-title">A clear path to the system you need.</h2>
                     <p>Every engagement starts the same way: a straight assessment of
                        what's running today, where it's costing you time, and what

@@ -41,7 +41,7 @@ include __DIR__ . '/../../includes/header.php';
             <div class="custom-container">
                 <div class="hero-section-content text-center">
 <?php if ($case['industry']): ?>
-                    <h5 class="section-subtitle"><?= esc($case['industry']) ?></h5>
+                    <div class="section-subtitle"><?= esc($case['industry']) ?></div>
 <?php endif; ?>
                     <h1 class="section-title"><?= esc($case['client_name'] ?: 'Client project') ?></h1>
 <?php if ($case['summary']): ?>

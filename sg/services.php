@@ -57,7 +57,7 @@ include __DIR__ . '/../includes/header.php';
                         <div class="cd-hero-video-overlay"></div>
                     </div>
                     <div class="hero-section-content text-center">
-                        <h5 class="section-subtitle">Our Services</h5>
+                        <div class="section-subtitle">Our Services</div>
                         <h1 class="section-title">Sixteen services. One accountable team.</h1>
                         <p>From web platforms to AI automation, ERP to cybersecurity: every service
                            on this page is delivered by the same team that scoped it, not handed off

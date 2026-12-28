@@ -36,7 +36,7 @@ include __DIR__ . '/../includes/header.php';
         <div class="hero-section-content-wrap">
             <div class="custom-container">
                 <div class="hero-section-content text-center">
-                    <h5 class="section-subtitle">Insights</h5>
+                    <div class="section-subtitle">Insights</div>
                     <h1 class="section-title">Case Studies</h1>
                     <p>Real project outcomes from the team that scoped, built and shipped them.</p>
                 </div>

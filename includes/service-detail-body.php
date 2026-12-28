@@ -41,7 +41,7 @@ $heroBanner = service_card_image($detailService);
                             <li><?= esc($detailService['title']) ?></li>
                         </ol>
                         <?php if (!empty($detailService['category'])): ?>
-                        <h5 class="section-subtitle"><?= esc($detailService['category']) ?></h5>
+                        <div class="section-subtitle"><?= esc($detailService['category']) ?></div>
                         <?php endif; ?>
                         <h1 class="section-title"><?= esc($heroH1) ?></h1>
                         <div class="cd-svc-prose cd-svc-hero-intro"><?= $heroIntro ?></div>

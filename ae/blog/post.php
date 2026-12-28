@@ -41,7 +41,7 @@ include __DIR__ . '/../../includes/header.php';
             <div class="custom-container">
                 <div class="hero-section-content text-center">
 <?php if ($post['category']): ?>
-                    <h5 class="section-subtitle"><?= esc($post['category']) ?></h5>
+                    <div class="section-subtitle"><?= esc($post['category']) ?></div>
 <?php endif; ?>
                     <h1 class="section-title"><?= esc($post['title']) ?></h1>
                     <p>
