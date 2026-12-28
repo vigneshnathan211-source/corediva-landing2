@@ -150,7 +150,7 @@ include __DIR__ . '/../includes/lead-form.php';
                     <div class="section-subtitle">WHAT WE DO</div>
                     <h2 class="section-title">Enterprise technology, <br>delivered end to end.</h2>
                 </div>
-                <p>Sixteen services across web, ERP, AI, cloud and marketing. Architected,
+                <p>Seventeen services across web, ERP, AI, cloud and marketing. Architected,
                    built and supported by one team, so nothing falls between vendors.</p>
             </div>
 

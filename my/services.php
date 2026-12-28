@@ -30,7 +30,7 @@ $categoryCount       = count($servicesByCategory);
 $pageSeo = get_page_seo('services', (int) $country['id']);
 $seo = [
     'title'            => $pageSeo['meta_title'] ?? ('IT, ERP & AI Services in ' . country_in_sentence($country) . ' | Corediva Tech Solutions'),
-    'description'      => $pageSeo['meta_description'] ?? ("Sixteen services across web, ERP, AI and cloud, delivered by one "
+    'description'      => $pageSeo['meta_description'] ?? ("Seventeen services across web, ERP, AI and cloud, delivered by one "
                          . "accountable team. See everything Corediva Tech Solutions builds for "
                          . "Malaysian businesses."),
     'canonical'        => 'my/services/',
@@ -56,7 +56,7 @@ include __DIR__ . '/../includes/header.php';
                     </div>
                     <div class="hero-section-content text-center">
                         <div class="section-subtitle">Our Services</div>
-                        <h1 class="section-title">Sixteen services. One accountable team.</h1>
+                        <h1 class="section-title">Seventeen services. One accountable team.</h1>
                         <p>From web platforms to AI automation, ERP to cybersecurity: every service
                            on this page is delivered by the same team that scoped it, not handed off
                            to a subcontractor partway through.</p>
@@ -84,12 +84,12 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
-    <!-- Service Area: the full 16-service catalogue grouped by category. -->
+    <!-- Service Area: the full 17-service catalogue grouped by category. -->
     <section class="service-area" id="catalogue">
         <div class="custom-container">
             <div class="service-section-header section-header d-flex align-items-end justify-content-between">
                 <div class="left">
-                    <h2 class="section-title">Sixteen services. <br>Five disciplines.</h2>
+                    <h2 class="section-title">Seventeen services. <br>Five disciplines.</h2>
                 </div>
                 <p>Web and app development, ERP and CRM, AI and automation, IT and cloud,
                    marketing: <?= esc($serviceCount) ?> services across <?= esc($categoryCount) ?>

@@ -60,25 +60,29 @@
             });
         });
 
-        /* ---- Rise-in for headings, copy and cards ---- */
+        /* ---- Rise-in for headings, copy and cards. Never forms: leads must not depend on an animation. ---- */
         var targets = $$([
             '.section-header', '.cd-service-group-title', '.cd-service-grid > *', '.cd-about-copy > *',
             '.cd-tab-nav', '.cd-accordion .accordion-item', '.about-timeline-item', '.how-we-do-left-content',
             '.how-we-do-card', '.cd-brief-answer > *', '.cd-brief-table tr', '.cd-alliance-card', '.cd-cert-badge',
             '.cd-svc-heading', '.cd-svc-deliverables-list li', '.cd-svc-process-item', '.cd-local-inner > *',
-            '.cd-rfq-row > *', '.cd-spotlight-grid > *', '.cd-footer-top-grid > *', '.cd-footer-columns > *'
+            '.cd-spotlight-grid > *', '.cd-footer-top-grid > *', '.cd-footer-columns > *'
         ].join(',')).filter(function (el) {
             return el.getBoundingClientRect().top > window.innerHeight && !el.closest('[data-cd-reveal],[data-cd-stagger]');
         });
         // Cards carry their own CSS transform transition for hover; it would
         // fight the tween, so it is off until the tween clears itself.
         gsap.set(targets, { y: 34, autoAlpha: 0, transition: 'none' });
-        ScrollTrigger.batch(targets, {
-            start: 'top 90%', once: true, interval: 0.08,
-            onEnter: function (els) {
-                gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out', stagger: 0.07, overwrite: true, clearProps: 'transform,opacity,visibility,transition' });
+        // Not ScrollTrigger.batch: arriving part-way down (after sending the form)
+        // left everything on screen hidden. The top margin also reveals what was
+        // jumped over.
+        var seen = new IntersectionObserver(function (entries) {
+            var els = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { seen.unobserve(e.target); return e.target; });
+            if (els.length) {
+                gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out', stagger: Math.min(0.07, 0.5 / els.length), overwrite: true, clearProps: 'transform,opacity,visibility,transition' });
             }
-        });
+        }, { rootMargin: '99999px 0px -10% 0px' });
+        targets.forEach(function (el) { seen.observe(el); });
         // Keyboard users can reach a card before it has scrolled in.
         document.addEventListener('focusin', function (e) {
             var t = targets.filter(function (el) { return el.contains(e.target); });
@@ -94,7 +98,7 @@
             });
         });
 
-        return function () { document.documentElement.classList.remove('cd-motion'); };
+        return function () { seen.disconnect(); document.documentElement.classList.remove('cd-motion'); };
     });
 
     /* ---- Desktop only: sideways markets and stacking service panels ---- */

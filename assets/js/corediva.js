@@ -331,7 +331,10 @@
 
     var alertEl = document.querySelector('.lead-form-wrap .alert');
     if (alertEl) {
-        alertEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'center' });
+        // The page height still changes while it loads, so go there again once it has settled.
+        var showAlert = function () { alertEl.scrollIntoView({ behavior: 'instant', block: 'center' }); };
+        showAlert();
+        window.addEventListener('load', function () { showAlert(); setTimeout(showAlert, 500); });
     }
 
     /* ---------------- Country-presence map (contact pages) ----------------

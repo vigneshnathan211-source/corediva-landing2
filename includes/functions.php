@@ -174,6 +174,7 @@ const SERVICE_CARD_IMAGE_FOLDERS = [
     'cybersecurity' => 'cybersecurity',
     'mobile-app-development' => 'mobile-app-development',
     'cloud-solutions' => 'cloud-solutions',
+    'business-email-setup' => 'business-email-setup',
     'automation' => 'automation',
 ];
 

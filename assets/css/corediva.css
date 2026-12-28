@@ -4247,3 +4247,6 @@ button.cd-panel-toggle:not(.cd-nav-link) {
 .cd-steps .section-header { margin-bottom: 36px; }
 .cd-catalogue .section-header p,
 .cd-steps .section-header p { margin-top: 14px; }
+
+/* Jump links stop below the sticky menu instead of behind it. */
+html { scroll-padding-top: 100px; }

@@ -173,7 +173,7 @@ include __DIR__ . '/../includes/header.php';
     </section>
 
     <!-- Our Expertise: three practice areas, same pattern the homepage uses
-         for its full 16-service catalogue. -->
+         for its full 17-service catalogue. -->
     <section class="about-area" id="expertise">
         <div class="custom-container">
             <div class="section-header d-flex align-items-end justify-content-between">
