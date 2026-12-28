@@ -268,7 +268,7 @@ if (!$isSerpentine) {
             <div class="section-header text-center">
                 <div class="section-subtitle">PRODUCTS</div>
                 <h2 class="section-title">Detailing of our products</h2>
-                <p>Fourteen platforms built by our own engineers. Deploy as-is, or use one as the
+                <p>Fifteen platforms built by our own engineers. Deploy as-is, or use one as the
                    foundation for something built to your process.</p>
             </div>
 
@@ -296,7 +296,7 @@ if (!$isSerpentine) {
 
                             <div class="cd-tab-lead">
                                 <h3><?= esc($group) ?></h3>
-                                <p><?= count($productGroups[$group]) ?> of our fourteen platforms sit in this
+                                <p><?= count($productGroups[$group]) ?> of our fifteen platforms sit in this
                                    group. Each ships as a working product and can be extended to match how
                                    your business already operates.</p>
                                 <a href="<?= esc(whatsapp_url()) ?>" target="_blank" rel="noopener" class="theme-btn2">

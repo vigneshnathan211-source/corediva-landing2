@@ -31,7 +31,7 @@ $groupCount       = count($productsByGroup);
 $pageSeo = get_page_seo('products', $countryId);
 $seo = [
     'title'            => $pageSeo['meta_title'] ?? ('ERP, CRM, HRM & Invoicing Software in ' . country_in_sentence($country) . ' | Corediva Tech Solutions'),
-    'description'      => $pageSeo['meta_description'] ?? ('Fourteen business software products for ' . $country['name'] . ': scheduling, finance, CRM, ERP and automation, '
+    'description'      => $pageSeo['meta_description'] ?? ('Fifteen business software products for ' . $country['name'] . ': scheduling, finance, CRM, ERP and automation, '
                          . 'ready to deploy as-is or configured to your workflow. See everything Corediva Tech '
                          . 'Solutions builds for Malaysian businesses.'),
     'canonical'        => 'my/products/',
@@ -51,7 +51,7 @@ include __DIR__ . '/../includes/header.php';
             <div class="custom-container">
                 <div class="hero-section-content text-center">
                     <div class="section-subtitle">Our Products</div>
-                    <h1 class="section-title">Fourteen products. Ready to deploy or customize.</h1>
+                    <h1 class="section-title">Fifteen products. Ready to deploy or customize.</h1>
                     <p>Scheduling, finance, CRM, ERP, HR and automation tools built and supported by the same
                        team that builds our custom engagements, deploy a product as-is, or use one as the
                        starting point for something built to your process.</p>
@@ -85,7 +85,7 @@ include __DIR__ . '/../includes/header.php';
         <div class="custom-container">
             <div class="service-section-header section-header d-flex align-items-end justify-content-between">
                 <div class="left">
-                    <h2 class="section-title">Fourteen products. <br>Six groups.</h2>
+                    <h2 class="section-title">Fifteen products. <br>Five groups.</h2>
                 </div>
                 <p>Scheduling, finance, CRM & marketing, ERP & HR, automation & integration:
                    <?= esc($productCount) ?> products across <?= esc($groupCount) ?> groups, built and
@@ -100,6 +100,8 @@ include __DIR__ . '/../includes/header.php';
                     <a href="<?= esc(product_url($prod['slug'], $country)) ?>" class="service-card simple-shadow<?= $prod['is_featured'] ? ' cd-featured' : '' ?>">
 <?php if ($prod['is_featured']): ?>
                         <span class="service-badge">Popular</span>
+<?php elseif (isset(TRIAL_DAYS[$prod['slug']])): ?>
+                        <span class="service-badge">Free trial</span>
 <?php endif; ?>
                         <i class="<?= esc($prod['icon']) ?> cd-service-icon" aria-hidden="true"></i>
                         <h4><?= esc($prod['display_title']) ?></h4>

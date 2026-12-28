@@ -35,7 +35,7 @@ $seo = [
     'title'            => $post['meta_title'] ?? ($post['title'] . ' | Corediva Tech Solutions'),
     'description'      => $post['meta_description'] ?? $post['excerpt'],
     'canonical'        => 'sg/blog/' . $post['slug'] . '/',
-    'hreflang_pattern' => '',
+    'type'             => 'article',
 ];
 
 include __DIR__ . '/../../includes/header.php';

@@ -22,6 +22,7 @@ declare(strict_types=1);
 $heroH1      = $content['h1'] ?? $product['title'];
 $heroIntro   = $content['intro'] ?? ('<p>' . esc($product['short_description'] ?? '') . '</p>');
 $productsUrl = url($country['code'] . '/products/');
+$trialDays   = TRIAL_DAYS[$product['slug']] ?? 0;
 ?>
 
     <section class="hero-service-wrap hero-section-wrap">
@@ -39,7 +40,7 @@ $productsUrl = url($country['code'] . '/products/');
                     <h1 class="section-title"><?= esc($heroH1) ?></h1>
                     <div class="cd-svc-prose cd-svc-hero-intro"><?= $heroIntro ?></div>
                     <div class="cd-hero-service-cta">
-                        <a href="#rfq-form" class="theme-btn">Request a Quote <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                        <a href="#rfq-form" class="theme-btn"><?= $trialDays ? 'Start your ' . $trialDays . '-day free trial' : 'Request a Quote' ?> <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
@@ -53,6 +54,27 @@ if (isset(PRODUCT_MEDIA[$product['slug']])) {
     include __DIR__ . '/scroll-window.php';
 }
 ?>
+<?php if (is_file(doc_root() . '/assets/video/works/' . $product['slug'] . '.mp4')): ?>
+    <section class="cd-demo-section">
+        <div class="custom-container">
+            <h2 class="cd-svc-heading">See it working</h2>
+            <?php render_demo_video($product['slug'], $product['title'] . ' demo'); ?>
+        </div>
+    </section>
+<?php endif; ?>
+<?php if ($trialDays): ?>
+    <section class="cd-trial" id="trial">
+        <div class="custom-container">
+            <h2 class="cd-svc-heading">Try it free for <?= $trialDays ?> days, then subscribe if it fits</h2>
+            <ol class="cd-trial-steps">
+                <li><h3>Ask for a trial</h3><p>Send the form on this page. No card is needed.</p></li>
+                <li><h3>Get your login</h3><p>We set up your account, send the login and tell you the subscription price. The <?= $trialDays ?> days start then.</p></li>
+                <li><h3>Decide at the end</h3><p>Subscribe and keep your data, or do nothing and the trial closes. You are never charged automatically.</p></li>
+            </ol>
+            <p class="cd-trial-note">Read the <a href="<?= esc(url('terms/')) ?>">trial terms</a>.</p>
+        </div>
+    </section>
+<?php endif; ?>
 <?php /* Country-specific copy: the part of this page no other market shares. */ ?>
 <?php if (!empty($content['local_proof'])): ?>
     <section class="cd-local">
@@ -79,6 +101,7 @@ if (isset(PRODUCT_MEDIA[$product['slug']])) {
     if (!empty($content['title'])) {
         $lead_service['display_title'] = $content['title'];
     }
+    $lead_trial = $trialDays;
     $lead_variant = 'rfq'; $lead_label = 'Product'; include __DIR__ . '/lead-form.php';
 ?>
                 </div>

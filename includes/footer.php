@@ -131,14 +131,9 @@ $footerCountries = array_map(
                     <p class="cd-footer-copyright">&copy; <?= date('Y') ?> <?= esc(setting('site_name')) ?>.
                        All rights reserved. <?= esc(setting('credentials')) ?>.</p>
 
-<?php
-    /* No privacy/terms pages exist yet. Shown as pending labels (same
-     * treatment as the header's unbuilt nav entries) rather than either
-     * a dead link or omitting the legal row outright. */
-?>
                     <ul class="cd-footer-legal">
-                        <li><span class="cd-footer-pending">Privacy Policy</span></li>
-                        <li><span class="cd-footer-pending">Terms of Service</span></li>
+                        <li><a href="<?= esc(url('privacy-policy/')) ?>">Privacy Policy</a></li>
+                        <li><a href="<?= esc(url('terms/')) ?>">Terms of Service</a></li>
 <?php if (is_file(doc_root() . '/admin/login.php')): ?>
                         <li><a href="<?= esc(url('admin/login.php')) ?>" rel="nofollow">Login</a></li>
 <?php endif; ?>

@@ -62,14 +62,14 @@ DirectoryIndex index.php index.html
     # ---- Old corediva365.com .html pages (static site this one replaces) ----
     # Each goes to its closest page: general pages to India (the default
     # market), uae-* to ae, europe-* to uk, singapore-* to coredivaglobal.com.
-    # privacypolicy.html and terms.html are left out on purpose: no
-    # replacement exists yet, so the old files must stay on disk at the move.
     RewriteRule ^index\.html$ / [R=301,L]
+    RewriteRule ^privacypolicy\.html$ /privacy-policy/ [R=301,L]
+    RewriteRule ^terms\.html$ /terms/ [R=301,L]
     RewriteRule ^about\.html$ /in/about/ [R=301,L]
     RewriteRule ^team\.html$ /in/about/ [R=301,L]
     RewriteRule ^how-we-work\.html$ /in/about/ [R=301,L]
     RewriteRule ^testimonials\.html$ /in/about/ [R=301,L]
-    RewriteRule ^casestudy\.html$ /in/about/ [R=301,L]
+    RewriteRule ^casestudy\.html$ /our-works/ [R=301,L]
     RewriteRule ^partner\.html$ /in/partners/ [R=301,L]
     RewriteRule ^what-we-do\.html$ /in/services/ [R=301,L]
     RewriteRule ^contact\.html$ /in/contact/ [R=301,L]
@@ -129,6 +129,9 @@ DirectoryIndex index.php index.html
     RewriteRule ^singapore-cloud-migration\.html$ https://www.coredivaglobal.com/cloud-services-singapore/ [R=301,L]
     RewriteRule ^singapore-ecommerce-development\.html$ https://www.coredivaglobal.com/ecommerce-website-development-singapore/ [R=301,L]
     RewriteRule ^singapore-managed-it-support\.html$ https://www.coredivaglobal.com/managed-it-services-singapore/ [R=301,L]
+
+    # ---- Empty UAE case studies page, replaced by /our-works/ ----
+    RewriteRule ^ae/case-studies/?$ /our-works/ [R=301,L]
 
     # ---- Sitemap, robots, llms: generated so URLs follow app.base_url ----
     RewriteRule ^(sitemap\.xml|robots\.txt|llms\.txt)$ /$1.php [L]

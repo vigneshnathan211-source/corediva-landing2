@@ -22,7 +22,7 @@ require_once __DIR__ . '/includes/functions.php';
 header('Content-Type: application/xml; charset=UTF-8');
 
 /** @var array<int,array{loc:string,lastmod?:?string}> $urls */
-$urls = [['loc' => url()]];
+$urls = [['loc' => url()], ['loc' => url('our-works/')], ['loc' => url('privacy-policy/')], ['loc' => url('terms/')]];
 
 foreach (get_countries() as $country) {
     $code      = $country['code'];
@@ -43,7 +43,7 @@ foreach (get_countries() as $country) {
     ];
 
     foreach ($hubs as $pageKey => $path) {
-        if (!is_file(path_to_file($code, $path))) {
+        if (!is_file(path_to_file($code, $path)) || ($pageKey === 'case-studies' && !get_case_studies($countryId, 1))) {
             continue;
         }
         $pageSeo = get_page_seo($pageKey === '' ? 'home' : $pageKey, $countryId);

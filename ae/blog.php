@@ -22,8 +22,8 @@ $posts = get_posts($countryId, 24);
 
 $pageSeo = get_page_seo('blog', $countryId);
 $seo = [
-    'title'            => $pageSeo['meta_title'] ?? 'Blog | Corediva Tech Solutions UAE',
-    'description'      => $pageSeo['meta_description'] ?? 'Insights on ERP, AI automation, cloud infrastructure and cybersecurity from the Corediva Tech Solutions engineering team.',
+    'title'            => $pageSeo['meta_title'] ?? 'ERP, VAT and Website Guides for UAE Businesses | Corediva',
+    'description'      => $pageSeo['meta_description'] ?? 'Plain guides for UAE businesses on e-invoicing, ERP, bilingual websites and WhatsApp, written by the Corediva engineers who build them.',
     'canonical'        => 'ae/blog/',
     'hreflang_pattern' => 'blog',
     'noindex'          => (bool) ($pageSeo['is_noindex'] ?? false),
@@ -36,10 +36,8 @@ include __DIR__ . '/../includes/header.php';
         <div class="hero-section-content-wrap">
             <div class="custom-container">
                 <div class="hero-section-content text-center">
-                    <div class="section-subtitle">Insights</div>
-                    <h1 class="section-title">Blog</h1>
-                    <p>Notes on ERP, AI automation, cloud infrastructure and cybersecurity from the
-                       team that ships them.</p>
+                    <h1 class="section-title">Guides for UAE businesses</h1>
+                    <p>Straight answers on tax changes, software and websites, from the engineers who build them.</p>
                 </div>
             </div>
         </div>
@@ -54,7 +52,7 @@ include __DIR__ . '/../includes/header.php';
 <?php if ($post['category']): ?>
                     <p class="cd-product-category"><?= esc($post['category']) ?></p>
 <?php endif; ?>
-                    <h4><?= esc($post['title']) ?></h4>
+                    <h2 class="cd-post-title"><?= esc($post['title']) ?></h2>
 <?php if ($post['excerpt']): ?>
                     <p><?= esc($post['excerpt']) ?></p>
 <?php endif; ?>
@@ -66,7 +64,7 @@ include __DIR__ . '/../includes/header.php';
             </div>
 <?php else: ?>
             <div class="alert alert-info" role="status">
-                <p class="mb-0">Nothing published yet -- check back soon.</p>
+                <p class="mb-0">No guides here yet.</p>
             </div>
 <?php endif; ?>
         </div>

@@ -50,6 +50,11 @@ $lead_service = $lead_service ?? null;
 // same display_title fallback used for the unrestricted dropdown below.
 $leadServiceLabel = $lead_service ? ($lead_service['display_title'] ?? $lead_service['title']) : '';
 $lead_label   = $lead_label   ?? 'Service';
+// Days of free trial on a subscription product's page; 0 everywhere else.
+$lead_trial   = $lead_trial   ?? 0;
+if ($lead_trial) {
+    $leadServiceLabel .= ' (' . $lead_trial . '-day free trial)';
+}
 $lead_options = $lead_options ?? get_services();
 $isHero       = $lead_variant === 'hero';
 $isRfq        = $lead_variant === 'rfq';
@@ -71,9 +76,13 @@ $_SESSION['lead_form_seen'] ??= time();
     <h2 class="cd-form-title">Tell us what you're building</h2>
     <p class="cd-form-sub">We'll respond within <?= esc(setting('response_time_hours', '4')) ?> hours.</p>
 <?php else: ?>
-    <span class="cd-form-kicker">Request a Quote</span>
-    <h2 class="cd-form-title"><?= $lead_service ? 'Get a quote for ' . esc($leadServiceLabel) : 'Get a fixed-scope quote' ?></h2>
+    <span class="cd-form-kicker"><?= $lead_trial ? 'Free trial' : 'Request a Quote' ?></span>
+    <h2 class="cd-form-title"><?= $lead_trial ? 'Start your ' . (int) $lead_trial . '-day free trial' : ($lead_service ? 'Get a quote for ' . esc($leadServiceLabel) : 'Get a fixed-scope quote') ?></h2>
+<?php if ($lead_trial): ?>
+    <p class="cd-form-sub">We'll reply within <?= esc(setting('response_time_hours', '4')) ?> hours on business days to set up your account. No card needed.</p>
+<?php else: ?>
     <p class="cd-form-sub">Tell us what you need and we'll reply within <?= esc(setting('response_time_hours', '4')) ?> hours with next steps, not a sales call.</p>
+<?php endif; ?>
 <?php endif; ?>
 <?php endif; ?>
 
@@ -180,11 +189,12 @@ $_SESSION['lead_form_seen'] ??= time();
 <?php endif; ?>
 
         <button type="submit" class="theme-btn cd-btn-block">
-            <?= $isRfq ? 'Request a Quote' : 'Get Free Consultation' ?> <i class="iconoir-arrow-up-right" aria-hidden="true"></i>
+            <?= $lead_trial ? 'Start Free Trial' : ($isRfq ? 'Request a Quote' : 'Get Free Consultation') ?> <i class="iconoir-arrow-up-right" aria-hidden="true"></i>
         </button>
 
         <p class="cd-form-note">
             No spam. Your details go straight to our engineering team.
+            See our <a href="<?= esc(url('privacy-policy/')) ?>">Privacy Policy</a>.
             <?php if (empty($isGlobal) && $note = compliance_note_for_country($country['code'])): ?><?= esc($note) ?><?php endif; ?>
         </p>
     </form>

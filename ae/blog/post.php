@@ -30,7 +30,7 @@ $seo = [
     'title'            => $post['meta_title'] ?? ($post['title'] . ' | Corediva Tech Solutions'),
     'description'      => $post['meta_description'] ?? $post['excerpt'],
     'canonical'        => 'ae/blog/' . $post['slug'] . '/',
-    'hreflang_pattern' => '',
+    'type'             => 'article',
 ];
 
 include __DIR__ . '/../../includes/header.php';
@@ -57,7 +57,7 @@ include __DIR__ . '/../../includes/header.php';
         </div>
     </section>
 
-    <section class="about-area cd-svc-richtext">
+    <section class="cd-article">
         <div class="custom-container cd-svc-richtext-inner">
 <?php if ($post['featured_image']): ?>
             <img src="<?= esc(asset($post['featured_image'])) ?>" alt="<?= esc($post['featured_image_alt'] ?? '') ?>" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:2rem;">
@@ -69,6 +69,7 @@ include __DIR__ . '/../../includes/header.php';
     </section>
 
 <?php
+render_schema_article($post, $country);
 render_schema_breadcrumbs([
     'Home' => 'ae/',
     'Blog' => 'ae/blog/',

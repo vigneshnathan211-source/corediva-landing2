@@ -328,6 +328,11 @@ function nav_target(?string $stored, array $country): ?string
 
     $path = str_replace('{suffix}', $country['slug_suffix'], trim($stored, '/'));
 
+    // Pages that exist once for every market sit at the site root (/our-works/).
+    if ($path !== '' && is_file(doc_root() . '/' . $path . '.php')) {
+        return url($path . '/');
+    }
+
     return is_file(path_to_file($country['code'], $path))
         ? url($country['code'] . '/' . ($path !== '' ? $path . '/' : ''))
         : null;
@@ -1058,6 +1063,26 @@ function case_study_url(string $case_slug, array $country): string
     return url($country['code'] . '/case-studies/' . $case_slug . '/');
 }
 
+/** Products sold by subscription, with the length of their free trial in days. */
+const TRIAL_DAYS = ['billbook' => 15, 'site-attendance' => 15];
+
+/** Demo clip in a browser-style frame. Prints nothing when the clip does not exist. */
+function render_demo_video(string $key, string $label): void
+{
+    $clip = 'video/works/' . $key;
+    if (!is_file(doc_root() . '/assets/' . $clip . '.mp4')) {
+        return;
+    }
+    ?>
+    <div class="cd-demo">
+        <video muted loop playsinline controls preload="none" width="1280" height="800" data-lazy-video
+               poster="<?= esc(asset($clip . '.webp')) ?>" aria-label="<?= esc($label) ?>">
+            <source src="<?= esc(asset($clip . '.mp4')) ?>" type="video/mp4">
+        </video>
+    </div>
+    <?php
+}
+
 /** Absolute filesystem path of the web root. */
 function doc_root(): string
 {
@@ -1362,6 +1387,23 @@ function render_schema_product(array $product, ?array $content, array $country):
         'description' => $content['intro'] ?? $product['short_description'],
         'url'         => product_url($product['slug'], $country),
         'publisher'   => ['@id' => url('#organization')],
+    ]);
+}
+
+/** Article schema for one blog post. */
+function render_schema_article(array $post, array $country): void
+{
+    emit_jsonld([
+        '@context'         => 'https://schema.org',
+        '@type'            => 'BlogPosting',
+        'headline'         => $post['title'],
+        'description'      => $post['meta_description'] ?? $post['excerpt'],
+        'datePublished'    => date('c', strtotime((string) $post['published_at'])),
+        'dateModified'     => date('c', strtotime((string) $post['updated_at'])),
+        'inLanguage'       => $country['hreflang'],
+        'mainEntityOfPage' => blog_url($post['slug'], $country),
+        'author'           => ['@id' => url('#organization')],
+        'publisher'        => ['@id' => url('#organization')],
     ]);
 }
 

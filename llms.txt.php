@@ -14,6 +14,7 @@ echo '> ' . setting('site_name') . ' is an IT and software company founded in ' 
 echo '- Contact: ' . setting('email') . ', ' . setting('phone_display') . "\n";
 echo '- Response time: within ' . setting('response_time_hours') . " hours on business days\n";
 echo '- Global home: ' . url() . "\n";
+echo '- Our works, with demo videos: ' . url('our-works/') . "\n";
 
 foreach (get_countries() as $c) {
     echo "\n## {$c['name']}\n\n";
@@ -24,6 +25,11 @@ foreach (get_countries() as $c) {
     foreach (get_services() as $s) {
         if (is_file(path_to_file($c['code'], 'services/' . $s['slug'] . '-' . $c['slug_suffix']))) {
             echo "- [{$s['title']}](" . service_url($s['slug'], $c) . "): {$s['short_description']}\n";
+        }
+    }
+    if (is_file(path_to_file($c['code'], 'blog/post'))) {
+        foreach (get_posts((int) $c['id'], 100) as $post) {
+            echo "- [{$post['title']}](" . blog_url($post['slug'], $c) . "): {$post['excerpt']}\n";
         }
     }
 }
