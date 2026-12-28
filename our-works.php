@@ -88,9 +88,20 @@ include __DIR__ . '/includes/header.php';
     <section class="hero-service-wrap hero-section-wrap">
         <div class="hero-section-content-wrap">
             <div class="custom-container">
-                <div class="hero-section-content text-center">
-                    <h1 class="section-title">Software and websites we have built</h1>
-                    <p>Each one has a short demo. The software demos use sample data.</p>
+                <div class="cd-hero-video-content cd-hero-photo-banner">
+                    <div class="cd-hero-video-bg" aria-hidden="true">
+                        <img <?= image_attrs('imgs/global/code-screens-3840.webp', '(max-width: 991px) 178vh, 1600px') ?> alt="" fetchpriority="high">
+                        <div class="cd-hero-video-overlay"></div>
+                    </div>
+                    <div class="hero-section-content text-center">
+                        <div class="section-subtitle">Our Works</div>
+                        <h1 class="section-title">Software and websites we have built</h1>
+                        <p>Watch a short demo of each one. The software demos use sample data, and
+                           two of the products are free to try for 15 days.</p>
+                        <div class="cd-hero-service-cta">
+                            <a href="#rfq-form" class="theme-btn">Request a Quote <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
