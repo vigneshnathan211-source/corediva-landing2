@@ -2339,7 +2339,7 @@ button.cd-panel-toggle:not(.cd-nav-link) {
 
 .cd-whatsapp-float {
     position: fixed;
-    left: 24px;
+    right: 24px;
     bottom: 24px;
     z-index: 300;
     display: grid;
@@ -2370,8 +2370,8 @@ button.cd-panel-toggle:not(.cd-nav-link) {
    indicator, not just a jump-to-top control. */
 .cd-back-to-top {
     position: fixed;
-    right: 24px;
-    bottom: 24px;
+    right: 26px; /* stacked above the WhatsApp button, centred on it */
+    bottom: 92px;
     z-index: 300;
     display: grid;
     place-items: center;
@@ -2917,14 +2917,14 @@ button.cd-panel-toggle:not(.cd-nav-link) {
         width: 50px;
         height: 50px;
         font-size: 26px;
-        left: 16px;
+        right: 16px;
         bottom: 16px;
     }
     .cd-back-to-top {
         width: 46px;
         height: 46px;
-        right: 16px;
-        bottom: 16px;
+        right: 18px;
+        bottom: 76px;
     }
     .cd-back-to-top i {
         font-size: 18px;
@@ -3739,7 +3739,7 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     width: 100%;
     max-width: var(--cd-max);
     margin: 0 auto;
-    padding: 0 24px 96px; /* clears the floating WhatsApp button */
+    padding: 0 24px 160px; /* clears the two floating buttons */
 }
 .cd-window-copy .section-title {
     color: #fff;
