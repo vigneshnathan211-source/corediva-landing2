@@ -83,10 +83,10 @@ INSERT INTO `site_settings` (`setting_key`,`setting_value`,`setting_group`) VALU
 ('theme_color','#1351D8','brand'),
 ('about_image_url','assets/imgs/global/office-loft-3840.webp','brand'),
 ('about_image_alt','Corediva Tech Solutions engineering team at work','brand'),
-('linkedin_url','https://www.linkedin.com/company/corediva-tech-solutions','social'),
-('twitter_url','https://twitter.com/corediva365','social'),
-('facebook_url','https://www.facebook.com/corediva365','social'),
-('instagram_url','https://instagram.com/corediva365','social'),
+('linkedin_url','https://www.linkedin.com/company/corediva-inc/','social'),
+('twitter_url','https://x.com/corediva_tech','social'),
+('facebook_url','https://www.facebook.com/people/Corediva-Tech-Solutions/61579835425068/','social'),
+('instagram_url','https://www.instagram.com/corediva_techsolutions','social'),
 ('credentials','MSME & DUNS Certified','trust');
 
 -- ---------------------------------------------------------------------
@@ -160,10 +160,10 @@ INSERT INTO `partners` (`name`,`logo`,`logo_alt`,`url`,`description`,`category`,
 ('Crunchbase','imgs/tech/crunchbase.svg',NULL,'https://www.crunchbase.com/','Technology partner','technology',200,1);
 
 INSERT INTO `social_links` (`platform`,`url`,`icon`,`sort_order`,`is_active`) VALUES
-('LinkedIn','https://www.linkedin.com/company/corediva-tech-solutions','lab la-linkedin-in',10,1),
-('X','https://twitter.com/corediva365','lab la-twitter',20,1),
-('Facebook','https://www.facebook.com/corediva365','lab la-facebook-f',30,1),
-('Instagram','https://instagram.com/corediva365','lab la-instagram',40,1);
+('LinkedIn','https://www.linkedin.com/company/corediva-inc/','lab la-linkedin-in',10,1),
+('X','https://x.com/corediva_tech','lab la-twitter',20,1),
+('Facebook','https://www.facebook.com/people/Corediva-Tech-Solutions/61579835425068/','lab la-facebook-f',30,1),
+('Instagram','https://www.instagram.com/corediva_techsolutions','lab la-instagram',40,1);
 
 -- ---------------------------------------------------------------------
 -- Delivery process ("How we do").

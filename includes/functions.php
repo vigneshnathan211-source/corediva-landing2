@@ -117,7 +117,10 @@ function image_srcset(string $path): string
     if ($small === $path || !is_file(dirname(__DIR__) . '/assets/' . $small)) {
         return '';
     }
-    return asset($small) . ' 1600w, ' . asset($path) . ' 3840w';
+    $mini = str_replace('-3840.', '-800.', $path);
+
+    return (is_file(dirname(__DIR__) . '/assets/' . $mini) ? asset($mini) . ' 800w, ' : '')
+        . asset($small) . ' 1600w, ' . asset($path) . ' 3840w';
 }
 
 /** src, plus srcset and sizes when the image has a 4K/1600 pair, for an <img>. */
@@ -881,7 +884,7 @@ function get_products(int $country_id): array
 {
     return db_all(
         'SELECT p.*,
-                COALESCE(pc.title, p.title) AS display_title,
+                COALESCE(NULLIF(pc.title, \'\'), p.title) AS display_title,
                 pc.h1, pc.intro, pc.is_published
          FROM products p
          LEFT JOIN product_content pc
@@ -1218,7 +1221,7 @@ function email_attrs(): string
 function email_text(): string
 {
     [$user, $host] = explode('@', setting('email') . '@');
-    return '<span class="cd-mail" data-u="' . esc($user) . '" data-h="' . esc($host) . '"></span>';
+    return '<span class="visually-hidden">Email Corediva: </span><span class="cd-mail" data-u="' . esc($user) . '" data-h="' . esc($host) . '"></span>';
 }
 
 /** Print a JSON-LD block. */
@@ -1353,7 +1356,7 @@ function render_schema_product(array $product, ?array $content, array $country):
     emit_jsonld([
         '@context'    => 'https://schema.org',
         '@type'       => 'SoftwareApplication',
-        'name'        => $content['title'] ?? $product['title'],
+        'name'        => ($content['title'] ?? '') ?: $product['title'],
         'applicationCategory' => 'BusinessApplication',
         'description' => $content['intro'] ?? $product['short_description'],
         'url'         => product_url($product['slug'], $country),

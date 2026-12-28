@@ -28,12 +28,11 @@ $bandRows = [
 <?php foreach ($bandRows as [$bandLabel, $bandItems, $bandShowName]): ?>
             <p class="cd-partner-lead"><?= esc($bandLabel) ?></p>
             <div class="cd-marquee<?= $bandShowName ? ' cd-marquee-slow' : '' ?>">
-                <ul class="cd-marquee-track">
-<?php for ($pass = 0; $pass < 2; $pass++): ?>
+                <ul class="cd-marquee-track" data-marquee>
 <?php foreach ($bandItems as $partner): ?>
-                    <li class="cd-partner simple-shadow"<?= $pass ? ' aria-hidden="true"' : '' ?>>
+                    <li class="cd-partner simple-shadow">
 <?php $bandTag = $partner['url'] ? 'a' : 'div'; ?>
-                        <<?= $bandTag ?> class="cd-partner-link"<?php if ($partner['url']): ?> href="<?= esc($partner['url']) ?>" target="_blank" rel="noopener"<?= $pass ? ' tabindex="-1"' : '' ?><?php endif; ?>>
+                        <<?= $bandTag ?> class="cd-partner-link"<?php if ($partner['url']): ?> href="<?= esc($partner['url']) ?>" target="_blank" rel="noopener"<?php endif; ?>>
 <?php if ($partner['logo']): ?>
                             <img class="<?= $bandShowName ? 'cd-partner-mark' : 'cd-client-logo' ?>" src="<?= esc(asset($partner['logo'])) ?>"
                                  alt="<?= esc($partner['name']) ?> logo" <?= $bandShowName ? 'width="36" height="36"' : 'width="150" height="48"' ?>>
@@ -44,7 +43,6 @@ $bandRows = [
                         </<?= $bandTag ?>>
                     </li>
 <?php endforeach; ?>
-<?php endfor; ?>
                 </ul>
             </div>
 <?php endforeach; ?>

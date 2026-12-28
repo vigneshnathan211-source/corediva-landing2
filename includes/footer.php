@@ -23,8 +23,7 @@ $footerCountries = array_map(
 
     <!-- Footer -->
     <footer class="footer-area cd-footer">
-        <img src="<?= esc(asset('imgs/bg-shape-4.svg')) ?>" alt="" aria-hidden="true"
-             class="animation-slide-right bg-shape" />
+        <span class="animation-slide-right bg-shape cd-footer-shape" aria-hidden="true"></span>
 
         <div class="footer-top">
             <div class="custom-container">
@@ -170,7 +169,7 @@ $footerCountries = array_map(
 <script defer src="<?= esc(asset('js/theme-custom.js')) ?>"></script>
 <script defer src="<?= esc(asset('js/corediva.js')) ?>"></script>
 <script defer src="<?= esc(asset('js/scroll-motion.js')) ?>"></script>
-<script defer src="<?= esc(asset('js/hero-map.js')) ?>"></script>
+<script defer src="<?= esc(asset('js/hero-silk.js')) ?>"></script>
 
 </body>
 </html>

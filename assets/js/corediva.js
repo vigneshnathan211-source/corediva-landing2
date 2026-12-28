@@ -13,6 +13,18 @@
         link.querySelector('.cd-mail').textContent = address;
     });
 
+    /* ---------------- Partner marquee: second copy, so the loop has no gap ---------------- */
+
+    document.querySelectorAll('[data-marquee]').forEach(function (track) {
+        Array.prototype.slice.call(track.children).forEach(function (item) {
+            var copy = item.cloneNode(true);
+            var link = copy.querySelector('a');
+            copy.setAttribute('aria-hidden', 'true');
+            if (link) { link.tabIndex = -1; }
+            track.appendChild(copy);
+        });
+    });
+
     /* ---------------- Hero slider ---------------- */
 
     var heroEl = document.querySelector('.cd-hero-swiper');
