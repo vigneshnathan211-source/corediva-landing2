@@ -96,8 +96,9 @@ foreach ($own as $slug => $faqs) {
     }
 }
 
-// The case studies entry never had content; the works page takes its place.
-db_exec('UPDATE nav_items SET label = "Our Works", url = "our-works" WHERE url = "case-studies"');
+// The case studies entry never had content; the works page takes its place,
+// in the main bar between Products and Partners.
+db_exec('UPDATE nav_items SET label = "Our Works", url = "our-works", parent_id = NULL, sort_order = 55 WHERE url IN ("case-studies", "our-works")');
 
 assert((int) db_value('SELECT COUNT(*) FROM product_content WHERE product_id = ?', [$pid]) === count(get_countries()));
 assert((int) db_value('SELECT COUNT(*) FROM nav_items WHERE url = "our-works"') === 1);

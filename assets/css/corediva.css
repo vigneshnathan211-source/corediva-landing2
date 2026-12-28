@@ -2699,6 +2699,47 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     }
 }
 
+/* ---- Small laptops: seven menu entries on one row ---- */
+@media (min-width: 992px) and (max-width: 1365px) {
+    .cd-nav-item,
+    .cd-logo {
+        flex-shrink: 0;
+    }
+    .cd-header-inner,
+    .cd-nav {
+        gap: 16px;
+    }
+    .cd-nav-list {
+        gap: 0;
+    }
+    .cd-nav-link {
+        padding: 12px 9px;
+        font-size: 14px;
+    }
+    .cd-nav-link-mega {
+        padding-right: 4px;
+    }
+    button.cd-panel-toggle:not(.cd-nav-link) {
+        padding: 12px 9px 12px 2px;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1099px) {
+    .cd-logo img {
+        width: 160px;
+    }
+    .cd-nav-link {
+        padding: 12px 7px;
+        font-size: 13px;
+    }
+    .cd-nav-link-mega {
+        padding-right: 3px;
+    }
+    button.cd-panel-toggle:not(.cd-nav-link) {
+        padding-right: 7px;
+    }
+}
+
 /* ---- Mobile navigation ---- */
 @media (max-width: 991px) {
     .cd-menu-toggle {
