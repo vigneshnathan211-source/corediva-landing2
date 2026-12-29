@@ -337,6 +337,23 @@
         window.addEventListener('load', function () { showAlert(); setTimeout(showAlert, 500); });
     }
 
+    /* ---------------- Enquiry section: the chat repeats the choice ---------------- */
+
+    var ask = document.querySelector('[data-cd-ask]');
+    var interest = document.querySelector('.cd-enquiry select[name="service_interest"]');
+    if (ask && interest) {
+        var askDefault = ask.textContent;
+        var showAsk = function () {
+            var bubble = ask.parentElement;
+            ask.textContent = interest.value ? "I'd like a quote for " + interest.value + '.' : askDefault;
+            bubble.classList.remove('is-new');
+            void bubble.offsetWidth; // restart the animation
+            bubble.classList.add('is-new');
+        };
+        interest.addEventListener('change', showAsk);
+        if (interest.value) { showAsk(); }
+    }
+
     /* ---------------- Country-presence map (contact pages) ----------------
        Pins and list items share data-map-code/lat/lng; clicking either
        activates both, redraws the HQ -> selected-market line, and swaps the

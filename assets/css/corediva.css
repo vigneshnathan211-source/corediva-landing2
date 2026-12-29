@@ -1049,21 +1049,28 @@ button.cd-panel-toggle:not(.cd-nav-link) {
 }
 
 /* =====================================================================
-   Forms
+   Forms. Fields, tray and motion adapted from the contact section of
+   INSTALANDING.AI's "Cutcrew AI Video Agents Page" (MIT), in our colours.
    ===================================================================== */
 
+.cd-form {
+    display: grid;
+    gap: 18px 12px;
+}
+
 .cd-field {
-    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
 }
 
 .cd-field label {
-    display: block;
     font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: .08em;
+    letter-spacing: .04em;
     text-transform: uppercase;
     color: var(--cd-body);
-    margin-bottom: 7px;
 }
 
 .cd-req {
@@ -1074,22 +1081,39 @@ button.cd-panel-toggle:not(.cd-nav-link) {
 .cd-field select,
 .cd-field textarea {
     width: 100%;
-    padding: 13px 16px;
-    background: var(--cd-surface-soft);
-    border: 1px solid var(--cd-line);
-    border-radius: 6px;
+    height: 50px;
+    padding: 0 16px;
+    background: #F1F3F8;
+    border: 1px solid #DDE2EC;
+    border-radius: 12px;
     font-family: var(--font_dm), sans-serif;
     font-size: 15px;
     color: var(--cd-ink);
+    appearance: none;
     transition: border-color .2s var(--cd-ease-out),
                 box-shadow .2s var(--cd-ease-out),
                 background-color .2s var(--cd-ease-out);
 }
 
-/* #6E7180 on #F9F9F9 clears WCAG AA (4.6:1); lighter placeholders do not. */
+.cd-field select {
+    padding-right: 40px;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23454545' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.cd-field textarea {
+    height: 150px;
+    min-height: 110px;
+    padding: 14px 16px;
+    resize: vertical;
+}
+
+/* Clears WCAG AA (4.5:1) on the #F1F3F8 field. */
 .cd-field input::placeholder,
 .cd-field textarea::placeholder {
-    color: #6E7180;
+    color: #5F6472;
 }
 
 .cd-field input:focus,
@@ -1097,13 +1121,33 @@ button.cd-panel-toggle:not(.cd-nav-link) {
 .cd-field textarea:focus {
     outline: none;
     border-color: var(--cd-accent);
-    background: #fff;
-    box-shadow: 0 0 0 3px var(--cd-accent-ghost);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px var(--cd-accent-ghost);
 }
 
-.cd-field textarea {
-    resize: vertical;
-    min-height: 110px;
+.cd-submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 52px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--cd-accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color .2s var(--cd-ease-out), transform .16s var(--cd-ease-out);
+}
+
+.cd-submit i { font-size: 20px; transition: transform .2s var(--cd-ease-out); }
+.cd-submit:active { transform: scale(.98); }
+.cd-submit:focus-visible { outline: 2px solid var(--cd-accent); outline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) {
+    .cd-submit:hover { background: #0B3BA6; }
+    .cd-submit:hover i { transform: translate(2px, -2px); }
 }
 
 .cd-phone-row {
@@ -1117,8 +1161,8 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     gap: 5px;
     padding: 0 14px;
     background: var(--cd-accent-soft);
-    border: 1px solid var(--cd-line);
-    border-radius: 6px;
+    border: 1px solid #DDE2EC;
+    border-radius: 12px;
     font-size: 14px;
     color: var(--cd-body);
     white-space: nowrap;
@@ -1131,43 +1175,201 @@ button.cd-panel-toggle:not(.cd-nav-link) {
 }
 
 .cd-form-note {
-    margin-top: 14px;
+    margin: 0;
     font-size: 12.5px;
-    text-align: center;
     color: var(--cd-body);
 }
 
-/* RFQ: even 50/50 split, form against a supporting image. Both tracks are
-   minmax(0, 1fr) rather than a bare 1fr for the same reason as
-   .cd-hero-grid above -- an intrinsic-width child (the form card here)
-   would otherwise set the track's auto-minimum and refuse to shrink. */
-.cd-rfq-row {
+/* ---------- Enquiry section (includes/enquiry-section.php) ---------- */
+
+.cd-enquiry-area { padding: 60px 0 100px; }
+
+.cd-enquiry {
+    --tray-0: #0A0E1C;
+    --tray-1: #141B30;
+    --tray-2: #26304D;
+    --tray-text: rgba(255, 255, 255, .74);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 60px;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+    gap: 8px;
+    padding: 8px;
+    border-radius: 32px;
+    background: var(--tray-0);
+    color: #fff;
 }
 
-.cd-rfq-col {
-    min-width: 0;
+.cd-enquiry-lead {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px;
+    border-radius: 24px;
+    background: var(--tray-1);
+    overflow: hidden;
+    isolation: isolate;
 }
 
-/* Same lead-form-wrap/cd-form markup as the hero card, docked in an even
-   column instead of centred as its own section. */
-.cd-rfq-form {
-    max-width: 100%;
-    height: 100%;
-    background: var(--cd-surface-soft);
-    border: 1px solid var(--cd-line);
-    border-radius: var(--cd-radius-card);
-    padding: 40px 36px;
-}
-
-.cd-rfq-media img {
+/* The photo sits in the lower half and fades out before it reaches the text. */
+.cd-enquiry-photo {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
     width: 100%;
-    height: 100%;
+    height: 62%;
     object-fit: cover;
-    border-radius: var(--cd-radius-card);
+    opacity: .5;
+    -webkit-mask-image: linear-gradient(transparent, #000 70%);
+    mask-image: linear-gradient(transparent, #000 70%);
+}
+
+.cd-enquiry-kicker {
+    display: block;
+    margin-bottom: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #8FB8FF;
+}
+
+.cd-enquiry-copy h2 {
+    margin: 0 0 20px;
+    font-size: clamp(30px, 3.4vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    font-weight: 500;
+    color: #fff;
+    text-wrap: balance;
+}
+
+.cd-enquiry-copy p {
+    max-width: 440px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--tray-text);
+    text-wrap: pretty;
+}
+
+.cd-enquiry-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cd-enquiry-bubble {
+    width: min(300px, 86%);
+    padding: 14px 16px;
+    border-radius: 18px 18px 18px 4px;
+    background: var(--tray-2);
+}
+
+.cd-enquiry-bubble.is-you {
+    align-self: flex-end;
+    border-radius: 18px 18px 4px;
+    background: #fff;
+}
+
+.cd-enquiry-bubble span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    color: var(--tray-text);
+}
+
+.cd-enquiry-bubble p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #fff;
+}
+
+.cd-enquiry-bubble.is-you span { color: #5F6472; }
+.cd-enquiry-bubble.is-you p { color: var(--cd-ink); }
+
+/* Restarted by corediva.js when the visitor picks another option. */
+.cd-enquiry-bubble.is-new { animation: cd-bubble .5s cubic-bezier(.2, .7, .2, 1); }
+@keyframes cd-bubble { from { opacity: 0; transform: translateY(12px); } }
+
+.cd-enquiry-card {
+    padding: 36px;
+    border-radius: 24px;
+    background: #fff;
+    color: var(--cd-body);
+}
+
+.cd-enquiry-card .lead-form-wrap { max-width: none; scroll-margin-top: 130px; }
+.cd-enquiry-card .cd-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cd-enquiry-card .cd-field-wide,
+.cd-enquiry-card .cd-submit,
+.cd-enquiry-card .cd-form-note { grid-column: 1 / -1; }
+
+.cd-enquiry-facts {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr 1.8fr;
+    gap: 8px;
+}
+
+.cd-enquiry-fact {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+    padding: 24px;
+    border-radius: 24px;
+    background: var(--tray-1);
+    color: #fff;
+    transition: background-color .3s;
+}
+
+.cd-enquiry-fact > span { font-size: 13px; color: var(--tray-text); }
+.cd-enquiry-fact strong { font-size: 20px; line-height: 1.2; font-weight: 500; overflow-wrap: anywhere; }
+.cd-enquiry-fact.is-wide { padding-right: 88px; }
+
+.cd-enquiry-fact i {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--cd-accent);
+    font-size: 20px;
+}
+
+.cd-enquiry a.cd-enquiry-fact:hover { background: var(--tray-2); color: #fff; }
+.cd-enquiry a.cd-enquiry-fact:focus-visible { outline: 2px solid #8FB8FF; outline-offset: -4px; }
+
+@media (max-width: 1099px) {
+    .cd-enquiry { grid-template-columns: minmax(0, 1fr); }
+    .cd-enquiry-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cd-enquiry-fact.is-wide { grid-column: 1 / -1; }
+}
+
+@media (max-width: 767px) {
+    .cd-enquiry-area { padding: 40px 0 64px; }
+    .cd-enquiry { border-radius: 28px; }
+    .cd-enquiry-lead { padding: 28px 24px; }
+    .cd-enquiry-photo,
+    .cd-enquiry-thread { display: none; } /* the form comes sooner */
+    .cd-enquiry-card { padding: 28px 20px; }
+    .cd-enquiry-card .cd-form { grid-template-columns: minmax(0, 1fr); }
+    .cd-enquiry-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cd-enquiry-fact { padding: 20px; }
+    .cd-enquiry-fact:first-child { grid-column: 1 / -1; }
+    .cd-enquiry-fact strong { font-size: 17px; }
+    .cd-field input,
+    .cd-field select,
+    .cd-field textarea { font-size: 16px; } /* below 16px iOS zooms in on focus */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cd-enquiry-bubble.is-new { animation: none; }
 }
 
 /* Honeypot: off-screen, never focusable by a human. */
@@ -2665,19 +2867,6 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     }
     .cd-hero-form {
         max-width: 520px;
-    }
-    .cd-rfq-row {
-        grid-template-columns: 1fr;
-        gap: 44px;
-    }
-    .cd-rfq-form-col,
-    .cd-rfq-media {
-        max-width: 520px;
-        margin: 0 auto;
-        width: 100%;
-    }
-    .cd-rfq-media img {
-        max-height: 360px;
     }
     .cd-service-grid,
     .cd-product-grid {

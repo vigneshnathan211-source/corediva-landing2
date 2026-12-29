@@ -189,26 +189,7 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
-    <!-- RFQ: even 50/50 split -- reusable request-a-quote form
-         (includes/lead-form.php, variant 'rfq') on the left, a supporting
-         image on the right, so the form can sit unchanged on every future
-         service-detail page too. $lead_service stays null here, so
-         "Interested in" is a full dropdown of all 16 services -- a detail
-         page will instead pass its own $lead_service row, which restricts
-         the field to just that one service. -->
-    <section class="about-area cd-rfq-area">
-        <div class="custom-container">
-            <div class="cd-rfq-row">
-                <div class="cd-rfq-col cd-rfq-form-col">
-<?php $lead_variant = 'rfq'; $lead_service = null; include __DIR__ . '/../includes/lead-form.php'; ?>
-                </div>
-
-                <div class="cd-rfq-col cd-rfq-media">
-                    <img <?= image_attrs('imgs/global/developer-desk-3840.webp', '(max-width: 991px) 100vw, 1500px') ?> alt="Code open on two monitors at a developer desk" loading="lazy">
-                </div>
-            </div>
-        </div>
-    </section>
+<?php $lead_variant = 'rfq'; $lead_service = null; include __DIR__ . '/../includes/enquiry-section.php'; ?>
 
 <?php
 render_schema_breadcrumbs([

@@ -34,10 +34,12 @@
  * Variants:
  *   hero  -- compact card for the hero panel: name, email, phone, interest
  *   short -- same fields, page-body styling
- *   full  -- adds the free-text message field
- *   rfq   -- "Request a Quote" framing for the services overview page and
- *            (once built) individual service-detail pages; same fields as
- *            full, restrictable via $lead_service
+ *   full  -- adds the free-text message field (contact pages)
+ *   rfq   -- full, with a "Request a Quote" button, restrictable via
+ *            $lead_service
+ *
+ * 'full' and 'rfq' are normally included through enquiry-section.php, which
+ * supplies the heading beside the form.
  */
 
 declare(strict_types=1);
@@ -58,7 +60,6 @@ if ($lead_trial) {
 $lead_options = $lead_options ?? get_services();
 $isHero       = $lead_variant === 'hero';
 $isRfq        = $lead_variant === 'rfq';
-$showHeader   = $isHero || $isRfq;
 $showMessage  = $lead_variant === 'full' || $isRfq;
 $sourceUrl    = ($_SERVER['REQUEST_URI'] ?? '/');
 $formId       = $isHero ? 'hero' : ($isRfq ? 'rfq' : 'main');
@@ -68,22 +69,15 @@ ensure_session();
 $_SESSION['lead_form_seen'] ??= time();
 ?>
 
-<div class="lead-form-wrap<?= $isHero ? ' cd-hero-form' : '' ?><?= $isRfq ? ' cd-rfq-form' : '' ?>" id="<?= $formId ?>-form">
+<div class="lead-form-wrap<?= $isHero ? ' cd-hero-form' : '' ?>" id="<?= $formId ?>-form">
 
-<?php if ($showHeader): ?>
 <?php if ($isHero): ?>
     <span class="cd-form-kicker">Free Consultation</span>
     <h2 class="cd-form-title">Tell us what you're building</h2>
     <p class="cd-form-sub">We'll respond within <?= esc(setting('response_time_hours', '4')) ?> hours.</p>
-<?php else: ?>
-    <span class="cd-form-kicker"><?= $lead_trial ? 'Free trial' : 'Request a Quote' ?></span>
-    <h2 class="cd-form-title"><?= $lead_trial ? 'Start your ' . (int) $lead_trial . '-day free trial' : ($lead_service ? 'Get a quote for ' . esc($leadServiceLabel) : 'Get a fixed-scope quote') ?></h2>
-<?php if ($lead_trial): ?>
-    <p class="cd-form-sub">We'll reply within <?= esc(setting('response_time_hours', '4')) ?> hours on business days to set up your account. No card needed.</p>
-<?php else: ?>
-    <p class="cd-form-sub">Tell us what you need and we'll reply within <?= esc(setting('response_time_hours', '4')) ?> hours with next steps, not a sales call.</p>
-<?php endif; ?>
-<?php endif; ?>
+<?php elseif ($showMessage): ?>
+    <h3 class="cd-form-title"><?= $lead_trial ? 'Your details' : 'Send your enquiry' ?></h3>
+    <p class="cd-form-sub">Fields marked <span class="cd-req">*</span> are required.</p>
 <?php endif; ?>
 
 <?php if ($lead_result && $lead_result['ok']): ?>
@@ -160,12 +154,10 @@ $_SESSION['lead_form_seen'] ??= time();
 <?php if ($lead_service): ?>
         <div class="cd-field">
             <label for="service-<?= $formId ?>"><?= esc($lead_label) ?></label>
-            <select id="service-<?= $formId ?>" name="service_interest">
-                <option value="<?= esc($leadServiceLabel) ?>" selected><?= esc($leadServiceLabel) ?></option>
-            </select>
+            <input type="text" id="service-<?= $formId ?>" name="service_interest" readonly value="<?= esc($leadServiceLabel) ?>">
         </div>
 <?php else: ?>
-        <div class="cd-field">
+        <div class="cd-field<?= empty($isGlobal) ? '' : ' cd-field-wide' ?>">
             <label for="service-<?= $formId ?>">Interested in</label>
             <select id="service-<?= $formId ?>" name="service_interest">
                 <option value="">Select an option</option>
@@ -181,14 +173,14 @@ $_SESSION['lead_form_seen'] ??= time();
 <?php endif; ?>
 
 <?php if ($showMessage): ?>
-        <div class="cd-field">
-            <label for="message-<?= $formId ?>">Tell us about your project</label>
+        <div class="cd-field cd-field-wide">
+            <label for="message-<?= $formId ?>"><?= $lead_trial ? 'Anything we should know?' : 'Tell us about your project' ?></label>
             <textarea id="message-<?= $formId ?>" name="message" rows="5"
-                      placeholder="What are you trying to solve?"><?= esc($_POST['message'] ?? '') ?></textarea>
+                      placeholder="<?= $lead_trial ? 'Team size, current software, best time to call' : 'What are you trying to solve?' ?>"><?= esc($_POST['message'] ?? '') ?></textarea>
         </div>
 <?php endif; ?>
 
-        <button type="submit" class="theme-btn cd-btn-block">
+        <button type="submit" class="cd-submit">
             <?= $lead_trial ? 'Start Free Trial' : ($isRfq ? 'Request a Quote' : 'Get Free Consultation') ?> <i class="iconoir-arrow-up-right" aria-hidden="true"></i>
         </button>
 

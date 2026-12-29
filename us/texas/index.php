@@ -169,20 +169,7 @@ include __DIR__ . '/../../includes/header.php';
         </div>
     </section>
 
-    <!-- RFQ: even 50/50 split, same pattern as services.php/products.php. -->
-    <section class="about-area cd-rfq-area">
-        <div class="custom-container">
-            <div class="cd-rfq-row">
-                <div class="cd-rfq-col cd-rfq-form-col">
-<?php $lead_variant = 'rfq'; $lead_service = null; include __DIR__ . '/../../includes/lead-form.php'; ?>
-                </div>
-
-                <div class="cd-rfq-col cd-rfq-media">
-                    <img <?= image_attrs('imgs/global/developer-desk-3840.webp', '(max-width: 991px) 100vw, 1500px') ?> alt="Code open on two monitors at a developer desk" loading="lazy">
-                </div>
-            </div>
-        </div>
-    </section>
+<?php $lead_variant = 'rfq'; $lead_service = null; include __DIR__ . '/../../includes/enquiry-section.php'; ?>
 
 <?php
 render_schema_breadcrumbs([
