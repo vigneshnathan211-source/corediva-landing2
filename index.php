@@ -183,13 +183,29 @@ include __DIR__ . '/includes/partner-band.php';
                 <h2 class="section-title">Ready-made business software</h2>
                 <p><?= count($catalogue) ?> products for booking, billing, HR, sales and school management. Use one as it is, or have us adapt it to the way you work.</p>
             </div>
-            <ul class="cd-catalogue-list">
+            <?php /* Card grid adapted from INSTALANDING.AI's "Cutcrew AI Video Agents Page" (MIT). */ ?>
+            <ul class="cd-catalogue-grid">
 <?php foreach ($catalogue as $product): ?>
-                <li>
-                    <h3><a href="<?= esc(product_url($product['slug'], $country)) ?>"><?= esc($product['title']) ?></a></h3>
-                    <p><?= esc($product['short_description']) ?></p>
+                <li class="cd-catalogue-card">
+                    <span class="cd-catalogue-icon"><i class="<?= esc($product['icon']) ?>" aria-hidden="true"></i></span>
+                    <i class="iconoir-arrow-up-right cd-catalogue-arrow" aria-hidden="true"></i>
+                    <div>
+                        <span class="cd-catalogue-kind"><?= esc($product['category']) ?></span>
+                        <h3><a href="<?= esc(product_url($product['slug'], $country)) ?>"><?= esc($product['title']) ?></a></h3>
+                        <p><?= esc($product['short_description']) ?></p>
+<?php if (isset(TRIAL_DAYS[$product['slug']])): ?>
+                        <span class="cd-catalogue-trial">Free for <?= TRIAL_DAYS[$product['slug']] ?> days</span>
+<?php endif; ?>
+                    </div>
                 </li>
 <?php endforeach; ?>
+                <li class="cd-catalogue-card is-ask">
+                    <div>
+                        <h3>Not sure which one fits?</h3>
+                        <p>Tell us how you work today and we'll suggest a product, or build what's missing.</p>
+                    </div>
+                    <a class="cd-submit" href="#hero-form">Ask an engineer <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                </li>
             </ul>
         </div>
     </section>
