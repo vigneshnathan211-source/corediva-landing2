@@ -9,7 +9,7 @@
 (function () {
     'use strict';
 
-    var hero = document.querySelector('.cd-hero, .cd-global-hero');
+    var hero = document.querySelector('.cd-hero, .cd-global-hero, .cd-hero-blue');
     if (!hero) { return; }
 
     var canvas = document.createElement('canvas');
@@ -100,7 +100,7 @@
         gl.uniform1f(at.time, clock);
         // Words sit in the middle on the global page and on phones, on the left beside the form.
         var narrow = hero.clientWidth < 992;
-        gl.uniform1f(at.centred, narrow || hero.classList.contains('cd-global-hero') ? 1 : 0);
+        gl.uniform1f(at.centred, narrow || !hero.classList.contains('cd-hero') ? 1 : 0);
         gl.uniform1f(at.narrow, narrow ? 1 : 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
     }

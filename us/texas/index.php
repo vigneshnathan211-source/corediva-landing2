@@ -75,14 +75,16 @@ include __DIR__ . '/../../includes/header.php';
     <section class="hero-service-wrap hero-section-wrap">
         <div class="hero-section-content-wrap">
             <div class="custom-container">
-                <div class="hero-section-content text-center">
-                    <div class="section-subtitle">Texas</div>
-                    <h1 class="section-title">Enterprise systems for Austin, Dallas and Houston businesses.</h1>
-                    <p>The same engineering team behind our national US delivery, with support hours
-                       aligned to Central Time and every quote itemizing Texas's combined state and
-                       local sales tax.</p>
-                    <div class="cd-hero-service-cta">
-                        <a href="#rfq-form" class="theme-btn">Request a Quote <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                <div class="cd-hero-video-content cd-hero-blue">
+                    <div class="hero-section-content text-center">
+                        <div class="section-subtitle">Texas</div>
+                        <h1 class="section-title">Enterprise systems for Austin, Dallas and Houston businesses.</h1>
+                        <p>The same engineering team behind our national US delivery, with support hours
+                           aligned to Central Time and every quote itemizing Texas's combined state and
+                           local sales tax.</p>
+                        <div class="cd-hero-service-cta">
+                            <a href="#rfq-form" class="theme-btn">Request a Quote <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
                     </div>
                 </div>
 

@@ -44,19 +44,21 @@ include __DIR__ . '/../../includes/header.php';
     <section class="hero-service-wrap hero-section-wrap">
         <div class="hero-section-content-wrap">
             <div class="custom-container">
-                <div class="hero-section-content text-center">
+                <div class="cd-hero-video-content cd-hero-blue">
+                    <div class="hero-section-content text-center">
 <?php if ($post['category']): ?>
-                    <div class="section-subtitle"><?= esc($post['category']) ?></div>
+                        <div class="section-subtitle"><?= esc($post['category']) ?></div>
 <?php endif; ?>
-                    <h1 class="section-title"><?= esc($post['title']) ?></h1>
-                    <p>
+                        <h1 class="section-title"><?= esc($post['title']) ?></h1>
+                        <p>
 <?php if ($post['author']): ?>
-                        By <?= esc($post['author']) ?><?php if ($post['published_at']): ?> &middot; <?php endif; ?>
+                            By <?= esc($post['author']) ?><?php if ($post['published_at']): ?> &middot; <?php endif; ?>
 <?php endif; ?>
 <?php if ($post['published_at']): ?>
-                        <?= esc(date('j F Y', strtotime((string) $post['published_at']))) ?>
+                            <?= esc(date('j F Y', strtotime((string) $post['published_at']))) ?>
 <?php endif; ?>
-                    </p>
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>

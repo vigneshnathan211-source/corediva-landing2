@@ -90,7 +90,7 @@ include __DIR__ . '/includes/header.php';
             <div class="custom-container">
                 <div class="cd-hero-video-content cd-hero-photo-banner">
                     <div class="cd-hero-video-bg" aria-hidden="true">
-                        <img <?= image_attrs('imgs/global/code-screens-3840.webp', '(max-width: 991px) 178vh, 1600px') ?> alt="" fetchpriority="high">
+                        <img <?= image_attrs('imgs/global/code-screens-3840.webp', '(max-width: 991px) 178vh, 100vw') ?> alt="" fetchpriority="high">
                         <div class="cd-hero-video-overlay"></div>
                     </div>
                     <div class="hero-section-content text-center">

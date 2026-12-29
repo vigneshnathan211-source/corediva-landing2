@@ -27,10 +27,10 @@ $heroBanner = service_card_image($detailService);
     <section class="hero-service-wrap hero-section-wrap">
         <div class="hero-section-content-wrap">
             <div class="custom-container">
+                <div class="cd-hero-video-content <?= $heroBanner ? 'cd-hero-photo-banner' : 'cd-hero-blue' ?>">
 <?php if ($heroBanner): ?>
-                <div class="cd-hero-video-content cd-hero-photo-banner">
                     <div class="cd-hero-video-bg" aria-hidden="true">
-                        <img <?= image_attrs($heroBanner, '(max-width: 991px) 178vh, 1600px') ?> alt="" fetchpriority="high">
+                        <img <?= image_attrs($heroBanner, '(max-width: 991px) 178vh, 100vw') ?> alt="" fetchpriority="high">
                         <div class="cd-hero-video-overlay"></div>
                     </div>
 <?php endif; ?>
@@ -49,9 +49,7 @@ $heroBanner = service_card_image($detailService);
                             <a href="#rfq-form" class="theme-btn">Request a Quote <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
                         </div>
                     </div>
-<?php if ($heroBanner): ?>
                 </div>
-<?php endif; ?>
             </div>
         </div>
     </section>

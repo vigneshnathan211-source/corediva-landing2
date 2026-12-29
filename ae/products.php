@@ -49,14 +49,16 @@ include __DIR__ . '/../includes/header.php';
     <section class="hero-service-wrap hero-section-wrap">
         <div class="hero-section-content-wrap">
             <div class="custom-container">
-                <div class="hero-section-content text-center">
-                    <div class="section-subtitle">Our Products</div>
-                    <h1 class="section-title">Fifteen products. Ready to deploy or customize.</h1>
-                    <p>Scheduling, finance, CRM, ERP, HR and automation tools built and supported by the same
-                       team that builds our custom engagements -- deploy a product as-is, or use one as the
-                       starting point for something built to your process.</p>
-                    <div class="cd-hero-service-cta">
-                        <a href="#rfq-form" class="theme-btn">Request a Quote <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                <div class="cd-hero-video-content cd-hero-blue">
+                    <div class="hero-section-content text-center">
+                        <div class="section-subtitle">Our Products</div>
+                        <h1 class="section-title">Fifteen products. Ready to deploy or customize.</h1>
+                        <p>Scheduling, finance, CRM, ERP, HR and automation tools built and supported by the same
+                           team that builds our custom engagements -- deploy a product as-is, or use one as the
+                           starting point for something built to your process.</p>
+                        <div class="cd-hero-service-cta">
+                            <a href="#rfq-form" class="theme-btn">Request a Quote <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
                     </div>
                 </div>
 

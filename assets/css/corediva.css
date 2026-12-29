@@ -3258,8 +3258,8 @@ button.cd-panel-toggle:not(.cd-nav-link) {
    - .cd-hero-video-section (About/"Who We Are"): full-bleed across the
      whole hero, video/overlay are the section's first children so the
      white stat-card boxes below just paint on top in normal flow.
-   - .cd-hero-video-content (Services/"What We Do"): a standalone full-width
-     banner (as wide as .custom-container, not the whole viewport) that
+   - .cd-hero-video-content (Services/"What We Do"): a standalone banner,
+     stretched past .custom-container to the full width of the page, that
      wraps just the eyebrow/title/paragraph/CTA, NOT the photo panel below
      -- it's a sibling of .hero-service-about, not an ancestor. The video
      fills the full banner width while .hero-section-content inside it
@@ -3281,9 +3281,64 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     position: relative;
     overflow: hidden;
     background-color: #0A0E1C;
-    border-radius: 16px;
-    padding: 100px 40px;
-    margin-bottom: 40px;
+    display: grid;
+    align-content: center;
+    min-height: var(--cd-banner-height);
+    width: 100cqw;
+    margin: 0 calc(50% - 50cqw);
+    padding: 72px max(20px, calc(50cqw - 570px));
+}
+/* Sub-page banners fill the screen under the header (top bar + menu). */
+.hero-service-wrap {
+    --cd-banner-height: calc(100vh - 133px);
+    --cd-banner-height: calc(100svh - 133px);
+}
+.hero-service-wrap:has(.cd-hero-video-content) { container-type: inline-size; }
+.hero-section-wrap .hero-section-content-wrap:has(.cd-hero-video-content) { padding-top: 0; }
+.hero-section-wrap .hero-section-content-wrap:has(.cd-hero-video-content:last-child) { padding-bottom: 0; }
+.cd-hero-video-content + .hero-service-about { margin-top: 80px; }
+.cd-hero-video-section > .hero-section-content-wrap {
+    display: grid;
+    align-content: center;
+    min-height: var(--cd-banner-height);
+}
+.hero-service-wrap .hero-section-content-wrap .cd-hero-video-content > .hero-section-content { margin-bottom: 0; }
+.hero-service-wrap h1.section-title { text-wrap: balance; }
+/* Who We Are: the stat cards share the first screen with the heading. */
+.hero-section-wrap.cd-hero-video-section .hero-section-content-wrap { padding-top: 56px; }
+.hero-service-wrap.cd-hero-video-section .hero-section-content-wrap .hero-section-content { margin-bottom: 0; }
+.cd-hero-video-section .hero-company-boxes { margin-top: 56px; border-bottom: 0; }
+.cd-hero-video-section .hero-company-box { padding: 36px 32px; }
+.cd-hero-video-section .hero-company-box .cd-stat-value { margin-bottom: 14px; }
+.cd-hero-video-section .hero-company-box h3 { margin-bottom: 0; line-height: 1.25; }
+/* Banners without a photo or video use the home page's moving blue. */
+.cd-hero-blue {
+    background:
+        radial-gradient(60% 90% at 92% 12%, #1351D8, #1351D800),
+        radial-gradient(50% 80% at 70% 105%, #0B3BA6, #0B3BA600),
+        #050F2E;
+}
+.hero-service-about > video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.2;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    margin-bottom: 55px;
+}
+@media (max-width: 575px) {
+    .hero-service-wrap {
+        --cd-banner-height: calc(100vh - 192px);
+        --cd-banner-height: calc(100svh - 192px);
+    }
+    .cd-hero-video-content + .hero-service-about { margin-top: 48px; }
+    .cd-hero-video-section .hero-company-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
+    .cd-hero-video-section .hero-company-box { padding: 20px 16px; }
+    .cd-hero-video-section .hero-company-box .cd-stat-value { font-size: 34px; margin-bottom: 8px; }
+    .cd-hero-video-section .hero-company-box h3 { font-size: 15px; }
+    .hero-service-about > video { aspect-ratio: 4 / 3; margin-bottom: 40px; }
 }
 .cd-hero-video-bg {
     position: absolute;

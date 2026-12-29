@@ -38,11 +38,9 @@ include __DIR__ . '/../includes/header.php';
          four stat boxes fed from real data instead of the theme's demo
          figures. Figures are marked up as p.cd-stat-value (not <h1>), same
          fix as the homepage's stats strip -- data, not document structure. -->
-    <section class="hero-service-wrap hero-section-wrap hero-about-wrap cd-hero-video-section">
+    <section class="hero-service-wrap hero-section-wrap hero-about-wrap cd-hero-video-section cd-hero-photo-banner">
         <div class="cd-hero-video-bg" aria-hidden="true">
-            <video autoplay muted loop playsinline>
-                <source src="<?= esc(asset(setting('hero_video_about', 'video/1.mp4'))) ?>" type="video/mp4">
-            </video>
+            <img <?= image_attrs('imgs/global/office-building-3840.webp', '(max-width: 991px) 178vh, 100vw') ?> alt="" fetchpriority="high">
             <div class="cd-hero-video-overlay"></div>
         </div>
         <div class="hero-section-content-wrap">
@@ -166,8 +164,10 @@ include __DIR__ . '/../includes/header.php';
                     <a href="<?= esc(whatsapp_url()) ?>" target="_blank" rel="noopener" class="theme-btn">Talk to our team</a>
                 </div>
 
-                <img <?= image_attrs('imgs/global/office-building-3840.webp', '(max-width: 1400px) 100vw, 1360px') ?>
-                     alt="Curved glass office building against a clear sky" loading="lazy" width="1360" height="480">
+                <video muted loop playsinline preload="none" width="1360" height="480" poster="<?= esc(asset('imgs/global/about-video-poster.webp')) ?>"
+                       aria-label="Two business partners talking beside a container port" data-lazy-video>
+                    <source data-src="<?= esc(asset(setting('hero_video_about', 'video/1.mp4'))) ?>" type="video/mp4">
+                </video>
 
                 <div class="hero-service-about-body">
                     <p>Corediva Tech Solutions has spent

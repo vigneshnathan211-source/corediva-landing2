@@ -28,19 +28,21 @@ $trialDays   = TRIAL_DAYS[$product['slug']] ?? 0;
     <section class="hero-service-wrap hero-section-wrap">
         <div class="hero-section-content-wrap">
             <div class="custom-container">
-                <div class="hero-section-content text-center">
-                    <ol class="cd-svc-breadcrumb">
-                        <li><a href="<?= esc(country_url($country['code'])) ?>">Home</a></li>
-                        <li><a href="<?= esc($productsUrl) ?>">Products</a></li>
-                        <li><?= esc($product['title']) ?></li>
-                    </ol>
-                    <?php if (!empty($product['category'])): ?>
-                    <div class="section-subtitle"><?= esc($product['category']) ?></div>
-                    <?php endif; ?>
-                    <h1 class="section-title"><?= esc($heroH1) ?></h1>
-                    <div class="cd-svc-prose cd-svc-hero-intro"><?= $heroIntro ?></div>
-                    <div class="cd-hero-service-cta">
-                        <a href="#rfq-form" class="theme-btn"><?= $trialDays ? 'Start your ' . $trialDays . '-day free trial' : 'Request a Quote' ?> <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                <div class="cd-hero-video-content cd-hero-blue">
+                    <div class="hero-section-content text-center">
+                        <ol class="cd-svc-breadcrumb">
+                            <li><a href="<?= esc(country_url($country['code'])) ?>">Home</a></li>
+                            <li><a href="<?= esc($productsUrl) ?>">Products</a></li>
+                            <li><?= esc($product['title']) ?></li>
+                        </ol>
+                        <?php if (!empty($product['category'])): ?>
+                        <div class="section-subtitle"><?= esc($product['category']) ?></div>
+                        <?php endif; ?>
+                        <h1 class="section-title"><?= esc($heroH1) ?></h1>
+                        <div class="cd-svc-prose cd-svc-hero-intro"><?= $heroIntro ?></div>
+                        <div class="cd-hero-service-cta">
+                            <a href="#rfq-form" class="theme-btn"><?= $trialDays ? 'Start your ' . $trialDays . '-day free trial' : 'Request a Quote' ?> <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
                     </div>
                 </div>
             </div>
