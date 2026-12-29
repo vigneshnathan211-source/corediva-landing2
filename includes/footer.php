@@ -159,7 +159,9 @@ $footerCountries = array_map(
 <script defer src="<?= esc(asset('js/gsap.min.js')) ?>"></script>
 <script defer src="<?= esc(asset('js/ScrollTrigger.min.js')) ?>"></script>
 <script defer src="<?= esc(asset('js/Draggable.min.js')) ?>"></script>
+<?php if (!empty($uses_swiper)): ?>
 <script defer src="<?= esc(asset('js/swiper-bundle.min.js')) ?>"></script>
+<?php endif; ?>
 <script defer src="<?= esc(asset('js/client-marquee.js')) ?>"></script>
 <script defer src="<?= esc(asset('js/theme-custom.js')) ?>"></script>
 <script defer src="<?= esc(asset('js/corediva.js')) ?>"></script>

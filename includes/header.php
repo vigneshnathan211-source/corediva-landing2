@@ -66,7 +66,9 @@ $contactExtern = $contactTarget === null;
     <link rel="stylesheet" href="<?= esc(asset('css/icons.css')) ?>" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="<?= esc(asset('css/icons.css')) ?>"></noscript>
     <link rel="stylesheet" href="<?= esc(asset('css/bootstrap.min.css')) ?>">
+<?php if (!empty($uses_swiper)): // only the country home pages have a slider ?>
     <link rel="stylesheet" href="<?= esc(asset('css/swiper-bundle.min.css')) ?>">
+<?php endif; ?>
     <link rel="stylesheet" href="<?= esc(asset('css/style.css')) ?>">
     <link rel="stylesheet" href="<?= esc(asset('css/responsive.css')) ?>">
     <link rel="stylesheet" href="<?= esc(asset('css/corediva.css')) ?>">

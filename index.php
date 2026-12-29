@@ -51,10 +51,10 @@ $practice = [
     'Marketing'       => ['Digital marketing, design and video', 'Search, design, video and corporate events from the team that built the site they lead to. Campaigns can feed your CRM, so you can see which channel brought in the work.', 'imgs/services/digital-marketing/digital-marketing-3840.webp', 'Website analytics report open on a laptop'],
 ];
 
-$pageTitle = 'ERP, AI, Cloud & Web Development Company | Corediva Global';
+$pageTitle = 'ERP, AI Chatbot & Web Development Company | Corediva Global';
 $seo = [
     'title'            => $pageTitle,
-    'description'      => 'Corediva builds ERP, CRM, AI chatbot, cloud and web systems for businesses in Singapore, the UAE, USA, UK, Australia, India and Malaysia. Choose your country.',
+    'description'      => 'ERP, AI chatbots, cloud and web development for businesses in the United States, United Kingdom, United Arab Emirates, Singapore, Australia, India and Malaysia.',
     'canonical'        => '',
     'hreflang_pattern' => '',
 ];
@@ -65,7 +65,7 @@ include __DIR__ . '/includes/header.php';
     <!-- Hero: answer first, then the one decision this page exists for. -->
     <section class="cd-global-hero">
         <div class="cd-container">
-            <h1 class="cd-global-title">ERP, AI, cloud and web development for businesses in <span>seven countries</span></h1>
+            <h1 class="cd-global-title">ERP, AI chatbots and web development for businesses in <span>seven countries</span></h1>
             <p class="cd-hero-sub">Corediva is a software development company with one engineering team in India. We build ERP systems, AI chatbots, websites and cloud hosting around your country's tax rules, currency and working hours.</p>
             <nav class="cd-market-picker" aria-label="Choose your country">
                 <ul>
@@ -150,7 +150,7 @@ include __DIR__ . '/includes/partner-band.php';
     <section class="cd-stack-area" id="services">
         <div class="custom-container">
             <div class="section-header">
-                <h2 class="section-title">ERP, AI, cloud and web development services</h2>
+                <h2 class="section-title">ERP, AI chatbot, cloud and web development services</h2>
                 <p>Five practices, one team. Take a single service, or have us connect several into one system.</p>
             </div>
             <div class="cd-stack" data-stack>
@@ -210,11 +210,39 @@ include __DIR__ . '/includes/partner-band.php';
         </div>
     </section>
 
+    <!-- Which service to start with, by problem -->
+    <section class="cd-steps" id="start">
+        <div class="custom-container">
+            <div class="section-header">
+                <h2 class="section-title">Where to start: ERP, AI chatbots, cloud or web development</h2>
+                <p>You don't need everything at once. Find the problem that sounds like yours and begin there.</p>
+            </div>
+            <ul class="cd-steps-list cd-start-list">
+                <li>
+                    <h3>Start with ERP if your numbers never agree</h3>
+                    <p>Sales keeps one spreadsheet, the warehouse keeps another, and month end is spent finding out which is right. An ERP system puts orders, stock, purchasing and accounts on one record, so an invoice updates the stock count and the ledger together. If finance and stock already work and only follow-ups get lost, a CRM on its own is a smaller first step.</p>
+                </li>
+                <li>
+                    <h3>Start with an AI chatbot if enquiries wait</h3>
+                    <p>Prices, opening hours, order status: the same questions arrive all day, and the ones sent at night wait until morning. AI chatbots on WhatsApp or your website answer those from your own information and pass anything unusual to a person. Write down the twenty questions you are asked most. That list is the first version of the chatbot.</p>
+                </li>
+                <li>
+                    <h3>Start with web development if people can't find you</h3>
+                    <p>If your website is slow, hard to use on a phone or missing from search results, fix that before paying for ads that lead to it. Web development covers the site itself and the parts behind it: online payments, customer logins, booking, and forms that go straight into your CRM instead of an inbox.</p>
+                </li>
+                <li>
+                    <h3>Start with cloud hosting if downtime costs you</h3>
+                    <p>An ageing office server, files on one person's laptop and backups nobody has tested are all reasons to move first. We plan the move to Microsoft 365, AWS or Azure around your working hours, set up monitoring and backups before go-live, and keep a way to roll back.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
     <!-- Delivery process: same six steps the country pages use -->
     <section class="cd-steps" id="process">
         <div class="custom-container">
             <div class="section-header">
-                <h2 class="section-title">How a software project runs</h2>
+                <h2 class="section-title">How an ERP, chatbot or website project runs</h2>
                 <p>The same six steps for an ERP rollout, a chatbot or a new website, with a written scope and price before any work begins.</p>
             </div>
             <ol class="cd-steps-list">

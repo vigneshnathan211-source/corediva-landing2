@@ -52,6 +52,8 @@ The `invoice` product is deliberately generic at base level and renamed per coun
 - **`nav_target()` returns `null` when a page doesn't exist yet**, and the header renders those entries as `<span class="cd-nav-pending">` instead of `<a>`. That's how the full menu structure stays visible without shipping dead links — entries become real links the moment their file lands on disk. Don't "fix" it by hardcoding hrefs.
 - **The "What We Do" mega menu is generated from `services` grouped by `category`**, not from `nav_items` children — `nav_items.mega_type = 'services'` triggers it. The five `category` values are deliberately the live site's five mega-menu columns, so adding a service to the right category puts it in the menu automatically.
 - **Grid tracks holding a Swiper must be `minmax(0, 1fr)`, never `1fr`.** A bare `1fr` means `minmax(auto, 1fr)`, whose auto minimum is the flex wrapper's min-content width — the sum of every slide. That blew the hero's left column out to 26 million pixels and pushed the form off-screen.
+- **`style.css` and `responsive.css` are trimmed theme files.** Rules for theme classes the site did not use were removed on 2026-12-29 (274 KB to 62 KB). Markup copied from the theme may need its rules restored from git history.
+- **Swiper loads only when a page sets `$uses_swiper = true`** before including `header.php`.
 
 ## Content status
 

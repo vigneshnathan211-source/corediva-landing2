@@ -50,6 +50,7 @@ $seo = [
     'noindex'          => (bool) ($pageSeo['is_noindex'] ?? false),
 ];
 
+$uses_swiper = true;
 include __DIR__ . '/../includes/header.php';
 ?>
 
