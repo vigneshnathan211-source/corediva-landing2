@@ -217,24 +217,69 @@ include __DIR__ . '/includes/partner-band.php';
                 <h2 class="section-title">Where to start: ERP, AI chatbots, cloud or web development</h2>
                 <p>You don't need everything at once. Find the problem that sounds like yours and begin there.</p>
             </div>
-            <ul class="cd-steps-list cd-start-list">
-                <li>
-                    <h3>Start with ERP if your numbers never agree</h3>
-                    <p>Sales keeps one spreadsheet, the warehouse keeps another, and month end is spent finding out which is right. An ERP system puts orders, stock, purchasing and accounts on one record, so an invoice updates the stock count and the ledger together. If finance and stock already work and only follow-ups get lost, a CRM on its own is a smaller first step.</p>
-                </li>
-                <li>
-                    <h3>Start with an AI chatbot if enquiries wait</h3>
-                    <p>Prices, opening hours, order status: the same questions arrive all day, and the ones sent at night wait until morning. AI chatbots on WhatsApp or your website answer those from your own information and pass anything unusual to a person. Write down the twenty questions you are asked most. That list is the first version of the chatbot.</p>
-                </li>
-                <li>
-                    <h3>Start with web development if people can't find you</h3>
-                    <p>If your website is slow, hard to use on a phone or missing from search results, fix that before paying for ads that lead to it. Web development covers the site itself and the parts behind it: online payments, customer logins, booking, and forms that go straight into your CRM instead of an inbox.</p>
-                </li>
-                <li>
-                    <h3>Start with cloud hosting if downtime costs you</h3>
-                    <p>An ageing office server, files on one person's laptop and backups nobody has tested are all reasons to move first. We plan the move to Microsoft 365, AWS or Azure around your working hours, set up monitoring and backups before go-live, and keep a way to roll back.</p>
-                </li>
-            </ul>
+            <?php /* Expanding panels adapted from INSTALANDING.AI's "Cutcrew AI Video Agents Page" (MIT). */ ?>
+            <div class="cd-start" data-start>
+                <div class="cd-start-way is-open">
+                    <div class="cd-start-copy">
+                        <div class="cd-start-top"><span class="cd-catalogue-icon"><i class="la la-boxes" aria-hidden="true"></i></span><span class="cd-start-open" aria-hidden="true">Open</span></div>
+                        <h3><button type="button" aria-expanded="true" aria-controls="start-1">Start with ERP if your numbers never agree</button></h3>
+                        <div class="cd-start-full" id="start-1">
+                            <p>Sales keeps one spreadsheet, the warehouse keeps another, and month end is spent finding out which is right. An ERP system puts orders, stock, purchasing and accounts on one record, so an invoice updates the stock count and the ledger together. If finance and stock already work and only follow-ups get lost, a CRM on its own is a smaller first step.</p>
+                            <a href="#hero-form">Ask about ERP <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="cd-start-stage" aria-hidden="true">
+                        <div class="cd-start-slip is-left"><small>Sales sheet</small><b>42</b> in stock</div>
+                        <div class="cd-start-slip is-right"><small>Warehouse sheet</small><b>37</b> in stock</div>
+                        <div class="cd-start-slip is-main"><small>One record</small><b>37</b> in stock<ul><li>Invoice raised</li><li>Stock updated</li><li>Ledger updated</li></ul></div>
+                    </div>
+                </div>
+                <div class="cd-start-way">
+                    <div class="cd-start-copy">
+                        <div class="cd-start-top"><span class="cd-catalogue-icon"><i class="la la-comments" aria-hidden="true"></i></span><span class="cd-start-open" aria-hidden="true">Open</span></div>
+                        <h3><button type="button" aria-expanded="false" aria-controls="start-2">Start with an AI chatbot if enquiries wait</button></h3>
+                        <div class="cd-start-full" id="start-2">
+                            <p>Prices, opening hours, order status: the same questions arrive all day, and the ones sent at night wait until morning. AI chatbots on WhatsApp or your website answer those from your own information and pass anything unusual to a person. Write down the twenty questions you are asked most. That list is the first version of the chatbot.</p>
+                            <a href="#hero-form">Ask about a chatbot <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="cd-start-stage" aria-hidden="true">
+                        <small class="cd-start-time">11:40 pm</small>
+                        <div class="cd-start-msg is-in">What time do you open tomorrow?</div>
+                        <div class="cd-start-msg">9 am. Do you want directions?</div>
+                        <div class="cd-start-msg is-in">Can you match a quote I have?</div>
+                        <div class="cd-start-msg">I'll pass that to a person. They'll reply in the morning.</div>
+                    </div>
+                </div>
+                <div class="cd-start-way">
+                    <div class="cd-start-copy">
+                        <div class="cd-start-top"><span class="cd-catalogue-icon"><i class="la la-globe" aria-hidden="true"></i></span><span class="cd-start-open" aria-hidden="true">Open</span></div>
+                        <h3><button type="button" aria-expanded="false" aria-controls="start-3">Start with web development if people can't find you</button></h3>
+                        <div class="cd-start-full" id="start-3">
+                            <p>If your website is slow, hard to use on a phone or missing from search results, fix that before paying for ads that lead to it. Web development covers the site itself and the parts behind it: online payments, customer logins, booking, and forms that go straight into your CRM instead of an inbox.</p>
+                            <a href="#hero-form">Ask about a website <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="cd-start-stage" aria-hidden="true">
+                        <div class="cd-start-page"><span class="cd-start-bar"><i></i><i></i><i></i></span><span class="cd-start-line"></span><span class="cd-start-line is-short"></span><ul><li>Book a visit</li><li>Pay online</li><li>Customer login</li></ul></div>
+                        <div class="cd-start-note"><small>Form sent</small>New enquiry saved in your CRM</div>
+                    </div>
+                </div>
+                <div class="cd-start-way">
+                    <div class="cd-start-copy">
+                        <div class="cd-start-top"><span class="cd-catalogue-icon"><i class="la la-cloud" aria-hidden="true"></i></span><span class="cd-start-open" aria-hidden="true">Open</span></div>
+                        <h3><button type="button" aria-expanded="false" aria-controls="start-4">Start with cloud hosting if downtime costs you</button></h3>
+                        <div class="cd-start-full" id="start-4">
+                            <p>An ageing office server, files on one person's laptop and backups nobody has tested are all reasons to move first. We plan the move to Microsoft 365, AWS or Azure around your working hours, set up monitoring and backups before go-live, and keep a way to roll back.</p>
+                            <a href="#hero-form">Ask about cloud hosting <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                    <div class="cd-start-stage is-dark" aria-hidden="true">
+                        <small class="cd-start-time">Moving plan</small>
+                        <ul class="cd-start-list"><li>Backup restored and tested</li><li>Monitoring switched on</li><li>Move booked outside working hours</li><li>Roll-back ready</li></ul>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 

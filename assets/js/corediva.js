@@ -406,4 +406,23 @@
             setActivePresence(initialPresence.getAttribute('data-map-code'), false);
         }
     }
+
+    /* "Where to start" panels on the global home: one open at a time. */
+    var start = document.querySelector('[data-start]');
+    if (start) {
+        start.classList.add('is-live');
+        start.addEventListener('click', function (e) {
+            var button = e.target.closest('h3 button');
+            if (!button) { return; }
+            var top = button.getBoundingClientRect().top;
+            start.querySelectorAll('h3 button').forEach(function (b) {
+                b.setAttribute('aria-expanded', String(b === button));
+                b.closest('.cd-start-way').classList.toggle('is-open', b === button);
+            });
+            // Stacked layout: the panel closing above must not carry the tapped one off screen.
+            if (window.innerWidth < 1200) {
+                window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
+            }
+        });
+    }
 }());
