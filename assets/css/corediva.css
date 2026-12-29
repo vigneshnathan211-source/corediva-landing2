@@ -3288,7 +3288,9 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     margin: 0 calc(50% - 50cqw);
     padding: 72px max(20px, calc(50cqw - 570px));
 }
-/* Sub-page banners fill the screen under the header (top bar + menu). */
+/* Every banner fills the screen under the header (top bar + menu). */
+.cd-hero,
+.cd-global-hero,
 .hero-service-wrap {
     --cd-banner-height: calc(100vh - 133px);
     --cd-banner-height: calc(100svh - 133px);
@@ -3329,6 +3331,8 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     margin-bottom: 55px;
 }
 @media (max-width: 575px) {
+    .cd-hero,
+    .cd-global-hero,
     .hero-service-wrap {
         --cd-banner-height: calc(100vh - 192px);
         --cd-banner-height: calc(100svh - 192px);
@@ -4410,7 +4414,17 @@ button.cd-panel-toggle:not(.cd-nav-link) {
         radial-gradient(50% 80% at 70% 105%, #0B3BA6, #0B3BA600),
         #050F2E;
 }
-.cd-global-hero { padding: 104px 0 96px; }
+.cd-hero,
+.cd-global-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-height: var(--cd-banner-height);
+}
+.cd-global-hero { padding: 72px 0; }
+@media (min-width: 992px) {
+    .cd-hero { padding: 40px 0; }
+}
 .cd-global-hero > .cd-container {
     position: relative;
     z-index: 1;
