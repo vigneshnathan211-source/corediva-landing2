@@ -242,6 +242,8 @@ include __DIR__ . '/includes/partner-band.php';
         </div>
     </section>
 
+<?php include __DIR__ . '/includes/testimonials.php'; ?>
+
     <!-- FAQ + enquiry -->
     <section class="faq-area cd-faq cd-global-ask" id="faq">
         <div class="custom-container">
