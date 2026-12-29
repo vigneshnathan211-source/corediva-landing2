@@ -4448,7 +4448,7 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: #0A0E1C;
+    background: var(--cd-accent);
     color: #fff;
     font-size: 24px;
     transition: background-color .3s;
@@ -4458,9 +4458,25 @@ button.cd-panel-toggle:not(.cd-nav-link) {
     top: 34px;
     right: 24px;
     font-size: 22px;
-    color: #5F6472;
+    color: var(--cd-accent);
     transition: color .3s, transform .3s var(--cd-ease-out);
 }
+/* Live icons: each moves for about a second, then rests, in a wave across the
+   grid. Hovering a card keeps its icon moving. */
+@media (prefers-reduced-motion: no-preference) {
+    .cd-catalogue-icon i { animation: cd-icon-bob 5s ease-in-out infinite; }
+    .cd-catalogue-icon :is(.la-clock, .la-network-wired) { animation-name: cd-icon-turn; }
+    .cd-catalogue-icon :is(.la-bullhorn, .la-whatsapp, .la-plug) { animation-name: cd-icon-ring; }
+    .cd-catalogue-icon :is(.la-fingerprint, .la-users, .la-credit-card) { animation-name: cd-icon-pulse; }
+    .cd-catalogue-card:nth-child(4n+2) i { animation-delay: .35s; }
+    .cd-catalogue-card:nth-child(4n+3) i { animation-delay: .7s; }
+    .cd-catalogue-card:nth-child(4n) i { animation-delay: 1.05s; }
+    .cd-catalogue-card:hover .cd-catalogue-icon i { animation-duration: 1.6s; animation-delay: 0s; }
+}
+@keyframes cd-icon-bob { 0%, 30%, 100% { transform: none; } 8% { transform: translateY(-5px); } 16% { transform: translateY(2px); } 23% { transform: translateY(-2px); } }
+@keyframes cd-icon-turn { 0% { transform: none; } 30%, 100% { transform: rotate(360deg); } }
+@keyframes cd-icon-ring { 0%, 30%, 100% { transform: none; } 6%, 18% { transform: rotate(-16deg); } 12%, 24% { transform: rotate(14deg); } }
+@keyframes cd-icon-pulse { 0%, 30%, 100% { transform: none; } 8%, 22% { transform: scale(1.22); } 15% { transform: scale(.94); } }
 .cd-catalogue-kind { display: block; margin-bottom: 6px; font-size: 13px; color: #5F6472; }
 .cd-catalogue-card h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.2; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
 .cd-catalogue-card h3 a { color: var(--cd-ink); }
@@ -4484,8 +4500,8 @@ button.cd-panel-toggle:not(.cd-nav-link) {
 .cd-catalogue-card.is-ask .cd-submit:focus-visible { outline-color: #8FB8FF; }
 
 @media (hover: hover) and (pointer: fine) {
-    .cd-catalogue-card:hover .cd-catalogue-icon { background: var(--cd-accent); }
-    .cd-catalogue-card:hover .cd-catalogue-arrow { color: var(--cd-accent); transform: translate(3px, -3px); }
+    .cd-catalogue-card:hover .cd-catalogue-icon { background: #0A0E1C; }
+    .cd-catalogue-card:hover .cd-catalogue-arrow { color: #0A0E1C; transform: translate(3px, -3px); }
     .cd-catalogue-card h3 a:hover { color: var(--cd-ink); }
     .cd-catalogue-card.is-ask .cd-submit:hover { color: #fff; }
 }
