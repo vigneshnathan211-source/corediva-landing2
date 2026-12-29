@@ -86,7 +86,7 @@ DirectoryIndex index.php index.html
     RewriteRule ^inventory-systems\.html$ /in/products/connect-erp-india/ [R=301,L]
     RewriteRule ^business-intelligence\.html$ /in/services/ai-solutions-india/ [R=301,L]
     RewriteRule ^sap-solutions\.html$ /in/services/sap-india/ [R=301,L]
-    RewriteRule ^salesforce-crm\.html$ /in/services/salesforce-india/ [R=301,L]
+    RewriteRule ^salesforce-crm\.html$ /in/services/erp-crm-india/ [R=301,L]
     RewriteRule ^hr-payroll-software\.html$ /in/products/hrm-india/ [R=301,L]
     RewriteRule ^ai-chatbot-development\.html$ /in/services/ai-solutions-india/ [R=301,L]
     RewriteRule ^whatsapp-ai-bots\.html$ /in/products/whatsapp-automation-india/ [R=301,L]
@@ -129,6 +129,9 @@ DirectoryIndex index.php index.html
     RewriteRule ^singapore-cloud-migration\.html$ https://www.coredivaglobal.com/cloud-services-singapore/ [R=301,L]
     RewriteRule ^singapore-ecommerce-development\.html$ https://www.coredivaglobal.com/ecommerce-website-development-singapore/ [R=301,L]
     RewriteRule ^singapore-managed-it-support\.html$ https://www.coredivaglobal.com/managed-it-services-singapore/ [R=301,L]
+
+    # ---- Salesforce service withdrawn (2026-12-29) ----
+    RewriteRule ^(ae|us|uk|au|in|my)/services/salesforce-([a-z]+)/?$ /$1/services/erp-crm-$2/ [R=301,L]
 
     # ---- Empty UAE case studies page, replaced by /our-works/ ----
     RewriteRule ^ae/case-studies/?$ /our-works/ [R=301,L]

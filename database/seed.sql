@@ -236,7 +236,7 @@ INSERT INTO `hero_slides`
 
 (3,NULL,'home','ERP, CRM & Cloud Solutions',
  'Custom ERP and CRM Software to Run Your Whole Business.','Custom ERP and CRM Software',
- 'Finance, stock, HR, payroll and sales on one shared record, hosted on AWS or Azure with security hardening included. We also implement SAP, Salesforce, Zoho and Microsoft 365.',
+ 'Finance, stock, HR, payroll and sales on one shared record, hosted on AWS or Azure with security hardening included. We also implement SAP, Zoho and Microsoft 365.',
  'Plan Your ERP System','https://wa.me/918903855325','Explore ERP & Cloud','#services',2,30,1),
 
 (4,1,'home','Trusted IT & AI Partner for Singapore SMEs',
@@ -253,7 +253,7 @@ INSERT INTO `services` (`id`,`slug`,`title`,`short_description`,`icon`,`category
 (3,'ai-solutions','AI Solutions','Intelligent AI chatbots, WhatsApp business bots, AI voice assistants, and lead qualification systems.','las la-robot','AI & Automation',30,1),
 (4,'microsoft-365','Microsoft 365 & Workspace','Professional business email setup, seamless migrations, DNS configuration, and enterprise email security hardening.','las la-envelope-open-text','IT & Cloud',40,1),
 (5,'sap','SAP Service','End-to-end SAP implementation, migration, and support — modules configured to match how your business actually operates.','las la-cubes','ERP & CRM',45,1),
-(6,'salesforce','Salesforce','Salesforce setup, customization, and CRM integration to unify sales, support, and marketing in one system of record.','las la-cloud','ERP & CRM',46,1),
+(6,'salesforce','Salesforce','Salesforce setup, customization, and CRM integration to unify sales, support, and marketing in one system of record.','las la-cloud','ERP & CRM',46,0),
 (7,'zoho','Zoho Infrastructure Setup','Complete Zoho suite setup — CRM, Books, Desk, and People — configured and connected for a fully working business stack.','las la-project-diagram','ERP & CRM',47,1),
 (8,'digital-marketing','Digital Marketing (SEO)','Data-driven SEO, Google Ads management, social media marketing, and automated global lead generation campaigns.','las la-chart-line','Marketing',50,1),
 (9,'graphic-design','Graphic Design','Premium logo design, brand identity creation, corporate presentations, and futuristic UI/UX dashboard designs.','las la-palette','Marketing',60,1),

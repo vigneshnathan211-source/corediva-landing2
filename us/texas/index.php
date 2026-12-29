@@ -126,7 +126,7 @@ include __DIR__ . '/../../includes/header.php';
                 <div class="left">
                     <h2 class="section-title">Where we focus <br>for Texas clients.</h2>
                 </div>
-                <p>Five of our seventeen services come up most often with Texas businesses. The full
+                <p>Five of our sixteen services come up most often with Texas businesses. The full
                    seventeen-service catalogue is still available on our national US services page.</p>
             </div>
 

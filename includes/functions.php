@@ -164,7 +164,6 @@ const SERVICE_CARD_IMAGE_FOLDERS = [
     'ai-solutions' => 'ai-solutions',
     'microsoft-365' => 'microsoft-365',
     'sap' => 'sap',
-    'salesforce' => 'salesforce',
     'zoho' => 'zoho',
     'digital-marketing' => 'digital-marketing',
     'graphic-design' => 'graphic-design',
