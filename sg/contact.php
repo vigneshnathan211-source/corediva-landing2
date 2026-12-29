@@ -91,27 +91,7 @@ include __DIR__ . '/../includes/header.php';
         </div>
     </div>
 
-    <!-- Contact form + image split, same layout as the partners/services RFQ. -->
-    <section class="about-area cd-rfq-area">
-        <div class="custom-container">
-            <div class="section-header text-center">
-                <div class="section-subtitle">Start A Conversation</div>
-                <h2 class="section-title">Get a fixed-scope reply, not a form-fill black hole</h2>
-                <p>Tell us what you need and we'll reply within <?= esc(setting('response_time_hours', '4')) ?> hours
-                   with next steps.</p>
-            </div>
-
-            <div class="cd-rfq-row">
-                <div class="cd-rfq-col cd-rfq-form-col">
-<?php $lead_variant = 'full'; $lead_service = null; include __DIR__ . '/../includes/lead-form.php'; ?>
-                </div>
-
-                <div class="cd-rfq-col cd-rfq-media">
-                    <img <?= image_attrs('imgs/global/planning-desk-3840.webp', '(max-width: 991px) 100vw, 1500px') ?> alt="Working through project figures on a laptop" loading="lazy">
-                </div>
-            </div>
-        </div>
-    </section>
+<?php $lead_variant = 'full'; $lead_service = null; include __DIR__ . '/../includes/enquiry-section.php'; ?>
 
 <?php include __DIR__ . '/../includes/country-map.php'; ?>
 

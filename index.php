@@ -45,7 +45,7 @@ $marketNotes = [
 
 $practice = [
     'Web & App Dev'   => ['Web development and mobile apps', 'Corporate websites, online stores, customer portals and mobile apps, connected to the systems behind them. Every site is built to load fast, work on a phone and be found in search.', 'imgs/services/web-dev/web-dev-3840.webp', 'Code open on a laptop at a white desk'],
-    'ERP & CRM'       => ['ERP and CRM systems on one shared record', 'Finance, stock, HR and sales on the same data, whether that is a custom ERP build, SAP, Salesforce or Zoho. We move your existing records across, check them against the old system, and set up tax fields for the country you invoice in.', 'imgs/services/erp-crm/erp-crm-3840.webp', 'Performance dashboard on a laptop screen'],
+    'ERP & CRM'       => ['ERP and CRM systems on one shared record', 'Finance, stock, HR and sales on the same data, whether that is a custom ERP build, SAP or Zoho. We move your existing records across, check them against the old system, and set up tax fields for the country you invoice in.', 'imgs/services/erp-crm/erp-crm-3840.webp', 'Performance dashboard on a laptop screen'],
     'AI & Automation' => ['AI chatbots and workflow automation', 'WhatsApp and web chatbots that answer common questions, qualify leads and pass the conversation to a person when it matters. Behind them, automated workflows end the copying between forms, spreadsheets, your CRM and your accounts.', 'imgs/global/svc-ai.webp', 'Corediva engineer at a workstation'],
     'IT & Cloud'      => ['Cloud, cybersecurity and managed IT support', 'Microsoft 365, AWS and Azure hosting, security hardening and day-to-day IT support. Monitoring, backups and a way to roll back are in place before go-live, and an annual contract keeps updates and security patches on schedule.', 'imgs/global/svc-cloud.webp', 'Corediva engineer with a laptop beside server racks'],
     'Marketing'       => ['Digital marketing, design and video', 'Search, design, video and corporate events from the team that built the site they lead to. Campaigns can feed your CRM, so you can see which channel brought in the work.', 'imgs/services/digital-marketing/digital-marketing-3840.webp', 'Website analytics report open on a laptop'],
@@ -183,13 +183,29 @@ include __DIR__ . '/includes/partner-band.php';
                 <h2 class="section-title">Ready-made business software</h2>
                 <p><?= count($catalogue) ?> products for booking, billing, HR, sales and school management. Use one as it is, or have us adapt it to the way you work.</p>
             </div>
-            <ul class="cd-catalogue-list">
+            <?php /* Card grid adapted from INSTALANDING.AI's "Cutcrew AI Video Agents Page" (MIT). */ ?>
+            <ul class="cd-catalogue-grid">
 <?php foreach ($catalogue as $product): ?>
-                <li>
-                    <h3><a href="<?= esc(product_url($product['slug'], $country)) ?>"><?= esc($product['title']) ?></a></h3>
-                    <p><?= esc($product['short_description']) ?></p>
+                <li class="cd-catalogue-card">
+                    <span class="cd-catalogue-icon"><i class="<?= esc($product['icon']) ?>" aria-hidden="true"></i></span>
+                    <i class="iconoir-arrow-up-right cd-catalogue-arrow" aria-hidden="true"></i>
+                    <div>
+                        <span class="cd-catalogue-kind"><?= esc($product['category']) ?></span>
+                        <h3><a href="<?= esc(product_url($product['slug'], $country)) ?>"><?= esc($product['title']) ?></a></h3>
+                        <p><?= esc($product['short_description']) ?></p>
+<?php if (isset(TRIAL_DAYS[$product['slug']])): ?>
+                        <span class="cd-catalogue-trial">Free for <?= TRIAL_DAYS[$product['slug']] ?> days</span>
+<?php endif; ?>
+                    </div>
                 </li>
 <?php endforeach; ?>
+                <li class="cd-catalogue-card is-ask">
+                    <div>
+                        <h3>Not sure which one fits?</h3>
+                        <p>Tell us how you work today and we'll suggest a product, or build what's missing.</p>
+                    </div>
+                    <a class="cd-submit" href="#hero-form">Ask an engineer <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a>
+                </li>
             </ul>
         </div>
     </section>
@@ -225,6 +241,8 @@ include __DIR__ . '/includes/partner-band.php';
             </div>
         </div>
     </section>
+
+<?php include __DIR__ . '/includes/testimonials.php'; ?>
 
     <!-- FAQ + enquiry -->
     <section class="faq-area cd-faq cd-global-ask" id="faq">

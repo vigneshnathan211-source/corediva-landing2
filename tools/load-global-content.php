@@ -167,7 +167,7 @@ $insertFaqs('home', US, [
 ]);
 $insertFaqs('global', null, [
     ['Which countries does Corediva work in?', 'Corediva serves businesses in Singapore, the United Arab Emirates, the United States, the United Kingdom, Australia, India and Malaysia. Headquarters are in Tiruchirapalli, India, with company representatives in Coimbatore, the UK and the UAE. Other countries are served remotely.'],
-    ['What does Corediva build?', 'Custom ERP and CRM systems, WhatsApp and web AI chatbots, websites, mobile apps, workflow automation and cloud infrastructure. We also implement SAP, Salesforce, Zoho and Microsoft 365, and provide managed IT, cybersecurity and digital marketing.'],
+    ['What does Corediva build?', 'Custom ERP and CRM systems, WhatsApp and web AI chatbots, websites, mobile apps, workflow automation and cloud infrastructure. We also implement SAP, Zoho and Microsoft 365, and provide managed IT, cybersecurity and digital marketing.'],
     ['Does the work change from country to country?', 'Yes. The engineering is shared, but tax fields, currency, data-protection planning, payment methods and support hours are set for each country. For example, UK builds are structured for Making Tax Digital and Malaysian builds for LHDN e-Invoicing.'],
     ['How does a project start?', 'You describe the problem by form, email or WhatsApp. We reply within 4 hours on business days, hold a discovery call, then send a written scope with milestones and a price before any work begins.'],
     ['Do you support systems after launch?', 'Yes. Annual Maintenance Contracts cover monitoring, updates, security patches and support for systems we build, and for systems you already run.'],

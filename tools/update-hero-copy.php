@@ -30,7 +30,7 @@ $banners = [
     'One Secure System of Record for Your Entire Business.' => [
         'ERP, CRM & Cloud Solutions',
         'Custom ERP and CRM Software to Run Your Whole Business.', 'Custom ERP and CRM Software',
-        'Finance, stock, HR, payroll and sales on one shared record, hosted on AWS or Azure with security hardening included. We also implement SAP, Salesforce, Zoho and Microsoft 365.',
+        'Finance, stock, HR, payroll and sales on one shared record, hosted on AWS or Azure with security hardening included. We also implement SAP, Zoho and Microsoft 365.',
         'Plan Your ERP System', $wa, 'Explore ERP & Cloud', '#services',
     ],
 ];

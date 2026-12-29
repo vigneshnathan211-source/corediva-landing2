@@ -232,7 +232,7 @@ include __DIR__ . '/../includes/header.php';
                     <span class="cd-expertise-content">
                         <i class="las la-layer-group cd-service-icon" aria-hidden="true"></i>
                         <h4>ERP & CRM Implementations</h4>
-                        <p>SAP, Salesforce, Zoho and custom-built systems, configured to match
+                        <p>SAP, Zoho and custom-built systems, configured to match
                            how finance, sales and ops already work.</p>
                     </span>
                 </article>

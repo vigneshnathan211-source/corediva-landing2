@@ -66,7 +66,7 @@
             '.cd-tab-nav', '.cd-accordion .accordion-item', '.about-timeline-item', '.how-we-do-left-content',
             '.how-we-do-card', '.cd-brief-answer > *', '.cd-brief-table tr', '.cd-alliance-card', '.cd-cert-badge',
             '.cd-svc-heading', '.cd-svc-deliverables-list li', '.cd-svc-process-item', '.cd-local-inner > *',
-            '.cd-spotlight-grid > *', '.cd-footer-top-grid > *', '.cd-footer-columns > *'
+            '.cd-spotlight-grid > *', '.cd-enquiry-copy > *', '.cd-enquiry-bubble', '.cd-catalogue-card', '.cd-quote', '.cd-footer-top-grid > *', '.cd-footer-columns > *'
         ].join(',')).filter(function (el) {
             return el.getBoundingClientRect().top > window.innerHeight && !el.closest('[data-cd-reveal],[data-cd-stagger]');
         });
@@ -90,7 +90,7 @@
         });
 
         /* ---- Images wipe open ---- */
-        $$('.cd-about-media img, .cd-svc-image-feature-media img, .cd-rfq-media img').forEach(function (img) {
+        $$('.cd-about-media img, .cd-svc-image-feature-media img').forEach(function (img) {
             if (img.getBoundingClientRect().top < window.innerHeight) { return; }
             gsap.fromTo(img, { clipPath: 'inset(0% 0% 100% 0%)', scale: 1.08 }, {
                 clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.2, ease: 'power3.inOut', clearProps: 'clipPath,transform',

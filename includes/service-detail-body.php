@@ -71,19 +71,7 @@ $heroBanner = service_card_image($detailService);
 
     <?php render_service_sections($sections, $detailService, $country); ?>
 
-    <section class="about-area cd-rfq-area">
-        <div class="custom-container">
-            <div class="cd-rfq-row">
-                <div class="cd-rfq-col cd-rfq-form-col">
-<?php $lead_variant = 'rfq'; $lead_service = $detailService; include __DIR__ . '/lead-form.php'; ?>
-                </div>
-
-                <div class="cd-rfq-col cd-rfq-media">
-                    <img <?= image_attrs('imgs/global/code-screens-3840.webp', '(max-width: 991px) 100vw, 1500px') ?> alt="Source code open across two screens" loading="lazy">
-                </div>
-            </div>
-        </div>
-    </section>
+<?php $lead_variant = 'rfq'; $lead_service = $detailService; include __DIR__ . '/enquiry-section.php'; ?>
 
 <?php
 $faqs = get_faqs('service', (int) $detailService['id'], (int) $country['id']);
