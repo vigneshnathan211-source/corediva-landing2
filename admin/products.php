@@ -611,7 +611,9 @@ $activeNav = 'products';
                         </td>
                         <td>
 <?php if ($canEdit): ?>
+<?php if (isset(PRODUCT_SECTION_TYPES[$sec['section_type']])): /* types this form cannot hold would lose their items on save */ ?>
                             <a href="<?= esc(admin_url('products.php?' . $qs . '&tab=sections&edit=' . $sec['id'])) ?>">Edit</a>
+<?php endif; ?>
                             &nbsp;
                             <form method="post" style="display:inline" onsubmit="return confirm('Delete this section?');">
                                 <input type="hidden" name="csrf_token" value="<?= esc(csrf_token()) ?>">

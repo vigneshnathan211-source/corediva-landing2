@@ -4821,3 +4821,34 @@ html { scroll-padding-top: 100px; }
     .cd-works-grid { gap: 44px; }
     .cd-demo-section, .cd-trial { padding: 48px 0; }
 }
+
+/* ---------- Product pages: worked example ----------
+   Card tray adapted from INSTALANDING.AI's "Cutcrew AI Video Agents Page"
+   (MIT), in our colours. The last row of each card is its result. */
+.cd-ledger { padding: 70px 0; }
+.cd-ledger .cd-svc-subheading { text-wrap: pretty; }
+.cd-ledger-tray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 8px; border-radius: 32px; background: #E9EDF6; list-style: none; }
+.cd-ledger-card { display: flex; flex-direction: column; padding: 28px 24px 24px; border-radius: 24px; background: #fff; }
+.cd-ledger-card h3 { margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 500; letter-spacing: -.015em; color: var(--cd-ink); text-wrap: balance; }
+.cd-ledger-card p { margin: 0 0 32px; font-size: 15.5px; line-height: 1.5; color: var(--cd-body); }
+.cd-ledger-card dl { display: grid; gap: 12px; margin: auto 0 0; font-size: 14.5px; line-height: 1.35; }
+.cd-ledger-card dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.cd-ledger-card dt { font-weight: 400; color: #5F6472; }
+.cd-ledger-card dd { margin: 0 0 0 auto; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--cd-ink); }
+.cd-ledger-card dl div:last-child { margin: 4px -12px 0; padding: 12px; border-radius: 12px; background: #EEF1F8; }
+.cd-ledger-card dl div:last-child :is(dt, dd) { font-weight: 500; color: var(--cd-ink); }
+.cd-ledger-card:last-child { background: #0A0E1C; }
+.cd-ledger-card:last-child :is(h3, dd) { color: #fff; }
+.cd-ledger-card:last-child :is(p, dt) { color: #A9B3CC; }
+.cd-ledger-card:last-child dl div:last-child { background: var(--cd-accent); }
+.cd-ledger-card:last-child dl div:last-child :is(dt, dd) { color: #fff; }
+.cd-ledger-note { max-width: 75ch; margin-top: 20px; font-size: 14.5px; color: #5F6472; }
+.cd-ledger-note p { margin: 0; }
+.cd-svc-prose a { color: var(--cd-accent); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1199px) { .cd-ledger-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+    .cd-ledger { padding: 48px 0; }
+    .cd-ledger-tray { grid-template-columns: minmax(0, 1fr); border-radius: 28px; }
+    .cd-ledger-card { padding: 24px 20px 20px; }
+    .cd-ledger-card p { margin-bottom: 22px; }
+}

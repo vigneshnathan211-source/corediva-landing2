@@ -806,6 +806,31 @@ function render_product_sections(array $sections, array $product, array $country
                 </section>
             <?php break;
 
+            case 'worked_example': /* Card tray adapted from INSTALANDING.AI's "Cutcrew AI Video Agents Page" (MIT). */ ?>
+                <section class="cd-ledger">
+                    <div class="custom-container">
+                        <h2 class="cd-svc-heading"><?= esc($section['heading'] ?? '') ?></h2>
+                        <?php if (!empty($section['subheading'])): ?>
+                        <p class="cd-svc-subheading"><?= esc($section['subheading']) ?></p>
+                        <?php endif; ?>
+                        <ol class="cd-ledger-tray">
+                            <?php foreach ($items as $item): ?>
+                            <li class="cd-ledger-card">
+                                <h3><?= esc($item['title'] ?? '') ?></h3>
+                                <p><?= esc($item['text'] ?? '') ?></p>
+                                <dl>
+                                    <?php foreach ($item['rows'] ?? [] as [$label, $value]): ?>
+                                    <div><dt><?= esc($label) ?></dt><dd><?= esc($value) ?></dd></div>
+                                    <?php endforeach; ?>
+                                </dl>
+                            </li>
+                            <?php endforeach; ?>
+                        </ol>
+                        <div class="cd-ledger-note"><?= $section['body'] ?? '' ?></div>
+                    </div>
+                </section>
+            <?php break;
+
             case 'deliverables': ?>
                 <section class="about-area cd-svc-deliverables">
                     <div class="custom-container">
