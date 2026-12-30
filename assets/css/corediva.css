@@ -1796,6 +1796,7 @@ button.cd-panel-toggle:not(.cd-nav-link) {
 }
 
 .cd-service-grid h4,
+.cd-expertise-content h3,
 .cd-product-grid h3 {
     font-family: var(--font_yantramanv), sans-serif;
     font-size: 17px;
@@ -4844,7 +4845,9 @@ html { scroll-padding-top: 100px; }
 .cd-ledger-card:last-child dl div:last-child :is(dt, dd) { color: #fff; }
 .cd-ledger-note { max-width: 75ch; margin-top: 20px; font-size: 14.5px; color: #5F6472; }
 .cd-ledger-note p { margin: 0; }
-.cd-svc-prose a { color: var(--cd-accent); text-decoration: underline; text-underline-offset: 3px; }
+/* style.css removes every underline with !important */
+.cd-svc-prose a:not(.theme-btn) { color: var(--cd-accent); text-decoration: underline !important; text-underline-offset: 3px; }
+.cd-svc-prose .cd-prose-link { display: inline-block; padding: 10px 0; }
 @media (max-width: 1199px) { .cd-ledger-tray { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
     .cd-ledger { padding: 48px 0; }

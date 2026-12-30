@@ -571,7 +571,7 @@ function render_service_sections(array $sections, array $service, array $country
                                 <i class="<?= esc($item['icon']) ?> cd-service-icon" aria-hidden="true"></i>
                                 <?php endif; ?>
                                 <div class="cd-expertise-content">
-                                    <h4><?= esc($item['title'] ?? '') ?></h4>
+                                    <h3><?= esc($item['title'] ?? '') ?></h3>
                                     <p><?= esc($item['text'] ?? '') ?></p>
                                 </div>
                             </article>
@@ -758,7 +758,7 @@ function render_product_sections(array $sections, array $product, array $country
                                 <i class="<?= esc($item['icon']) ?> cd-service-icon" aria-hidden="true"></i>
                                 <?php endif; ?>
                                 <div class="cd-expertise-content">
-                                    <h4><?= esc($item['title'] ?? '') ?></h4>
+                                    <h3><?= esc($item['title'] ?? '') ?></h3>
                                     <p><?= esc($item['text'] ?? '') ?></p>
                                 </div>
                             </article>
@@ -813,7 +813,7 @@ function render_product_sections(array $sections, array $product, array $country
                         <?php if (!empty($section['subheading'])): ?>
                         <p class="cd-svc-subheading"><?= esc($section['subheading']) ?></p>
                         <?php endif; ?>
-                        <ol class="cd-ledger-tray">
+                        <ol class="cd-ledger-tray" role="list">
                             <?php foreach ($items as $item): ?>
                             <li class="cd-ledger-card">
                                 <h3><?= esc($item['title'] ?? '') ?></h3>

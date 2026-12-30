@@ -21,27 +21,27 @@ if (!$pid || !$cid || !$sid) { fwrite(STDERR, "Product, country or service missi
 // ---- Worked example: worked out here so the figures always agree -----
 $aed    = static fn (float $n): string => 'AED ' . number_format($n, 2);
 $goods  = 10000 * 3.6725;                      // USD 10,000 at the dirham peg
-$freight = 2500.0;
+$freight = 3275.0;
 $duty   = round(($goods + $freight) * 0.05, 2); // customs value includes freight and insurance
 $landed = $goods + $freight + $duty;
 $sales  = 100 * 120.0;
 $cost   = round($landed / 500 * 100, 2);
 $import = round($landed * 0.05, 2);             // import VAT is charged on value plus duty
 $output = $sales * 0.05;
-assert($landed === 41186.25 && $cost === 8237.25 && $output === 600.0);
+assert($landed === 42000.0 && $cost === 8400.0 && $import === 2100.0 && $output === 600.0);
 
 $example = [
     ['title' => 'Buy in dollars', 'text' => 'You order 500 units from a supplier at USD 20 each.', 'rows' => [
-        ['Supplier bill', 'USD 10,000.00'], ['Exchange rate', '3.6725'], ['In your books', $aed($goods)],
+        ['Supplier bill', 'USD 10,000.00'], ['AED per USD', '3.6725'], ['In your books', $aed($goods)],
     ]],
     ['title' => 'Add the cost of landing them', 'text' => 'Freight and duty join the price, so each unit carries its true cost.', 'rows' => [
-        ['Freight, insurance', $aed($freight)], ['Customs duty, 5%', $aed($duty)], ['Total cost', $aed($landed)], ['Cost of one unit', $aed($landed / 500)],
+        ['Goods', $aed($goods)], ['Freight, insurance', $aed($freight)], ['Duty, 5% of both', $aed($duty)], ['Total cost', $aed($landed)], ['Cost of one unit', $aed($landed / 500)],
     ]],
     ['title' => 'Sell in dirhams', 'text' => 'You sell 100 units at AED 120. The other 400 stay in stock at cost.', 'rows' => [
-        ['Sale before VAT', $aed($sales)], ['VAT, 5%', $aed($output)], ['Cost of goods sold', $aed($cost)], ['Gross profit', $aed($sales - $cost)],
+        ['Sale before VAT', $aed($sales)], ['Cost of goods sold', $aed($cost)], ['Gross profit', $aed($sales - $cost)],
     ]],
-    ['title' => 'See both sides of the VAT', 'text' => 'Sales and import VAT come from the same records you have just seen.', 'rows' => [
-        ['VAT on the sale', $aed($output)], ['Import VAT due', $aed($import)], ['VAT recovered', '-' . $aed($import)], ['Net VAT to pay', $aed($output)],
+    ['title' => 'See both sides of the VAT', 'text' => 'Import VAT is 5% of the total cost. A VAT-registered importer usually declares and recovers it on the same return.', 'rows' => [
+        ['VAT on sale, 5%', $aed($output)], ['Import VAT, 5%', $aed($import)], ['VAT recovered', '-' . $aed($import)], ['Net VAT to pay', $aed($output)],
     ]],
 ];
 
@@ -67,7 +67,7 @@ $sections = [
     ['image_feature', 'Prepare for e-invoicing before your date', [
         'body' => '<p>UAE e-invoicing applies from 1 January 2027 for businesses with revenue of AED 50 million or more, and from 1 July 2027 for the rest. You send invoices through an accredited provider that you choose.</p>'
             . '<p>We get the customer records and tax fields in Connect ERP ready, then connect it to that provider. Corediva is not an accredited provider itself.</p>'
-            . '<p><a href="/ae/blog/uae-e-invoicing-2027/">Read the UAE e-invoicing dates and checklist</a></p>',
+            . '<p><a class="cd-prose-link" href="/ae/blog/uae-e-invoicing-2027/">Read the UAE e-invoicing dates and checklist</a></p>',
         'media_url' => '/assets/imgs/global/warehouse-aisle-3840.webp',
         'media_alt' => 'Long aisle between tall racks of boxed goods in a warehouse',
     ]],
@@ -98,7 +98,7 @@ db_exec(
      'ERP software for UAE trading and distribution companies.',
      '<p>Stock, purchasing, finance and HR in one system, with VAT recorded as you buy and sell.</p>',
      '<p>Many UAE traders buy in dollars, sell in dirhams and hold stock in more than one emirate. When each part lives in its own spreadsheet, nobody is sure what an item really cost or how much is left.</p>'
-        . '<p>Connect ERP keeps the purchase, the stock and the sale in one record. If your process needs more than ready-made modules, see our <a href="/ae/services/erp-crm-uae/">custom ERP and CRM service</a>.</p>',
+        . '<p>Connect ERP keeps the purchase, the stock and the sale in one record. If your process needs more than ready-made modules, see our <a href="/ae/services/erp-crm-uae/">custom ERP and CRM service</a>. If you only send a few invoices a month, our <a href="/ae/products/invoice-uae/">UAE invoicing software</a> is simpler.</p>',
      'ERP Software UAE for Trading Companies | Corediva',
      'ERP software for UAE trading and distribution companies: stock across warehouses, purchases in other currencies, landed cost, VAT by line and HR.']
 );
@@ -120,7 +120,7 @@ foreach ($faqs as $i => [$q, $a]) {
 
 // Link here from the UAE ERP service page, once.
 db_exec(
-    'UPDATE service_content SET local_proof = CONCAT(local_proof, ?) WHERE service_id = ? AND country_id = ? AND region_id = 0 AND local_proof NOT LIKE "%connect-erp-uae%"',
+    'UPDATE service_content SET compliance_note = CONCAT(COALESCE(compliance_note, ""), ?) WHERE service_id = ? AND country_id = ? AND region_id = 0 AND COALESCE(compliance_note, "") NOT LIKE "%connect-erp-uae%"',
     ['<p>Want to start from ready-made modules? See <a href="/ae/products/connect-erp-uae/">Connect ERP, our ERP software for the UAE</a>.</p>', $sid, $cid]
 );
 
