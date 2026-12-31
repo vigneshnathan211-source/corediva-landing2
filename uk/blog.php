@@ -81,6 +81,7 @@ include __DIR__ . '/../includes/header.php';
     </section>
 
 <?php
+include __DIR__ . '/../includes/blog-next.php';
 render_schema_breadcrumbs([
     'Home' => 'uk/',
     'Blog' => 'uk/blog/',

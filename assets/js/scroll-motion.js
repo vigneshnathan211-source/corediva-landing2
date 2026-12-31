@@ -66,7 +66,7 @@
             '.cd-tab-nav', '.cd-accordion .accordion-item', '.about-timeline-item', '.how-we-do-left-content',
             '.how-we-do-card', '.cd-brief-answer > *', '.cd-brief-table tr', '.cd-alliance-card', '.cd-cert-badge',
             '.cd-svc-heading', '.cd-svc-deliverables-list li', '.cd-svc-process-item', '.cd-local-inner > *',
-            '.cd-spotlight-grid > *', '.cd-enquiry-copy > *', '.cd-enquiry-bubble', '.cd-catalogue-card', '.cd-start-way', '.cd-ledger-card', '.cd-quote', '.cd-footer-top-grid > *', '.cd-footer-columns > *'
+            '.cd-spotlight-grid > *', '.cd-enquiry-copy > *', '.cd-enquiry-bubble', '.cd-catalogue-card', '.cd-start-way', '.cd-ledger-card, .cd-fit-panel', '.cd-quote', '.cd-footer-top-grid > *', '.cd-footer-columns > *'
         ].join(',')).filter(function (el) {
             return el.getBoundingClientRect().top > window.innerHeight && !el.closest('[data-cd-reveal],[data-cd-stagger]');
         });

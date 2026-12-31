@@ -366,7 +366,7 @@ CREATE TABLE `product_page_sections` (
   `id`               INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `product_id`       INT UNSIGNED NOT NULL,
   `country_id`       INT UNSIGNED NOT NULL,
-  `section_type`     VARCHAR(30)  NOT NULL COMMENT 'rich_text|feature_grid|image_feature|process_steps|deliverables|cta_banner|faq|worked_example',
+  `section_type`     VARCHAR(30)  NOT NULL COMMENT 'rich_text|feature_grid|image_feature|process_steps|deliverables|cta_banner|faq|worked_example|fit',
   `heading`          VARCHAR(255) DEFAULT NULL,
   `subheading`       VARCHAR(500) DEFAULT NULL,
   `body`             MEDIUMTEXT   COMMENT 'admin-authored HTML, rendered raw -- see functions.php esc() note',

@@ -701,6 +701,39 @@ const PRODUCT_SECTION_TYPES = [
     'faq'           => 'FAQ (pulls from this product\'s FAQs)',
 ];
 
+/**
+ * Two panels: who this suits, and where to go instead. Items with a url go in
+ * the second panel. Layout adapted from the plan cards of INSTALANDING.AI's
+ * "Cutcrew AI Video Agents Page" (MIT).
+ */
+function render_fit_section(string $heading, array $items, string $yes = 'A good fit if', string $other = 'Try this instead'): void
+{
+    $links = array_filter($items, static fn (array $i): bool => !empty($i['url'])); ?>
+                <section class="cd-fit">
+                    <div class="custom-container">
+                        <h2 class="cd-svc-heading"><?= esc($heading) ?></h2>
+                        <div class="cd-fit-panels">
+                            <div class="cd-fit-panel">
+                                <h3><?= esc($yes) ?></h3>
+                                <ul role="list">
+                                    <?php foreach (array_diff_key($items, $links) as $item): ?>
+                                    <li><i class="las la-check" aria-hidden="true"></i><?= esc($item['text']) ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                            <div class="cd-fit-panel">
+                                <h3><?= esc($other) ?></h3>
+                                <ul role="list">
+                                    <?php foreach ($links as $item): ?>
+                                    <li><span><?= esc($item['text']) ?></span><a href="<?= esc($item['url']) ?>"><?= esc($item['link']) ?> <i class="iconoir-arrow-up-right" aria-hidden="true"></i></a></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+<?php }
+
 /** Section rows for a product-detail page, in display order. No region
  *  fallback here -- product_content has no region_id to fall back from. */
 function get_product_sections(int $product_id, int $country_id): array
@@ -805,6 +838,10 @@ function render_product_sections(array $sections, array $product, array $country
                     </div>
                 </section>
             <?php break;
+
+            case 'fit':
+                render_fit_section($section['heading'] ?? '', $items);
+            break;
 
             case 'worked_example': /* Card tray adapted from INSTALANDING.AI's "Cutcrew AI Video Agents Page" (MIT). */ ?>
                 <section class="cd-ledger">

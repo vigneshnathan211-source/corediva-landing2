@@ -93,6 +93,7 @@ include __DIR__ . '/../includes/header.php';
 
 <?php $lead_variant = 'full'; $lead_service = null; include __DIR__ . '/../includes/enquiry-section.php'; ?>
 
+<?php include __DIR__ . '/../includes/contact-next.php'; ?>
 <?php include __DIR__ . '/../includes/country-map.php'; ?>
 
 <?php

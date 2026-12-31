@@ -4855,3 +4855,24 @@ html { scroll-padding-top: 100px; }
     .cd-ledger-card { padding: 24px 20px 20px; }
     .cd-ledger-card p { margin-bottom: 22px; }
 }
+
+/* ---------- "Is this right for you" panels ----------
+   Adapted from the plan cards of the same INSTALANDING.AI page (MIT). */
+.cd-fit { padding: 70px 0; }
+.cd-fit-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cd-fit-panel { display: flex; flex-direction: column; padding: 8px; border-radius: 24px; background: #E9EDF6; }
+.cd-fit-panel h3 { margin: 0; padding: 26px 24px; border-radius: 16px; background: #fff; font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -.015em; color: var(--cd-ink); }
+.cd-fit-panel:first-child h3 { background: var(--cd-accent); color: #fff; }
+.cd-fit-panel ul { display: grid; flex: 1; margin: 0; padding: 10px 24px 12px; }
+.cd-fit-panel li { display: flex; align-items: center; gap: 4px 14px; padding: 14px 0; font-size: 16px; line-height: 1.45; color: var(--cd-ink); }
+.cd-fit-panel li + li { border-top: 1px solid #D3DAE9; }
+.cd-fit-panel li > i { flex: none; font-size: 20px; color: var(--cd-accent); }
+.cd-fit-panel li > span { flex: 1 1 200px; }
+.cd-fit-panel a { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 10px 0; color: var(--cd-accent); font-weight: 500; text-decoration: underline !important; text-underline-offset: 4px; }
+.cd-fit-panel:last-child li { flex-wrap: wrap; justify-content: space-between; }
+@media (max-width: 767px) {
+    .cd-fit { padding: 48px 0; }
+    .cd-fit-panels { grid-template-columns: minmax(0, 1fr); }
+    .cd-fit-panel h3 { padding: 22px 18px; font-size: 22px; }
+    .cd-fit-panel ul { padding: 8px 18px 10px; }
+}
